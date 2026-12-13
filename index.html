@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gym Log">
+<title>Gym Log</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0b0d'/%3E%3Cpath d='M50 14 81 32v36L50 86 19 68V32z' fill='none' stroke='%233ddc84' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="appleIcon" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0d;--card:#151518;--card2:#1c1c21;--line:#2a2a31;--text:#f3f3f5;--mute:#8b8b95;
+  --acc:#3ddc84;--acc2:#ff8a3d;--acc3:#3da5ff;--red:#ff4d5e;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:15px}
+body{padding-top:var(--safe-t);padding-bottom:calc(76px + var(--safe-b));min-height:100vh}
+h1,h2,h3,.disp{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.logo{width:30px;height:30px}
+header h1{font-size:22px;flex:1}
+header h1 small{display:block;font-family:Inter;font-size:9.5px;letter-spacing:.22em;color:var(--mute);font-weight:600;margin-top:-2px}
+.icon-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card)}
+.icon-btn svg{width:20px;height:20px}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(15,15,18,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+nav .wrap{display:flex;padding:0}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:11px;font-weight:600;color:var(--mute)}
+nav button svg{width:23px;height:23px}
+nav button.on{color:var(--acc)}
+
+/* generic */
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}
+.sec-title h2{font-size:17px}
+.sec-title .sub{color:var(--mute);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:12px;font-weight:700;background:var(--card2);border:1px solid var(--line)}
+.btn.acc{background:var(--acc);color:#04130a;border-color:var(--acc)}
+.btn.red{background:transparent;color:var(--red);border-color:#4a2228}
+.btn.ghost{background:transparent}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn.block{width:100%}
+.btn:active{transform:scale(.97)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--card2);color:var(--mute);border:1px solid var(--line)}
+.mute{color:var(--mute)}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-family:Oswald;font-size:24px;line-height:1.1}
+.stat span{font-size:11px;color:var(--mute);font-weight:600}
+
+/* hero */
+.hero{margin-top:14px;border-radius:20px;padding:18px;background:
+  radial-gradient(120% 140% at 100% 0%,rgba(61,220,132,.22),transparent 55%),
+  radial-gradient(90% 120% at 0% 100%,rgba(61,165,255,.16),transparent 60%),var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.hero .k{font-size:11px;letter-spacing:.18em;font-weight:700;color:var(--acc)}
+.hero h2{font-size:30px;margin:4px 0 2px}
+.hero p{margin:0 0 14px;color:#c9c9d0;font-size:13.5px}
+.hero .hexbg{position:absolute;right:-30px;top:-20px;width:150px;opacity:.12}
+
+/* day cards */
+.day{display:flex;align-items:center;gap:12px}
+.day .num{width:46px;height:52px;flex:none;display:grid;place-items:center;font-family:Oswald;font-size:20px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--card2);color:var(--acc)}
+.day h3{font-size:16px}
+.day .meta{font-size:12px;color:var(--mute);margin-top:2px}
+.day.next{border-color:rgba(61,220,132,.55)}
+
+/* session */
+.sesshead{position:sticky;top:56px;z-index:15;background:var(--bg);padding:12px 0 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.sesshead .k{font-size:11px;letter-spacing:.14em;color:var(--acc);font-weight:700;text-transform:uppercase}
+.sesshead .timer{font-family:Oswald;font-size:26px;line-height:1}
+.prog{height:4px;background:var(--card2);border-radius:4px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.ex h3{font-size:16px;line-height:1.25}
+.ex .target{font-size:12px;color:var(--mute);margin-top:3px}
+.ex .note{font-size:12px;color:#b9b9c2;background:var(--card2);border-radius:8px;padding:7px 9px;margin-top:8px}
+.sets{margin-top:10px}
+.sethead,.setrow{display:grid;grid-template-columns:30px 1fr 74px 64px 44px;gap:7px;align-items:center}
+.sethead{font-size:10.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding:0 2px 6px}
+.setrow{padding:4px 2px;border-radius:10px;transition:background .2s}
+.setrow .sn{font-family:Oswald;font-size:16px;text-align:center;color:var(--mute)}
+.setrow .prev{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setrow input{padding:9px 6px;text-align:center;font-weight:700;font-size:16px;border-radius:9px}
+.setrow input::placeholder{color:#55555e;font-weight:600}
+.chk{width:44px;height:40px;border-radius:10px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute)}
+.chk svg{width:20px;height:20px}
+.setrow.done{background:rgba(61,220,132,.10)}
+.setrow.done .chk{background:var(--acc);border-color:var(--acc);color:#04130a}
+.setrow.done .sn{color:var(--acc)}
+.setrow.done input{background:transparent;border-color:transparent}
+.pr{font-size:10px;font-weight:800;color:var(--acc2);margin-left:2px}
+.ex-actions{display:flex;gap:8px;margin-top:10px}
+.ex-actions .btn{flex:1}
+.mini{font-size:12px;color:var(--mute);padding:6px 8px;border-radius:8px;background:var(--card2)}
+
+/* rest timer */
+#rest{position:fixed;left:0;right:0;bottom:calc(64px + var(--safe-b));z-index:25;padding:0 10px 8px}
+#rest .box{max-width:540px;margin:0 auto;background:#101a14;border:1px solid rgba(61,220,132,.5);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#rest .t{font-family:Oswald;font-size:28px;min-width:72px;color:var(--acc)}
+#rest .lbl{font-size:10px;letter-spacing:.14em;color:var(--mute);font-weight:700}
+#rest .bar{height:4px;background:#1f2b23;border-radius:4px;overflow:hidden;margin-top:4px}
+#rest .bar i{display:block;height:100%;background:var(--acc)}
+#rest button{padding:8px 10px;border-radius:10px;background:var(--card2);font-weight:700;font-size:13px}
+#rest.ding .box{animation:ding .5s 3}
+@keyframes ding{50%{background:#1d4a2e}}
+
+/* plan */
+.pex{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.pex:first-of-type{border-top:0}
+.pex .nm{font-weight:600;font-size:14px}
+.pex .sm{font-size:12px;color:var(--mute);margin-top:2px}
+.pex .ctl{display:flex;gap:4px}
+.pex .ctl button{width:32px;height:32px;border-radius:9px;background:var(--card2);color:var(--mute);font-size:14px}
+.dayname{font-family:Oswald;font-size:18px;text-transform:uppercase;letter-spacing:.04em;background:transparent;border:0;border-bottom:1px dashed var(--line);border-radius:0;padding:4px 0}
+.dayfocus{font-size:12.5px;background:transparent;border:0;padding:2px 0;color:var(--mute)}
+
+/* history */
+.hist .top{display:flex;align-items:flex-start;gap:10px}
+.hist .date{width:48px;text-align:center;flex:none;background:var(--card2);border-radius:12px;padding:6px 0}
+.hist .date b{display:block;font-family:Oswald;font-size:22px;line-height:1}
+.hist .date span{font-size:10px;color:var(--mute);font-weight:700;text-transform:uppercase}
+.hist .detail{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.hist .detail .hx{margin-bottom:9px}
+.hist .detail .hx b{font-size:13.5px}
+.hist .detail .hx div{font-size:12.5px;color:var(--mute);margin-top:2px}
+
+/* progress */
+canvas{width:100%;height:190px;display:block}
+.musc{display:grid;grid-template-columns:96px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;margin:7px 0}
+.musc .b{height:10px;background:var(--card2);border-radius:6px;overflow:hidden}
+.musc .b i{display:block;height:100%;border-radius:6px}
+.prs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.prs div{background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.prs b{display:block;font-family:Oswald;font-size:19px}
+.prs span{font-size:10.5px;color:var(--mute);font-weight:600}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}
+#modal .sheet{background:#121215;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:16px 16px calc(20px + var(--safe-b));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .grab{width:40px;height:4px;border-radius:4px;background:#3a3a42;margin:0 auto 14px}
+.sheet h2{font-size:20px;margin-bottom:12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:5px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.libitem{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.libitem .grow b{font-weight:600;font-size:14px}
+.libitem .grow div{font-size:12px;color:var(--mute)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:6px 11px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--mute)}
+.chip.on{background:var(--acc);color:#04130a;border-color:var(--acc)}
+.switch{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.switch input{width:auto;transform:scale(1.3)}
+.sumbig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}
+
+#toast{position:fixed;left:50%;top:calc(66px + var(--safe-t));transform:translateX(-50%);z-index:60;background:#22222a;border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-weight:600;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .25s;white-space:nowrap}
+.empty{text-align:center;color:var(--mute);padding:34px 10px}
+.empty svg{width:54px;height:54px;opacity:.35;margin-bottom:8px}
+
+.thumb{width:64px;height:54px;flex:none;border-radius:12px;background:radial-gradient(circle at 50% 40%,#1b2620,#17171b 75%);border:1px solid var(--line);position:relative;padding:2px}
+.thumb.sm{width:50px;height:42px;border-radius:10px}
+.thumb svg{width:100%;height:100%;display:block}
+.thumb span{position:absolute;right:4px;bottom:1px;font-size:11px;color:var(--acc);font-weight:700}
+.figbig{background:radial-gradient(circle at 50% 40%,#1c2a22,#121215 72%);border:1px solid var(--line);border-radius:18px;padding:8px}
+.figbig svg{width:100%;height:auto;aspect-ratio:200/166;display:block}
+svg.fig .lb{stroke:#ececf0;stroke-width:8;stroke-linecap:round}
+svg.fig .lb.dim{stroke:#9a9aa4}
+svg.fig .lb.hl{stroke:var(--acc)}
+svg.fig .hd{fill:#ececf0}
+svg.fig .fl{stroke:#30303a;stroke-width:3}
+svg.fig .eq{stroke:#4a4a56;stroke-width:4;stroke-linecap:round;fill:none}
+svg.fig .eqb{stroke:#555562;stroke-width:9;stroke-linecap:round}
+svg.fig .eqf{fill:#3b3b46}
+svg.fig .wt{fill:var(--acc2)}
+svg.fig .gr{fill:var(--acc3)}
+svg.fig .cb{stroke:var(--acc3);stroke-width:2;stroke-dasharray:4 3}
+.cues{margin:4px 0 12px;padding-left:20px;line-height:1.55;font-size:14px;color:#d6d6dc}
+.cues li{margin-bottom:5px}
+.switch small{font-size:11.5px}
+#rest.urgent .box{border-color:var(--red);background:#1e1012}
+#rest.urgent .t{color:var(--red)}
+#rest.urgent .bar i{background:var(--red)}
+.restchip{padding:8px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--acc)}
+a.btn{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <svg class="logo" viewBox="0 0 100 100"><path d="M50 8 88 30v40L50 92 12 70V30z" fill="none" stroke="#3ddc84" stroke-width="8"/><path d="M33 50h34M33 38v24M67 38v24" stroke="#f3f3f5" stroke-width="8" stroke-linecap="round"/></svg>
+  <h1>Gym Log<small>BETTER · STRONGER · WINNER</small></h1>
+  <button class="icon-btn" data-a="openSettings" aria-label="Pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+</div></header>
+
+<main class="wrap" id="view"></main>
+
+<div id="rest" class="hidden"><div class="box">
+  <div><div class="lbl">ISTIRAHAT</div><div class="t" id="rtime">0:00</div></div>
+  <div class="grow"><div class="bar"><i id="rfill" style="width:100%"></i></div></div>
+  <button data-a="restAdj" data-v="-15">−15</button>
+  <button data-a="restAdj" data-v="15">+15</button>
+  <button data-a="restSkip">Skip</button>
+</div></div>
+
+<nav><div class="wrap">
+  <button data-a="tab" data-t="workout" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Latihan</button>
+  <button data-a="tab" data-t="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Program</button>
+  <button data-a="tab" data-t="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Riwayat</button>
+  <button data-a="tab" data-t="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Progres</button>
+</div></nav>
+
+<div id="modal" class="hidden"><div class="sheet" id="sheet"></div></div>
+<div id="toast" style="opacity:0"></div>
+<input type="file" id="importFile" accept="application/json" class="hidden">
+
+<script>
+/* ============ DATA ============ */
+const LS='gymlog.v1';
+const uid=()=>Math.random().toString(36).slice(2,10);
+const MUSCLES=['Dada','Punggung','Bahu','Bisep','Trisep','Paha Depan','Paha Belakang','Glute','Betis','Perut','Kardio'];
+const MCOLOR={'Dada':'#ff4d5e','Punggung':'#3da5ff','Bahu':'#ff8a3d','Bisep':'#c77dff','Trisep':'#a78bfa','Paha Depan':'#3ddc84','Paha Belakang':'#2fbf71','Glute':'#ffd166','Betis':'#06d6a0','Perut':'#ef476f','Kardio':'#8b8b95'};
+
+/* Library disusun dari alat yang ada di gym kamu */
+const LIB=[
+ ['Barbell Bench Press','Dada','Power rack + bench'],['Smith Incline Press','Dada','Smith machine'],['Plate Chest Press','Dada','Plate-loaded press'],
+ ['Plate Decline Press','Dada','Plate-loaded'],['Pec Fly Machine','Dada','Rear delt / pec fly'],['Cable Crossover','Dada','Dual cable cross'],
+ ['Incline DB Press','Dada','Dumbbell + bench'],['Assisted Dip','Trisep','Dip/chin assist'],
+ ['Lat Pulldown','Punggung','Multi-station cable'],['Iso-Lateral Front Pulldown','Punggung','Plate-loaded'],['Seated Cable Row','Punggung','Multi-station cable'],
+ ['Iso-Lateral Row','Punggung','Plate-loaded'],['Single-Arm Cable Row','Punggung','Dual cable cross'],['One-Arm DB Row','Punggung','Dumbbell + bench'],
+ ['Assisted Chin-Up','Punggung','Dip/chin assist'],['Straight-Arm Pulldown','Punggung','Cable'],['Barbell Deadlift','Punggung','Platform + bumper'],
+ ['45° Back Extension','Punggung','Hyperextension'],
+ ['DB Shoulder Press','Bahu','Dumbbell + bench'],['Smith Shoulder Press','Bahu','Smith machine'],['Cable Lateral Raise','Bahu','Dual cable cross'],
+ ['DB Lateral Raise','Bahu','Dumbbell'],['Rear Delt Fly Machine','Bahu','Rear delt / pec fly'],['Face Pull','Bahu','Cable + rope'],
+ ['EZ Bar Curl','Bisep','Fixed EZ bar'],['Preacher Curl','Bisep','Preacher bench'],['DB Hammer Curl','Bisep','Dumbbell'],['Cable Curl','Bisep','Cable'],['Incline DB Curl','Bisep','Dumbbell + bench'],
+ ['Cable Pushdown','Trisep','Cable'],['Overhead Cable Extension','Trisep','Cable + rope'],['EZ Skull Crusher','Trisep','EZ bar + bench'],
+ ['Barbell Back Squat','Paha Depan','Power rack'],['Smith Squat','Paha Depan','Smith machine'],['Plate Leg Press / Hack Squat','Paha Depan','Plate-loaded'],
+ ['Leg Extension','Paha Depan','Selectorized'],['Bulgarian Split Squat','Paha Depan','Dumbbell + bench'],['Goblet Squat','Paha Depan','Dumbbell'],['DB Walking Lunge','Paha Depan','Dumbbell'],
+ ['Romanian Deadlift','Paha Belakang','Barbell'],['Seated Leg Curl','Paha Belakang','Leg curl'],['Prone Leg Curl','Paha Belakang','Prone leg curl'],
+ ['Hip Thrust Machine','Glute','Plate-loaded'],['Cable Glute Kickback','Glute','Cable'],['Abductor Machine','Glute','Abductor/adductor'],['Adductor Machine','Paha Depan','Abductor/adductor'],
+ ['Smith Calf Raise','Betis','Smith machine'],['Leg Press Calf Raise','Betis','Plate-loaded'],
+ ['Cable Crunch','Perut','Cable + rope'],['Captain\'s Chair Knee Raise','Perut','Dip station'],['Plank','Perut','Matras'],
+ ['Treadmill Incline Walk','Kardio','Treadmill'],['Treadmill Run','Kardio','Treadmill'],['Punching Bag Rounds','Kardio','Samsak']
+].map(([n,m,e])=>({n,m,e}));
+
+function ex(n,m,sets,reps,rest,note=''){return {id:uid(),name:n,muscle:m,sets,reps,rest,note};}
+function defaultPlan(){return {days:[
+ {id:uid(),name:'Upper A',focus:'Dada & punggung · berat',exercises:[
+   ex('Smith Incline Press','Dada',4,'6-8',120,'Bangku 30°. Turun pelan 2–3 detik.'),
+   ex('Iso-Lateral Front Pulldown','Punggung',3,'8-10',120,'Tarik ke dada atas, siku ke bawah.'),
+   ex('Plate Chest Press','Dada',3,'8-12',90),
+   ex('Seated Cable Row','Punggung',3,'10-12',90,'Dada tegak, peras belikat.'),
+   ex('DB Shoulder Press','Bahu',3,'8-12',90),
+   ex('Cable Lateral Raise','Bahu',3,'12-15',60),
+   ex('EZ Bar Curl','Bisep',3,'10-12',60),
+   ex('Cable Pushdown','Trisep',3,'10-12',60)]},
+ {id:uid(),name:'Lower A',focus:'Quad fokus',exercises:[
+   ex('Barbell Back Squat','Paha Depan',4,'6-8',150,'Di power rack, pasang safety bar.'),
+   ex('Romanian Deadlift','Paha Belakang',3,'8-10',120),
+   ex('Plate Leg Press / Hack Squat','Paha Depan',3,'10-12',120),
+   ex('Seated Leg Curl','Paha Belakang',3,'10-12',75),
+   ex('Leg Extension','Paha Depan',3,'12-15',60),
+   ex('Adductor Machine','Paha Depan',2,'12-15',60),
+   ex('Smith Calf Raise','Betis',4,'12-15',60)]},
+ {id:uid(),name:'Upper B',focus:'Punggung & bahu · volume',exercises:[
+   ex('Barbell Bench Press','Dada',4,'6-8',150,'Pakai power rack + safety.'),
+   ex('Lat Pulldown','Punggung',3,'10-12',90),
+   ex('Iso-Lateral Row','Punggung',3,'8-10',90),
+   ex('Pec Fly Machine','Dada',3,'12-15',60),
+   ex('Rear Delt Fly Machine','Bahu',3,'15-20',60),
+   ex('Assisted Chin-Up','Punggung',2,'8-12',90),
+   ex('Preacher Curl','Bisep',3,'10-12',60),
+   ex('Overhead Cable Extension','Trisep',3,'12-15',60)]},
+ {id:uid(),name:'Lower B',focus:'Glute & hamstring',exercises:[
+   ex('Hip Thrust Machine','Glute',4,'8-10',120,'Tahan 1 detik di atas.'),
+   ex('Plate Leg Press / Hack Squat','Paha Depan',3,'10-12',120),
+   ex('Prone Leg Curl','Paha Belakang',3,'10-12',75),
+   ex('Bulgarian Split Squat','Paha Depan',3,'10',90,'Reps per kaki.'),
+   ex('45° Back Extension','Punggung',3,'12-15',60),
+   ex('Abductor Machine','Glute',3,'15-20',60),
+   ex('Cable Crunch','Perut',3,'12-15',60),
+   ex('Treadmill Incline Walk','Kardio',1,'15',0,'Kolom kiri = kecepatan (km/j), kanan = menit.')]}
+]};}
+
+function blank(){return {plan:defaultPlan(),sessions:[],active:null,settings:{rest:60,sound:true,vibrate:true,restAuto:true,restPerEx:false,countdown:true},bw:[]};}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.plan){const r=Object.assign(blank(),s);r.settings=Object.assign(blank().settings,s.settings||{});return r;}}catch(e){}return blank();}
+let S=load();
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){toast('Gagal menyimpan');}}
+
+/* ============ HELPERS ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n;};
+const isCardio=m=>m==='Kardio';
+const e1rm=(w,r)=>r>0&&w>0?w*(1+r/30):0;
+const fmtDur=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');};
+const fmtVol=v=>v>=10000?(v/1000).toFixed(1)+'t':Math.round(v).toLocaleString('id-ID');
+const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const BULAN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmtDate=t=>{const d=new Date(t);return `${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]}`;};
+function weekStart(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime();}
+function sessVolume(s){return s.exercises.reduce((a,x)=>isCardio(x.muscle)?a:a+x.sets.reduce((b,z)=>b+num(z.w)*num(z.r),0),0);}
+function sessSets(s){return s.exercises.reduce((a,x)=>a+x.sets.length,0);}
+function lastSets(name){for(let i=S.sessions.length-1;i>=0;i--){const x=S.sessions[i].exercises.find(e=>e.name===name);if(x)return x.sets;}return null;}
+function bestE1(name){let b=0;S.sessions.forEach(s=>s.exercises.forEach(x=>{if(x.name===name)x.sets.forEach(z=>b=Math.max(b,e1rm(num(z.w),num(z.r))));}));return b;}
+function repLow(r){const n=parseInt(r);return isNaN(n)?'':n;}
+
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,2200);}
+
+/* audio + vibrate */
+let AC;function unlockAudio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();}
+function tone(f,d,v=.5,when=0){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+when;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.03);}
+function tickSnd(){if(S.settings.sound)tone(880,.14,.6);}
+function warnSnd(){if(S.settings.sound){tone(660,.12,.45);tone(660,.12,.45,.18);}}
+function beep(){if(!S.settings.sound)return;tone(1046,.22,.7);tone(1318,.22,.7,.24);tone(1568,.7,.7,.48);}
+function buzz(p){if(S.settings.vibrate&&navigator.vibrate)navigator.vibrate(p);}
+
+/* wake lock (layar tetap nyala saat latihan) */
+let wl=null;async function keepAwake(){try{if('wakeLock' in navigator&&S.active&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null);}}catch(e){}}
+function releaseAwake(){try{wl&&wl.release();}catch(e){}wl=null;}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){keepAwake();tickRest();}});
+
+/* ============ ILUSTRASI GERAKAN (animasi stick figure) ============ */
+const f1=v=>Math.round(v*10)/10;
+const SIDE_SEG=[['P','K2'],['K2','A2'],['A2','T2'],['N','P'],['P','K'],['K','A'],['A','T'],['N','E'],['E','W']];
+const FRONT_SEG=[['N','C'],['SL','SR'],['HL','HR'],['HL','KL'],['KL','AL'],['HR','KR'],['KR','AR'],['SL','EL'],['EL','WL'],['SR','ER'],['ER','WR']];
+const o=(b,x)=>Object.assign({},b,x);
+const ST={H:[100,24],N:[100,38],P:[100,86],K:[101,117],A:[100,147],T:[112,149],E:[100,62],W:[100,84]};
+const FR={H:[100,24],N:[100,38],SL:[88,42],SR:[112,42],C:[100,86],HL:[93,88],HR:[107,88],KL:[92,117],KR:[108,117],AL:[91,147],AR:[109,147],EL:[86,64],WL:[85,86],ER:[114,64],WR:[115,86]};
+const FRS=o(FR,{H:[100,36],N:[100,50],SL:[88,54],SR:[112,54],C:[100,98],HL:[92,100],HR:[108,100],KL:[88,120],KR:[112,120],AL:[88,147],AR:[112,147]});
+const pt=(p,k,dx=0,dy=0)=>[f1(p[k][0]+dx),f1(p[k][1]+dy)];
+const plate=(p,k,r=8,dx=0,dy=0)=>{if(!p[k])return '';const[x,y]=pt(p,k,dx,dy);return `<circle cx="${x}" cy="${y}" r="${r}" class="wt"/>`;};
+const grip=(p,k)=>{const[x,y]=pt(p,k);return `<circle cx="${x}" cy="${y}" r="4.5" class="gr"/>`;};
+const cable=(p,k,x2,y2)=>{const[x,y]=pt(p,k);return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" class="cb"/>`;};
+const pad=(p,k,dx,dy,r=6)=>{const[x,y]=pt(p,k,dx,dy);return `<circle cx="${x}" cy="${y}" r="${r}" class="eqf"/>`;};
+const BENCH='<rect x="40" y="99" width="100" height="8" rx="3" class="eqf"/><line x1="58" y1="107" x2="58" y2="148" class="eq"/><line x1="124" y1="107" x2="124" y2="148" class="eq"/>';
+const INC='<line x1="54" y1="62" x2="110" y2="104" class="eqb"/><line x1="110" y1="104" x2="138" y2="104" class="eqb"/><line x1="112" y1="108" x2="112" y2="148" class="eq"/>';
+const SEAT='<line x1="78" y1="34" x2="78" y2="104" class="eqb"/><line x1="78" y1="106" x2="122" y2="106" class="eqb"/><line x1="100" y1="110" x2="100" y2="148" class="eq"/>';
+const SB={H:[90,30],N:[90,44],P:[90,100],K:[124,100],A:[124,146],T:[135,148]};
+const LCB='<line x1="68" y1="40" x2="68" y2="104" class="eqb"/><line x1="68" y1="106" x2="120" y2="106" class="eqb"/><line x1="94" y1="110" x2="94" y2="148" class="eq"/>';
+const LCS={H:[80,34],N:[80,48],P:[82,100],K:[120,100],E:[96,72],W:[110,90]};
+const FLYBG='<rect x="82" y="34" width="36" height="66" rx="5" class="eqf"/>';
+const ABAR={EL:[80,74],WL:[82,96],ER:[120,74],WR:[118,96]};
+const LUNGE_A={H:[100,22],N:[100,36],P:[100,84],K:[110,114],A:[112,147],T:[123,149],K2:[90,114],A2:[76,142],T2:[68,148],E:[98,60],W:[98,82]};
+const LUNGE_B={H:[95,48],N:[94,62],P:[90,112],K:[118,118],K2:[80,142],A2:[58,146],T2:[52,150],E:[94,86],W:[94,108]};
+
+const FIG={
+ bench:{bg:BENCH,a:{H:[46,90],N:[58,94],P:[110,94],K:[138,88],A:[148,147],T:[159,149],E:[74,110],W:[66,82]},b:{E:[62,70],W:[60,46]},prop:p=>plate(p,'W',10),hl:['N-E'],
+  cues:['Berbaring, mata tepat di bawah bar. Kaki menapak, belikat ditarik ke belakang-bawah.','Turunkan bar pelan ke dada tengah, siku sekitar 45° dari badan.','Dorong bar naik sampai lengan lurus tanpa mengangkat pantat.']},
+ incline:{bg:INC,a:{H:[54,54],N:[62,64],P:[112,96],K:[140,90],A:[150,147],T:[161,149],E:[82,84],W:[72,62]},b:{E:[60,40],W:[58,16]},prop:p=>plate(p,'W',8),hl:['N-E'],
+  cues:['Atur sandaran ±30°. Duduk mantap, punggung atas menempel.','Turunkan beban ke dada atas dengan kontrol 2–3 detik.','Dorong ke atas, jangan kunci siku terlalu keras di atas.']},
+ seatedPress:{bg:SEAT,a:o(SB,{E:[74,66],W:[98,64]}),b:{E:[114,56],W:[138,58]},prop:p=>plate(p,'W',7),hl:['N-E'],
+  cues:['Atur kursi sampai pegangan sejajar dada tengah.','Dada dibusungkan, punggung menempel sandaran.','Dorong ke depan sampai hampir lurus, kembali pelan sampai dada terasa meregang.']},
+ shoulderPress:{bg:SEAT,a:o(SB,{E:[78,66],W:[86,44]}),b:{E:[92,22],W:[94,-2]},prop:p=>plate(p,'W',7),hl:['N-E'],
+  cues:['Duduk tegak, beban start sejajar telinga, siku sedikit ke depan.','Dorong lurus ke atas tanpa melengkungkan punggung bawah.','Turunkan pelan sampai tangan kembali setinggi dagu/telinga.']},
+ pulldown:{bg:'<line x1="80" y1="110" x2="120" y2="110" class="eqb"/><line x1="100" y1="114" x2="100" y2="148" class="eq"/><circle cx="130" cy="94" r="7" class="eqf"/>',
+  a:{H:[100,48],N:[100,62],P:[98,106],K:[128,104],A:[128,146],T:[139,148],E:[104,38],W:[106,14]},b:{E:[88,84],W:[104,62]},prop:p=>cable(p,'W',106,-10)+grip(p,'W'),hl:['N-E','N-P'],
+  cues:['Kunci paha di bawah bantalan, pegang bar sedikit lebih lebar dari bahu.','Tarik bar ke dada atas dengan menurunkan siku ke arah pinggang.','Naikkan pelan sampai lengan lurus dan punggung terasa meregang.']},
+ row:{bg:'<line x1="60" y1="112" x2="100" y2="112" class="eqb"/><line x1="148" y1="90" x2="148" y2="126" class="eqb"/><circle cx="186" cy="104" r="6" class="eqf"/>',
+  a:{H:[92,55],N:[88,68],P:[80,108],K:[112,94],A:[140,110],T:[146,100],E:[104,78],W:[128,82]},b:{H:[74,51],N:[78,64],E:[58,80],W:[82,84]},prop:p=>cable(p,'W',186,104)+grip(p,'W'),hl:['N-E','N-P'],
+  cues:['Duduk tegak, lutut sedikit ditekuk, dada tegap.','Tarik pegangan ke perut sambil memeras belikat ke belakang.','Kembalikan pelan sampai lengan lurus, jangan membungkuk berlebihan.']},
+ bentRow:{bg:'',a:{H:[142,60],N:[130,66],P:[84,82],K:[92,114],A:[88,147],T:[99,149],E:[130,90],W:[128,114]},b:{E:[110,70],W:[112,94]},prop:p=>plate(p,'W',8),hl:['N-E','N-P'],
+  cues:['Badan condong ±45°, punggung lurus (tidak membulat).','Tarik dumbbell ke arah pinggang, siku dekat badan.','Turunkan pelan sampai lengan lurus.']},
+ squat:{bg:'<line x1="36" y1="-8" x2="36" y2="148" class="eq"/><line x1="164" y1="-8" x2="164" y2="148" class="eq"/>',
+  a:{H:[100,24],N:[100,38],P:[100,86],K:[101,117],A:[100,147],T:[112,149],E:[86,50],W:[96,34]},b:{H:[106,61],N:[102,74],P:[82,118],K:[112,122],E:[88,86],W:[98,70]},
+  under:1,prop:p=>plate(p,'N',10,-8,2),hl:['P-K'],cues:['Bar di punggung atas, kaki selebar bahu, ujung kaki sedikit keluar.','Tarik napas, turun dengan pinggul ke belakang & lutut searah jari kaki.','Turun sampai paha ±sejajar lantai, dorong naik lewat tumit.']},
+ legPress:{bg:'<line x1="38" y1="66" x2="70" y2="122" class="eqb"/><line x1="70" y1="122" x2="104" y2="122" class="eqb"/><line x1="86" y1="126" x2="86" y2="148" class="eq"/>',
+  a:{H:[42,58],N:[50,70],P:[84,112],K:[96,80],A:[128,92],T:[130,82],E:[70,96],W:[82,110]},b:{K:[118,92],A:[152,70],T:[154,60]},
+  prop:p=>{const[x,y]=pt(p,'A');return `<line x1="${f1(x-6)}" y1="${f1(y-20)}" x2="${f1(x+10)}" y2="${f1(y+16)}" class="eqb"/>`;},hl:['P-K'],
+  cues:['Punggung & pinggul menempel sandaran, kaki selebar bahu di tengah pijakan.','Turunkan pelan sampai lutut ±90° tanpa pinggul terangkat.','Dorong lewat tumit, jangan kunci lutut di atas.']},
+ lunge:{bg:'',a:LUNGE_A,b:LUNGE_B,prop:p=>plate(p,'W',7),hl:['P-K'],
+  cues:['Pegang dumbbell di samping badan, badan tegak.','Langkah ke depan, turunkan lutut belakang hampir menyentuh lantai.','Dorong lewat tumit kaki depan untuk kembali/melangkah.']},
+ bulgarian:{bg:'<rect x="40" y="104" width="34" height="8" rx="3" class="eqf"/><line x1="56" y1="112" x2="56" y2="148" class="eq"/>',
+  a:o(LUNGE_A,{K2:[86,110],A2:[64,106],T2:[56,104]}),b:o(LUNGE_B,{K2:[82,140],A2:[64,106],T2:[56,104]}),prop:p=>plate(p,'W',7),hl:['P-K'],
+  cues:['Punggung kaki belakang di atas bangku, kaki depan ±2 langkah di depan.','Turun lurus ke bawah sampai paha depan ±sejajar lantai.','Dorong naik lewat tumit depan. Selesaikan semua reps, lalu ganti kaki.']},
+ hinge:{bg:'',a:{H:[94,24],N:[94,38],P:[92,86],K:[93,117],A:[90,147],T:[101,149],E:[94,62],W:[94,86]},b:{P:[84,84],K:[92,116],N:[128,64],H:[140,58],E:[128,88],W:[126,112]},
+  prop:p=>plate(p,'W',10),hl:['P-K','N-P'],cues:['Berdiri tegak, bar dekat paha, lutut sedikit ditekuk.','Dorong pinggul ke belakang, bar meluncur dekat kaki, punggung tetap lurus.','Turun sampai hamstring terasa meregang, lalu dorong pinggul ke depan untuk berdiri.']},
+ legCurl:{bg:LCB,a:o(LCS,{A:[156,104],T:[160,94]}),b:{A:[112,136],T:[122,140]},prop:p=>pad(p,'A',0,7),hl:['P-K'],
+  cues:['Atur sandaran supaya lutut sejajar poros mesin, pad di atas paha terkunci.','Tekuk lutut, tarik pad ke bawah sejauh mungkin.','Kembalikan pelan, jangan biarkan beban terhempas.']},
+ legExt:{bg:LCB,a:o(LCS,{A:[120,138],T:[131,141]}),b:{A:[156,92],T:[160,82]},prop:p=>pad(p,'A',6,3),hl:['P-K'],
+  cues:['Lutut sejajar poros mesin, pad di depan pergelangan kaki.','Luruskan kaki sampai penuh, tahan 1 detik di atas.','Turunkan pelan selama 2–3 detik.']},
+ proneCurl:{bg:'<rect x="28" y="99" width="124" height="8" rx="3" class="eqf"/><line x1="50" y1="107" x2="50" y2="148" class="eq"/><line x1="130" y1="107" x2="130" y2="148" class="eq"/>',
+  a:{H:[34,86],N:[46,92],P:[98,94],K:[140,94],A:[176,94],T:[182,104],E:[54,116],W:[68,112]},b:{A:[136,58],T:[146,54]},prop:p=>pad(p,'A',0,-7),hl:['P-K'],
+  cues:['Tengkurap, lutut tepat di ujung bantalan, pad di atas tumit.','Tekuk lutut tarik pad ke arah pantat, pinggul tetap menempel.','Turunkan pelan sampai kaki hampir lurus.']},
+ hipThrust:{bg:'<rect x="30" y="90" width="34" height="58" rx="5" class="eqf"/>',
+  a:{H:[48,82],N:[60,92],P:[94,124],K:[126,104],A:[134,147],T:[145,149],E:[80,112],W:[94,118]},b:{H:[48,84],P:[100,96],K:[132,96],E:[84,100],W:[100,92]},prop:p=>plate(p,'P',10,0,-8),hl:['P-K'],
+  cues:['Punggung atas di bantalan, bantalan beban di atas pinggul, kaki selebar bahu.','Dorong pinggul ke atas sampai badan lurus dari bahu ke lutut.','Peras glute 1 detik di atas, dagu sedikit ditekuk, turunkan pelan.']},
+ curl:{bg:'',a:o(ST,{E:[102,62],W:[104,86]}),b:{W:[120,48]},prop:p=>plate(p,'W',6),hl:['N-E'],
+  cues:['Berdiri tegak, siku menempel di samping badan.','Angkat beban dengan menekuk siku, tanpa mengayun badan.','Turunkan pelan sampai lengan hampir lurus.']},
+ preacher:{bg:'<line x1="96" y1="60" x2="122" y2="86" class="eqb"/><line x1="110" y1="90" x2="110" y2="148" class="eq"/>',
+  a:{H:[86,30],N:[86,44],P:[84,100],K:[118,102],A:[118,146],T:[129,148],E:[114,74],W:[134,94]},b:{W:[110,50]},prop:p=>plate(p,'W',6),hl:['N-E'],
+  cues:['Ketiak menempel di ujung bantalan, lengan atas rata di pad.','Curl beban ke atas sampai bisep berkontraksi penuh.','Turunkan pelan sampai hampir lurus, jangan dihempas.']},
+ pushdown:{bg:'',a:o(ST,{E:[104,62],W:[114,48]}),b:{W:[108,86]},prop:p=>cable(p,'W',118,-10)+grip(p,'W'),hl:['N-E'],
+  cues:['Berdiri dekat kabel, siku dikunci di samping badan.','Dorong tali/bar ke bawah sampai lengan lurus.','Naikkan pelan sampai lengan bawah ±sejajar lantai.']},
+ ohExt:{bg:'',a:o(ST,{E:[110,16],W:[92,28]}),b:{W:[120,-6]},prop:p=>cable(p,'W',60,148)+grip(p,'W'),hl:['N-E'],
+  cues:['Membelakangi kabel, tali di belakang kepala, siku menghadap depan.','Luruskan lengan ke atas/depan tanpa menggerakkan siku.','Turunkan pelan sampai trisep terasa meregang.']},
+ skull:{bg:BENCH,a:{H:[46,90],N:[58,94],P:[110,94],K:[138,88],A:[148,147],T:[159,149],E:[62,66],W:[44,76]},b:{W:[64,42]},prop:p=>plate(p,'W',7),hl:['N-E'],
+  cues:['Berbaring, bar di atas dada dengan lengan lurus.','Tekuk siku saja, turunkan bar ke arah dahi/belakang kepala.','Luruskan kembali, lengan atas tetap diam.']},
+ lateral:{v:'front',bg:'',a:FR,b:{EL:[66,44],WL:[44,46],ER:[134,44],WR:[156,46]},prop:p=>plate(p,'WL',6)+plate(p,'WR',6),hl:['SL-EL','SR-ER'],
+  cues:['Berdiri tegak, beban di samping, siku sedikit ditekuk.','Angkat ke samping sampai setinggi bahu, pimpin dengan siku.','Turunkan pelan 2–3 detik, jangan mengayun.']},
+ fly:{v:'front',bg:FLYBG,a:o(FRS,{EL:[66,56],WL:[48,50],ER:[134,56],WR:[152,50]}),b:{EL:[84,68],WL:[97,60],ER:[116,68],WR:[103,60]},prop:p=>grip(p,'WL')+grip(p,'WR'),hl:['SL-SR','SL-EL','SR-ER'],
+  cues:['Atur kursi supaya pegangan sejajar dada, punggung menempel.','Rapatkan pegangan di depan dada dengan siku sedikit ditekuk.','Buka pelan sampai dada terasa meregang.']},
+ rearDelt:{v:'front',bg:FLYBG,a:o(FRS,{EL:[84,68],WL:[97,60],ER:[116,68],WR:[103,60]}),b:{EL:[66,56],WL:[48,50],ER:[134,56],WR:[152,50]},prop:p=>grip(p,'WL')+grip(p,'WR'),hl:['SL-EL','SR-ER'],
+  cues:['Duduk menghadap bantalan, dada menempel, pegang handle.','Tarik ke belakang membentuk busur, lengan hampir lurus.','Kembalikan pelan. Pakai beban ringan, rasakan bahu belakang.']},
+ cableCross:{v:'front',bg:'',a:o(FR,{EL:[70,40],WL:[52,30],ER:[130,40],WR:[148,30]}),b:{EL:[82,62],WL:[97,76],ER:[118,62],WR:[103,76]},
+  prop:p=>cable(p,'WL',6,-8)+cable(p,'WR',194,-8)+grip(p,'WL')+grip(p,'WR'),hl:['SL-SR','SL-EL','SR-ER'],cues:['Pulley di posisi atas, satu kaki maju, badan sedikit condong.','Tarik kedua handle ke bawah-depan sampai bertemu di depan perut.','Buka pelan sampai dada meregang.']},
+ abductor:{v:'front',bg:FLYBG,a:o(FRS,ABAR),b:{KL:[66,116],KR:[134,116],AL:[64,146],AR:[136,146]},prop:p=>pad(p,'KL',-7,0,5)+pad(p,'KR',7,0,5),hl:['HL-KL','HR-KR'],
+  cues:['Duduk tegak, pad di sisi luar lutut.','Buka kaki ke samping sejauh nyaman, tahan 1 detik.','Kembalikan pelan, jangan biarkan beban terhempas.']},
+ adductor:{v:'front',bg:FLYBG,a:o(FRS,o(ABAR,{KL:[66,116],KR:[134,116],AL:[64,146],AR:[136,146]})),b:{KL:[90,120],KR:[110,120],AL:[90,147],AR:[110,147]},prop:p=>pad(p,'KL',7,0,5)+pad(p,'KR',-7,0,5),hl:['HL-KL','HR-KR'],
+  cues:['Duduk tegak, pad di sisi dalam lutut.','Rapatkan kaki dengan kontrol, peras paha dalam.','Buka pelan sampai terasa meregang.']},
+ calf:{bg:'<rect x="98" y="146" width="34" height="6" class="eqf"/>',a:o(ST,{E:[90,50],W:[96,36]}),b:{H:[100,15],N:[100,29],P:[100,77],K:[101,108],A:[98,139],E:[90,41],W:[96,27]},under:1,prop:p=>plate(p,'N',10,-8,2),hl:['K-A'],
+  cues:['Ujung kaki di pijakan, tumit menggantung.','Jinjit setinggi mungkin, tahan 1 detik.','Turunkan tumit pelan sampai betis meregang penuh.']},
+ crunch:{bg:'',a:{H:[104,48],N:[102,62],P:[100,112],K:[118,144],A:[86,146],T:[78,148],E:[116,66],W:[108,48]},b:{H:[150,86],N:[140,92],E:[152,108],W:[148,88]},prop:p=>cable(p,'W',108,-10)+grip(p,'W'),hl:['N-P'],
+  cues:['Berlutut di depan kabel, tali dipegang di samping kepala.','Gulung badan ke bawah (bukan menarik dengan tangan), siku ke arah paha.','Kembali pelan, pinggul tetap diam.']},
+ kneeRaise:{bg:'<line x1="84" y1="20" x2="84" y2="100" class="eqb"/><line x1="86" y1="58" x2="124" y2="58" class="eqb"/>',
+  a:{H:[96,24],N:[96,38],P:[96,92],K:[98,122],A:[96,148],T:[106,150],E:[98,56],W:[120,54]},b:{K:[128,84],A:[130,114],T:[140,116]},hl:['N-P'],
+  cues:['Lengan bawah di bantalan, punggung menempel sandaran.','Angkat lutut ke arah dada dengan menggulung pinggul.','Turunkan pelan tanpa mengayun.']},
+ backExt:{bg:'<line x1="84" y1="98" x2="106" y2="80" class="eqb"/><line x1="106" y1="84" x2="150" y2="148" class="eq"/><circle cx="150" cy="140" r="6" class="eqf"/>',
+  a:{P:[100,88],K:[124,116],A:[146,142],T:[156,142],N:[86,134],H:[82,147],E:[96,108],W:[86,118]},b:{N:[69,52],H:[60,42],E:[78,70],W:[70,80]},hl:['N-P'],
+  cues:['Pinggul tepat di ujung bantalan, tumit terkunci.','Turunkan badan dengan punggung lurus.','Angkat sampai badan segaris dengan kaki, jangan melengkung berlebihan.']},
+ chinUp:{bg:'<line x1="60" y1="-4" x2="140" y2="-4" class="eqb"/>',a:{W:[100,-2],E:[102,22],H:[100,44],N:[100,56],P:[100,104],K:[106,128],A:[96,148],T:[104,150]},
+  b:{E:[114,30],H:[100,14],N:[100,28],P:[100,76],K:[106,100],A:[96,120],T:[104,122]},hl:['N-E','N-P'],
+  cues:['Atur beban bantuan (lebih berat = lebih ringan), lutut di bantalan.','Tarik badan naik sampai dagu melewati pegangan.','Turun pelan sampai lengan lurus.']},
+ dip:{bg:'<circle cx="100" cy="72" r="5" class="eqf"/>',a:{H:[100,30],N:[100,44],P:[100,92],K:[106,116],A:[96,136],T:[104,138],E:[100,58],W:[100,72]},
+  b:{H:[100,50],N:[100,62],P:[100,110],K:[106,134],A:[96,148],T:[104,150],E:[80,58]},hl:['N-E'],
+  cues:['Pegang handle, lengan lurus, badan tegak.','Tekuk siku turunkan badan sampai siku ±90°.','Dorong naik sampai lengan lurus.']},
+ plank:{bg:'',a:{H:[40,108],N:[52,112],P:[110,118],K:[140,128],A:[168,138],T:[172,148],E:[52,146],W:[72,146]},b:{P:[110,113]},hl:['N-P'],
+  cues:['Siku tepat di bawah bahu, badan lurus dari kepala ke tumit.','Kencangkan perut & glute, jangan biarkan pinggul turun.','Tahan sesuai target, napas tetap jalan. (Kolom reps = detik)']},
+ walk:{bg:'<rect x="30" y="146" width="150" height="5" rx="2" class="eqf"/><line x1="160" y1="146" x2="168" y2="60" class="eq"/><line x1="150" y1="58" x2="176" y2="58" class="eqb"/>',
+  a:{H:[102,24],N:[101,38],P:[100,86],K:[110,116],A:[116,146],T:[127,146],K2:[92,116],A2:[78,140],T2:[72,146],E:[94,62],W:[104,80]},
+  b:{K:[92,116],A:[78,140],T:[72,146],K2:[110,116],A2:[116,146],T2:[127,146],E:[108,62],W:[118,78]},hl:['P-K'],
+  cues:['Atur incline 8–12% dan kecepatan 4,5–5,5 km/j.','Jalan tegak tanpa berpegangan ke handle.','Kolom kiri = kecepatan, kanan = menit.']},
+ bag:{bg:'<rect x="160" y="10" width="22" height="80" rx="10" class="eqf"/><line x1="171" y1="-8" x2="171" y2="10" class="eq"/>',
+  a:o(ST,{K:[96,117],A:[90,147],T:[101,149],K2:[108,116],A2:[116,146],T2:[127,148],E:[110,54],W:[118,40]}),b:{E:[126,40],W:[152,38],H:[104,25]},hl:['N-E','E-W'],
+  cues:['Kuda-kuda: kaki selebar bahu, tangan menjaga dagu.','Pukul lurus, putar pinggul, kembalikan tangan ke guard.','Kolom reps = menit per ronde.']},
+ kickback:{bg:'',a:{H:[118,30],N:[112,44],P:[100,88],K:[101,117],A:[100,147],T:[112,149],K2:[99,117],A2:[97,146],T2:[107,148],E:[124,62],W:[138,68]},
+  b:{K2:[76,108],A2:[54,118],T2:[48,128]},prop:p=>cable(p,'A2',190,146),hl:['P-K2'],
+  cues:['Pasang strap di pergelangan kaki, pegang rangka mesin.','Dorong kaki ke belakang dengan glute, punggung tetap lurus.','Kembalikan pelan. Selesaikan satu sisi, lalu ganti.']},
+ straightArm:{bg:'',a:o(ST,{H:[108,26],N:[106,40],E:[124,22],W:[138,6]}),b:{E:[116,64],W:[118,88]},prop:p=>cable(p,'W',170,-10)+grip(p,'W'),hl:['N-E'],
+  cues:['Berdiri sedikit condong, lengan hampir lurus memegang bar/tali.','Tarik ke bawah ke arah paha dengan menggerakkan bahu, bukan siku.','Naikkan pelan sampai lat terasa meregang.']},
+ facePull:{bg:'',a:o(ST,{E:[122,46],W:[146,40]}),b:{E:[98,34],W:[118,26]},prop:p=>cable(p,'W',196,28)+grip(p,'W'),hl:['N-E'],
+  cues:['Pulley setinggi wajah, pegang tali dengan ibu jari ke belakang.','Tarik ke arah wajah, siku tinggi & tangan terbuka ke samping.','Kembali pelan. Fokus bahu belakang.']}
+};
+FIG.smithIncline=o(FIG.incline,{bg:INC+'<line x1="66" y1="-8" x2="66" y2="148" class="eq"/>',cues:['Atur bangku ±30° di bawah Smith, bar segaris dada atas.','Buka pengait, turunkan bar ke dada atas 2–3 detik.','Dorong naik, kunci kembali pengait setelah set selesai.']});
+const FIGMAP={'Barbell Bench Press':'bench','Smith Incline Press':'smithIncline','Plate Chest Press':'seatedPress','Plate Decline Press':'seatedPress','Pec Fly Machine':'fly','Cable Crossover':'cableCross','Incline DB Press':'incline','Assisted Dip':'dip','Lat Pulldown':'pulldown','Iso-Lateral Front Pulldown':'pulldown','Seated Cable Row':'row','Iso-Lateral Row':'row','Single-Arm Cable Row':'row','One-Arm DB Row':'bentRow','Assisted Chin-Up':'chinUp','Straight-Arm Pulldown':'straightArm','Barbell Deadlift':'hinge','45° Back Extension':'backExt','DB Shoulder Press':'shoulderPress','Smith Shoulder Press':'shoulderPress','Cable Lateral Raise':'lateral','DB Lateral Raise':'lateral','Rear Delt Fly Machine':'rearDelt','Face Pull':'facePull','EZ Bar Curl':'curl','Preacher Curl':'preacher','DB Hammer Curl':'curl','Cable Curl':'curl','Incline DB Curl':'curl','Cable Pushdown':'pushdown','Overhead Cable Extension':'ohExt','EZ Skull Crusher':'skull','Barbell Back Squat':'squat','Smith Squat':'squat','Plate Leg Press / Hack Squat':'legPress','Leg Extension':'legExt','Bulgarian Split Squat':'bulgarian','Goblet Squat':'squat','DB Walking Lunge':'lunge','Romanian Deadlift':'hinge','Seated Leg Curl':'legCurl','Prone Leg Curl':'proneCurl','Hip Thrust Machine':'hipThrust','Cable Glute Kickback':'kickback','Abductor Machine':'abductor','Adductor Machine':'adductor','Smith Calf Raise':'calf','Leg Press Calf Raise':'calf',"Captain's Chair Knee Raise":'kneeRaise','Cable Crunch':'crunch','Plank':'plank','Treadmill Incline Walk':'walk','Treadmill Run':'walk','Punching Bag Rounds':'bag'};
+const MDEF={'Dada':'bench','Punggung':'row','Bahu':'lateral','Bisep':'curl','Trisep':'pushdown','Paha Depan':'squat','Paha Belakang':'hinge','Glute':'hipThrust','Betis':'calf','Perut':'crunch','Kardio':'walk'};
+function figKey(n,m){return FIGMAP[n]||MDEF[m]||'curl';}
+function figSVG(key,t){
+  const f=FIG[key]||FIG.curl,e=(1-Math.cos(Math.PI*t))/2,p={};
+  for(const k in f.a){const A=f.a[k],B=f.b[k]||A;p[k]=[A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e];}
+  const segs=f.v==='front'?FRONT_SEG:SIDE_SEG,hl=f.hl||[];
+  let s='<line x1="-10" y1="151" x2="210" y2="151" class="fl"/>'+(f.bg||'')+(f.under&&f.prop?f.prop(p):'');
+  segs.forEach(([a,b])=>{if(!p[a]||!p[b])return;const k=a+'-'+b;s+=`<line x1="${f1(p[a][0])}" y1="${f1(p[a][1])}" x2="${f1(p[b][0])}" y2="${f1(p[b][1])}" class="lb${hl.includes(k)?' hl':''}${b.endsWith('2')?' dim':''}"/>`;});
+  s+=`<circle cx="${f1(p.H[0])}" cy="${f1(p.H[1])}" r="9" class="hd"/>`;
+  if(f.prop&&!f.under)s+=f.prop(p);
+  return s;
+}
+const FIGVB='viewBox="0 -12 200 166"';
+let lastAnim=0;
+function animLoop(now){
+  if(now-lastAnim>33){lastAnim=now;const els=document.querySelectorAll('svg[data-fig]');
+    if(els.length){const ph=(now%2800)/2800,t=ph<.12?0:ph<.5?(ph-.12)/.38:ph<.62?1:1-(ph-.62)/.38;els.forEach(el=>el.innerHTML=figSVG(el.dataset.fig,t));}}
+  requestAnimationFrame(animLoop);
+}
+requestAnimationFrame(animLoop);
+
+/* ============ REST MODAL ============ */
+let pendingStart=null;
+function restFor(x){return S.settings.restPerEx&&x.rest?x.rest:S.settings.rest;}
+function askRest(fn){if(S.active)return toast('Selesaikan sesi aktif dulu');pendingStart=fn;restModal(true);}
+function restModal(start){const st=S.settings;
+  modal(`<h2>${start?'Siap latihan? 💪':'Timer istirahat'}</h2>
+  <div class="mute" style="font-size:13px;margin:-6px 0 6px">Timer jalan otomatis setiap kamu mencentang ✓ satu set.</div>
+  <label class="switch"><span><b>Rest otomatis</b><br><small class="mute">Mulai hitung mundur setelah set selesai</small></span><input type="checkbox" id="rm_auto" ${st.restAuto?'checked':''}></label>
+  <div class="field" style="margin-top:12px"><label>Lama istirahat</label>
+   <div class="chips">${[30,45,60,90,120,180].map(v=>`<button class="chip ${v===st.rest?'on':''}" data-a="restPreset" data-v="${v}">${v<60?v+' dtk':(v/60).toString().replace('.',',')+' mnt'}</button>`).join('')}</div>
+   <div class="row"><button class="btn" data-a="restStep" data-v="-5">−5</button><input id="rm_sec" inputmode="numeric" value="${st.rest}" style="text-align:center;font-weight:700;font-size:20px"><button class="btn" data-a="restStep" data-v="5">+5</button><span class="mute">detik</span></div></div>
+  <label class="switch"><span>Pakai rest per gerakan<br><small class="mute">Ikuti angka di Program (mis. squat 150 dtk)</small></span><input type="checkbox" id="rm_perex" ${st.restPerEx?'checked':''}></label>
+  <label class="switch"><span>Bunyi hitung mundur<br><small class="mute">Bip di sisa 10 dtk lalu 3-2-1, bunyi panjang saat habis</small></span><input type="checkbox" id="rm_cd" ${st.countdown?'checked':''}></label>
+  <label class="switch"><span>Suara</span><input type="checkbox" id="rm_snd" ${st.sound?'checked':''}></label>
+  <div class="row" style="margin-top:14px"><button class="btn grow" data-a="testSound">🔊 Tes suara</button><button class="btn acc grow" data-a="saveRest">${start?'▶ Mulai latihan':'Simpan'}</button></div>`);}
+function exInfoModal(n,m){const k=figKey(n,m),f=FIG[k]||FIG.curl,lib=LIB.find(l=>l.n===n);
+  let note='';S.plan.days.forEach(d=>d.exercises.forEach(x=>{if(x.name===n&&x.note)note=x.note;}));
+  modal(`<h2>${esc(n)}</h2><div class="figbig"><svg class="fig" data-fig="${k}" ${FIGVB}></svg></div>
+  <div class="row" style="gap:6px;margin:12px 0 8px;flex-wrap:wrap"><span class="tag" style="color:${MCOLOR[m]||'#aaa'}">${esc(m)}</span>${lib?`<span class="tag">${esc(lib.e)}</span>`:''}<span class="tag" style="color:var(--acc)">● otot yang dilatih</span></div>
+  <ol class="cues">${f.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${note?`<div class="note" style="margin-bottom:12px">💡 ${esc(note)}</div>`:''}
+  <a class="btn block" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(n+' proper form')}">▶ Lihat video contoh di YouTube</a>
+  <button class="btn acc block" data-a="closeModal" style="margin-top:8px">Tutup</button>`);}
+
+/* ============ VIEWS ============ */
+let tab='workout',openHist=null,progEx=null,libFilter='Semua',libCtx=null;
+
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  $('view').innerHTML=({workout:vWorkout,plan:vPlan,history:vHistory,progress:vProgress})[tab]();
+  if(tab==='progress')drawProgress();
+}
+
+function nextDayIdx(){const d=S.plan.days;if(!d.length)return -1;const last=[...S.sessions].reverse().find(s=>d.some(x=>x.id===s.dayId));if(!last)return 0;return (d.findIndex(x=>x.id===last.dayId)+1)%d.length;}
+
+function vWorkout(){
+  if(S.active)return vActive();
+  const days=S.plan.days,ni=nextDayIdx(),nd=days[ni];
+  const ws=weekStart(Date.now()),thisWeek=S.sessions.filter(s=>s.start>=ws);
+  const wvol=thisWeek.reduce((a,s)=>a+sessVolume(s),0);
+  let streak=0;{let w=ws;while(S.sessions.some(s=>s.start>=w&&s.start<w+6048e5)){streak++;w-=6048e5;}}
+  let h=`<div class="hero"><svg class="hexbg" viewBox="0 0 100 100"><path d="M50 4 92 28v44L50 96 8 72V28z" fill="none" stroke="#3ddc84" stroke-width="6"/></svg>
+    <div class="k">${nd?'LATIHAN BERIKUTNYA':'MULAI'}</div>
+    <h2>${nd?esc(nd.name):'Latihan bebas'}</h2>
+    <p>${nd?esc(nd.focus)+' · '+nd.exercises.length+' gerakan':'Buat program dulu di tab Program'}</p>
+    ${nd?`<button class="btn acc block" data-a="startDay" data-d="${ni}">▶ Mulai ${esc(nd.name)}</button>`:''}
+  </div>
+  <div class="stats"><div class="stat"><b>${thisWeek.length}</b><span>Sesi minggu ini</span></div><div class="stat"><b>${fmtVol(wvol)}</b><span>Volume (kg)</span></div><div class="stat"><b>${streak}</b><span>Streak minggu</span></div></div>
+  <div class="sec-title"><h2>Semua hari</h2><span class="sub">Saran: Sen · Sel · Kam · Jum</span></div>`;
+  days.forEach((d,i)=>{const last=[...S.sessions].reverse().find(s=>s.dayId===d.id);
+    h+=`<div class="card day ${i===ni?'next':''}"><div class="num">${i+1}</div><div class="grow"><h3>${esc(d.name)}</h3><div class="meta">${esc(d.focus)} · ${d.exercises.length} gerakan${last?' · terakhir '+fmtDate(last.start):''}</div></div><button class="btn sm ${i===ni?'acc':''}" data-a="startDay" data-d="${i}">Mulai</button></div>`;});
+  h+=`<button class="btn block ghost" data-a="startEmpty" style="margin-top:4px">+ Latihan bebas (kosong)</button>`;
+  return h;
+}
+
+function vActive(){
+  const a=S.active;const tot=a.exercises.reduce((x,e)=>x+e.sets.length,0),done=a.exercises.reduce((x,e)=>x+e.sets.filter(s=>s.done).length,0);
+  let h=`<div class="sesshead"><div class="grow"><div class="k">${esc(a.dayName)}</div><div class="timer" id="sessTimer">${fmtDur(Date.now()-a.start)}</div><div class="prog"><i style="width:${tot?done/tot*100:0}%"></i></div></div>
+    <button class="restchip" data-a="openRestModal">⏱ ${S.settings.restAuto?S.settings.rest+"s":"Off"}</button><button class="btn sm red" data-a="cancelSess" aria-label="Batal">✕</button><button class="btn sm acc" data-a="finishSess">Selesai</button></div>`;
+  a.exercises.forEach((x,i)=>h+=exCard(x,i));
+  h+=`<button class="btn block ghost" data-a="openLib" data-ctx="sess">+ Tambah gerakan</button><div style="height:90px"></div>`;
+  return h;
+}
+
+function exCard(x,i){
+  const prev=lastSets(x.name),c=isCardio(x.muscle);
+  const rows=x.sets.map((s,j)=>{const p=prev&&(prev[j]||prev[prev.length-1]);
+    return `<div class="setrow ${s.done?'done':''}"><span class="sn">${j+1}</span>
+      <span class="prev">${p?esc(p.w)+(c?' km/j':' kg')+' × '+esc(p.r):'—'}${s.pr?'<span class="pr">PR</span>':''}</span>
+      <input inputmode="decimal" data-f="w" data-i="${i}" data-j="${j}" value="${esc(s.w)}" placeholder="${p?esc(p.w):(c?'km/j':'kg')}">
+      <input inputmode="numeric" data-f="r" data-i="${i}" data-j="${j}" value="${esc(s.r)}" placeholder="${p?esc(p.r):repLow(x.reps)}">
+      <button class="chk" data-a="toggleSet" data-i="${i}" data-j="${j}" aria-label="Selesai set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></button></div>`;}).join('');
+  return `<div class="card ex"><div class="row"><button class="thumb" data-a="exInfo" data-n="${esc(x.name)}" data-m="${esc(x.muscle)}" aria-label="Lihat ilustrasi"><svg class="fig" data-fig="${figKey(x.name,x.muscle)}" ${FIGVB}></svg><span>ⓘ</span></button><div class="grow" data-a="exInfo" data-n="${esc(x.name)}" data-m="${esc(x.muscle)}"><h3>${esc(x.name)}</h3>
+      <div class="target"><span class="tag" style="color:${MCOLOR[x.muscle]||'#aaa'}">${esc(x.muscle)}</span> &nbsp;Target ${x.tsets||x.sets.length}×${esc(x.reps)}${S.settings.restAuto?' · rest '+restFor(x)+'s':''}</div></div>
+      <button class="icon-btn" data-a="exMenu" data-i="${i}" aria-label="Opsi">⋯</button></div>
+    ${x.note?`<div class="note">💡 ${esc(x.note)}</div>`:''}
+    <div class="sets"><div class="sethead"><span>Set</span><span>Sebelumnya</span><span style="text-align:center">${c?'km/j':'kg'}</span><span style="text-align:center">${c?'Menit':'Reps'}</span><span></span></div>${rows}</div>
+    <div class="ex-actions"><button class="btn sm" data-a="addSet" data-i="${i}">+ Set</button><button class="btn sm" data-a="delSet" data-i="${i}">− Set</button><button class="btn sm" data-a="manualRest" data-i="${i}">⏱ Rest</button></div></div>`;
+}
+
+function vPlan(){
+  let h=`<div class="sec-title"><h2>Program latihan</h2><span class="sub">Upper/Lower · 4 hari</span></div>`;
+  S.plan.days.forEach((d,di)=>{
+    h+=`<div class="card"><div class="row" style="align-items:flex-start"><div class="grow">
+      <input class="dayname" data-pd="name" data-d="${di}" value="${esc(d.name)}">
+      <input class="dayfocus" data-pd="focus" data-d="${di}" value="${esc(d.focus)}" placeholder="Fokus hari ini"></div>
+      <button class="icon-btn" data-a="delDay" data-d="${di}" aria-label="Hapus hari" style="color:var(--red)">✕</button></div><div style="margin-top:8px">`;
+    d.exercises.forEach((x,xi)=>{h+=`<div class="pex"><button class="thumb sm" data-a="exInfo" data-n="${esc(x.name)}" data-m="${esc(x.muscle)}"><svg class="fig" ${FIGVB}>${figSVG(figKey(x.name,x.muscle),1)}</svg></button><div class="grow" data-a="editPlanEx" data-d="${di}" data-x="${xi}"><div class="nm">${esc(x.name)}</div><div class="sm"><span style="color:${MCOLOR[x.muscle]}">●</span> ${esc(x.muscle)} · ${x.sets}×${esc(x.reps)}${x.rest?' · '+x.rest+'s':''}</div></div>
+      <div class="ctl"><button data-a="movePlanEx" data-d="${di}" data-x="${xi}" data-v="-1">↑</button><button data-a="movePlanEx" data-d="${di}" data-x="${xi}" data-v="1">↓</button><button data-a="editPlanEx" data-d="${di}" data-x="${xi}">✎</button></div></div>`;});
+    h+=`</div><button class="btn sm block" data-a="openLib" data-ctx="plan" data-d="${di}" style="margin-top:8px">+ Tambah gerakan</button></div>`;});
+  h+=`<button class="btn block" data-a="addDay">+ Tambah hari</button>
+  <div class="card" style="margin-top:14px"><h3 style="font-size:15px;margin-bottom:6px">Cara progres (double progression)</h3>
+  <div class="mute" style="font-size:13px;line-height:1.5">Kalau semua set sudah mencapai batas atas reps (misal 12 di target 8-12) dengan form bagus, naikkan beban di sesi berikutnya: +2,5 kg untuk alat upper body, +5 kg untuk lower body. Sisakan 1–2 reps di tiap set, jangan sampai gagal total di gerakan compound.</div></div>`;
+  return h;
+}
+
+function vHistory(){
+  if(!S.sessions.length)return `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><div>Belum ada riwayat.<br>Selesaikan latihan pertamamu!</div></div>`;
+  const tv=S.sessions.reduce((a,s)=>a+sessVolume(s),0),tm=S.sessions.reduce((a,s)=>a+(s.end-s.start),0);
+  let h=`<div class="stats"><div class="stat"><b>${S.sessions.length}</b><span>Total sesi</span></div><div class="stat"><b>${fmtVol(tv)}</b><span>Total volume</span></div><div class="stat"><b>${Math.round(tm/36e5)}j</b><span>Waktu latihan</span></div></div><div class="sec-title"><h2>Riwayat</h2></div>`;
+  [...S.sessions].reverse().forEach(s=>{const d=new Date(s.start),op=openHist===s.id;
+    h+=`<div class="card hist"><div class="top" data-a="toggleHist" data-id="${s.id}"><div class="date"><b>${d.getDate()}</b><span>${BULAN[d.getMonth()]}</span></div>
+      <div class="grow"><h3 style="font-size:16px">${esc(s.dayName)}</h3><div class="mute" style="font-size:12.5px;margin-top:3px">${HARI[d.getDay()]} · ${fmtDur(s.end-s.start)} · ${fmtVol(sessVolume(s))} kg · ${sessSets(s)} set${s.prs?` · <span style="color:var(--acc2)">🏆 ${s.prs} PR</span>`:''}</div></div><span class="mute">${op?'▴':'▾'}</span></div>
+      ${op?`<div class="detail">${s.exercises.map(x=>`<div class="hx"><b>${esc(x.name)}</b><div>${x.sets.map(z=>esc(z.w)+'×'+esc(z.r)+(z.pr?' 🏆':'')).join(' · ')}</div></div>`).join('')}
+      <div class="row" style="margin-top:6px"><button class="btn sm grow" data-a="repeatSess" data-id="${s.id}">↻ Ulangi sesi ini</button><button class="btn sm red" data-a="delSess" data-id="${s.id}">Hapus</button></div></div>`:''}</div>`;});
+  return h;
+}
+
+function loggedNames(){const m=new Map();S.sessions.forEach(s=>s.exercises.forEach(x=>{if(!isCardio(x.muscle))m.set(x.name,(m.get(x.name)||0)+1);}));return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]);}
+
+function vProgress(){
+  const names=loggedNames();if(!progEx||!names.includes(progEx))progEx=names[0]||null;
+  const wk=Date.now()-7*864e5,ms={};S.sessions.filter(s=>s.start>=wk).forEach(s=>s.exercises.forEach(x=>{ms[x.muscle]=(ms[x.muscle]||0)+x.sets.length;}));
+  const mx=Math.max(10,...Object.values(ms));
+  let h=`<div class="sec-title"><h2>Set per otot · 7 hari</h2><span class="sub">target 10–20</span></div><div class="card">`;
+  MUSCLES.filter(m=>m!=='Kardio').forEach(m=>{const v=ms[m]||0;h+=`<div class="musc"><span>${m}</span><div class="b"><i style="width:${v/mx*100}%;background:${MCOLOR[m]}"></i></div><b style="text-align:right">${v}</b></div>`;});
+  h+=`</div><div class="sec-title"><h2>Progres gerakan</h2></div><div class="card">`;
+  if(names.length){
+    let bw=0,be=0,bv=0;S.sessions.forEach(s=>s.exercises.forEach(x=>{if(x.name===progEx)x.sets.forEach(z=>{const w=num(z.w),r=num(z.r);bw=Math.max(bw,w);be=Math.max(be,e1rm(w,r));bv=Math.max(bv,w*r);});}));
+    h+=`<select id="progSel">${names.map(n=>`<option ${n===progEx?'selected':''}>${esc(n)}</option>`).join('')}</select>
+      <div class="mute" style="font-size:12px;margin:12px 0 4px">Estimasi 1RM (kg) per sesi</div><canvas id="c1"></canvas>
+      <div class="prs"><div><b>${bw}</b><span>Beban maks</span></div><div><b>${Math.round(be)}</b><span>Est. 1RM</span></div><div><b>${Math.round(bv)}</b><span>Volume set terbaik</span></div></div>`;
+  } else h+=`<div class="empty" style="padding:20px">Log latihan dulu untuk melihat grafik.</div>`;
+  h+=`</div><div class="sec-title"><h2>Volume mingguan</h2><span class="sub">8 minggu</span></div><div class="card"><canvas id="c2"></canvas></div>
+  <div class="sec-title"><h2>Berat badan</h2></div><div class="card"><div class="row"><input id="bwIn" inputmode="decimal" placeholder="kg hari ini" value=""><button class="btn acc" data-a="addBw">Simpan</button></div>
+  <canvas id="c3" style="margin-top:12px"></canvas>${S.bw.length?`<div class="mute" style="font-size:12px;margin-top:6px">Terakhir: ${S.bw[S.bw.length-1].w} kg (${fmtDate(S.bw[S.bw.length-1].t)}) · <a href="#" data-a="undoBw" style="color:var(--red)">hapus entri terakhir</a></div>`:''}</div>`;
+  return h;
+}
+
+/* ============ CHARTS ============ */
+function prepCanvas(id){const c=$(id);if(!c)return null;const dpr=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);return {g,W,H};}
+function noData(o){o.g.fillStyle='#8b8b95';o.g.font='13px Inter,sans-serif';o.g.textAlign='center';o.g.fillText('Belum ada data',o.W/2,o.H/2);}
+function axes(o,mn,mx,pad){const {g,W,H}=o;g.font='10.5px Inter,sans-serif';g.textAlign='right';for(let k=0;k<=3;k++){const v=mn+(mx-mn)*k/3,y=pad.t+(1-k/3)*(H-pad.t-pad.b);g.strokeStyle='#26262c';g.beginPath();g.moveTo(pad.l,y);g.lineTo(W-pad.r,y);g.stroke();g.fillStyle='#6d6d77';g.fillText(v>=1000?(v/1000).toFixed(1)+'k':Math.round(v),pad.l-6,y+3);}}
+function lineChart(id,pts,color){
+  const o=prepCanvas(id);if(!o)return;if(!pts.length)return noData(o);
+  const {g,W,H}=o,pad={l:38,r:12,t:12,b:22};let ys=pts.map(p=>p.y),mn=Math.min(...ys),mx=Math.max(...ys);if(mn===mx){mn-=2;mx+=2;}const rg=mx-mn;mn=Math.max(0,mn-rg*.15);mx+=rg*.15;
+  const X=i=>pad.l+(pts.length===1?(W-pad.l-pad.r)/2:i*(W-pad.l-pad.r)/(pts.length-1)),Y=v=>pad.t+(1-(v-mn)/(mx-mn))*(H-pad.t-pad.b);
+  axes(o,mn,mx,pad);
+  const gr=g.createLinearGradient(0,pad.t,0,H-pad.b);gr.addColorStop(0,color+'55');gr.addColorStop(1,color+'00');
+  g.beginPath();pts.forEach((p,i)=>i?g.lineTo(X(i),Y(p.y)):g.moveTo(X(i),Y(p.y)));g.lineTo(X(pts.length-1),H-pad.b);g.lineTo(X(0),H-pad.b);g.closePath();g.fillStyle=gr;g.fill();
+  g.beginPath();pts.forEach((p,i)=>i?g.lineTo(X(i),Y(p.y)):g.moveTo(X(i),Y(p.y)));g.strokeStyle=color;g.lineWidth=2.5;g.lineJoin='round';g.stroke();
+  pts.forEach((p,i)=>{g.beginPath();g.arc(X(i),Y(p.y),3.5,0,7);g.fillStyle='#0b0b0d';g.fill();g.lineWidth=2;g.stroke();});
+  g.fillStyle='#6d6d77';g.textAlign='left';g.fillText(pts[0].x,pad.l,H-6);if(pts.length>1){g.textAlign='right';g.fillText(pts[pts.length-1].x,W-pad.r,H-6);}
+}
+function barChart(id,pts,color){
+  const o=prepCanvas(id);if(!o)return;const {g,W,H}=o,pad={l:38,r:8,t:12,b:22};const mx=Math.max(1,...pts.map(p=>p.y))*1.1;
+  if(!pts.some(p=>p.y))return noData(o);
+  axes(o,0,mx,pad);const bw=(W-pad.l-pad.r)/pts.length;
+  pts.forEach((p,i)=>{const h=(p.y/mx)*(H-pad.t-pad.b),x=pad.l+i*bw+bw*.18;g.fillStyle=i===pts.length-1?color:color+'88';g.beginPath();(g.roundRect?g.roundRect(x,H-pad.b-h,bw*.64,h,[4,4,0,0]):g.rect(x,H-pad.b-h,bw*.64,h));g.fill();
+    g.fillStyle='#6d6d77';g.textAlign='center';g.font='10px Inter,sans-serif';g.fillText(p.x,x+bw*.32,H-6);});
+}
+function drawProgress(){
+  if(progEx){const pts=[];S.sessions.forEach(s=>{let b=0;s.exercises.forEach(x=>{if(x.name===progEx)x.sets.forEach(z=>b=Math.max(b,e1rm(num(z.w),num(z.r))));});if(b){const d=new Date(s.start);pts.push({x:d.getDate()+' '+BULAN[d.getMonth()],y:Math.round(b*10)/10});}});lineChart('c1',pts,'#3ddc84');}
+  const ws=weekStart(Date.now()),wk=[];for(let k=7;k>=0;k--){const a=ws-k*6048e5,d=new Date(a);wk.push({x:d.getDate()+'/'+(d.getMonth()+1),y:S.sessions.filter(s=>s.start>=a&&s.start<a+6048e5).reduce((t,s)=>t+sessVolume(s),0)});}
+  barChart('c2',wk,'#3da5ff');
+  lineChart('c3',S.bw.slice(-30).map(b=>{const d=new Date(b.t);return {x:d.getDate()+' '+BULAN[d.getMonth()],y:b.w};}),'#ff8a3d');
+}
+
+/* ============ REST TIMER ============ */
+let restEnd=0,restDur=0,restIv=null;
+let lastTick=null;
+function startRest(sec){if(!sec)return;lastTick=null;$('rest').classList.remove('urgent');restDur=sec;restEnd=Date.now()+sec*1000;$('rest').classList.remove('hidden','ding');clearInterval(restIv);restIv=setInterval(tickRest,250);tickRest();}
+function tickRest(){if(!restEnd)return;const left=restEnd-Date.now();
+  if(left<=0){restEnd=0;clearInterval(restIv);$('rest').classList.remove('urgent');$('rtime').textContent='GO!';$('rfill').style.width='0%';$('rest').classList.add('ding');beep();buzz([300,120,300,120,500]);setTimeout(()=>{if(!restEnd)$('rest').classList.add('hidden');},4000);return;}
+  const sec=Math.ceil(left/1000);
+  if(sec!==lastTick){if(S.settings.countdown&&lastTick!==null){if(sec<=3&&sec>=1){tickSnd();buzz(80);}else if(sec===10&&restDur>15)warnSnd();}lastTick=sec;}
+  $('rest').classList.toggle('urgent',sec<=3);
+  $('rtime').textContent=fmtDur(left+999);$('rfill').style.width=Math.min(100,left/(restDur*1000)*100)+'%';}
+function stopRest(){restEnd=0;clearInterval(restIv);$('rest').classList.add('hidden');}
+setInterval(()=>{const t=$('sessTimer');if(t&&S.active)t.textContent=fmtDur(Date.now()-S.active.start);},1000);
+
+/* ============ MODAL ============ */
+function modal(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('modal').classList.remove('hidden');}
+function closeModal(){$('modal').classList.add('hidden');pendingStart=null;}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+function libList(){
+  const q=($('libq')?.value||'').trim().toLowerCase();
+  let items=LIB.filter(x=>(libFilter==='Semua'||x.m===libFilter)&&(!q||x.n.toLowerCase().includes(q)||x.e.toLowerCase().includes(q)));
+  let h=items.map(x=>`<div class="libitem" data-a="pickLib" data-n="${esc(x.n)}" data-m="${esc(x.m)}"><span class="thumb sm"><svg class="fig" ${FIGVB}>${figSVG(figKey(x.n,x.m),1)}</svg></span><div class="grow"><b>${esc(x.n)}</b><div><span style="color:${MCOLOR[x.m]}">●</span> ${esc(x.m)} · ${esc(x.e)}</div></div><span class="btn sm">Tambah</span></div>`).join('');
+  if(q)h=`<div class="libitem" data-a="pickLib" data-n="${esc($('libq').value.trim())}" data-m="${libFilter==='Semua'?'Dada':esc(libFilter)}"><div class="grow"><b>+ Buat "${esc($('libq').value.trim())}"</b><div>Gerakan custom${libFilter==='Semua'?' (otot bisa diedit nanti)':''}</div></div></div>`+h;
+  $('libList').innerHTML=h||'<div class="empty">Tidak ditemukan</div>';
+}
+function openLib(ctx){libCtx=ctx;libFilter='Semua';
+  modal(`<h2>Tambah gerakan</h2><input id="libq" placeholder="Cari gerakan atau alat…" autocomplete="off"><div class="chips" style="margin-top:10px">${['Semua',...MUSCLES].map(m=>`<button class="chip ${m==='Semua'?'on':''}" data-a="libChip" data-m="${m}">${m}</button>`).join('')}</div><div id="libList"></div>`);libList();}
+
+function editExModal(x,title,saveAct,extra=''){
+  modal(`<h2>${title}</h2>
+  <div class="field"><label>Nama gerakan</label><input id="fe_n" value="${esc(x.name)}"></div>
+  <div class="field"><label>Otot utama</label><select id="fe_m">${MUSCLES.map(m=>`<option ${m===x.muscle?'selected':''}>${m}</option>`).join('')}</select></div>
+  <div class="grid3"><div class="field"><label>Set</label><input id="fe_s" inputmode="numeric" value="${x.sets}"></div><div class="field"><label>Reps</label><input id="fe_r" value="${esc(x.reps)}"></div><div class="field"><label>Istirahat (s)</label><input id="fe_t" inputmode="numeric" value="${x.rest}"></div></div>
+  <div class="field"><label>Catatan / cue</label><textarea id="fe_no" rows="2">${esc(x.note||'')}</textarea></div>
+  <button class="btn acc block" data-a="${saveAct}">Simpan</button>${extra}`);}
+function readExForm(x){x.name=$('fe_n').value.trim()||x.name;x.muscle=$('fe_m').value;x.sets=Math.max(1,parseInt($('fe_s').value)||1);x.reps=$('fe_r').value.trim()||'10';x.rest=Math.max(0,parseInt($('fe_t').value)||0);x.note=$('fe_no').value.trim();}
+
+/* ============ ACTIONS ============ */
+let editRef=null;
+function newSessEx(x){const prev=lastSets(x.name);return {name:x.name,muscle:x.muscle,tsets:Math.max(x.sets,1),reps:x.reps,rest:x.rest,note:x.note||'',sets:Array.from({length:Math.max(x.sets,1)},()=>({w:'',r:'',done:false}))};}
+function startSession(name,dayId,exs){if(S.active)return toast('Selesaikan sesi aktif dulu');S.active={id:uid(),dayId,dayName:name,start:Date.now(),exercises:exs};save();tab='workout';render();keepAwake();window.scrollTo(0,0);}
+
+const A={
+  tab:d=>{tab=d.t;render();window.scrollTo(0,0);},
+  startDay:d=>askRest(()=>{const day=S.plan.days[+d.d];startSession(day.name,day.id,day.exercises.map(newSessEx));}),
+  startEmpty:()=>askRest(()=>startSession('Latihan bebas',null,[])),
+  openRestModal:()=>{pendingStart=null;restModal(false);},
+  restPreset:d=>{$('rm_sec').value=d.v;document.querySelectorAll('[data-a=restPreset]').forEach(c=>c.classList.toggle('on',c.dataset.v===d.v));},
+  restStep:d=>{const v=Math.max(5,(parseInt($('rm_sec').value)||60)+(+d.v));$('rm_sec').value=v;document.querySelectorAll('[data-a=restPreset]').forEach(c=>c.classList.toggle('on',+c.dataset.v===v));},
+  testSound:()=>{unlockAudio();const snd=S.settings.sound;S.settings.sound=true;[0,700,1400].forEach(ms=>setTimeout(tickSnd,ms));setTimeout(()=>{beep();S.settings.sound=snd;},2100);},
+  saveRest:()=>{const st=S.settings;st.rest=Math.max(5,parseInt($('rm_sec').value)||60);st.restAuto=$('rm_auto').checked;st.restPerEx=$('rm_perex').checked;st.countdown=$('rm_cd').checked;st.sound=$('rm_snd').checked;save();unlockAudio();
+    const f=pendingStart;closeModal();if(f)f();else{render();toast('Timer: '+(st.restAuto?st.rest+' detik':'manual'));}},
+  manualRest:d=>{unlockAudio();startRest(restFor(S.active.exercises[+d.i]));},
+  exInfo:d=>exInfoModal(d.n,d.m),
+  toggleSet:d=>{const x=S.active.exercises[+d.i],s=x.sets[+d.j];
+    if(s.done){s.done=false;s.pr=false;save();render();return;}
+    const prev=lastSets(x.name),p=prev&&(prev[+d.j]||prev[prev.length-1]);
+    const ps=x.sets[+d.j-1];if(s.w===''&&ps&&ps.w!=='')s.w=ps.w;else if(s.w===''&&p)s.w=p.w;if(s.r===''){s.r=p?p.r:String(repLow(x.reps));}
+    if(!num(s.r)){toast('Isi reps dulu');return;}
+    s.done=true;unlockAudio();
+    if(!isCardio(x.muscle)){const e=e1rm(num(s.w),num(s.r)),pb=bestE1(x.name);let cur=0;x.sets.forEach((z,k)=>{if(k!==+d.j&&z.done)cur=Math.max(cur,e1rm(num(z.w),num(z.r)));});
+      if(pb>0&&e>pb&&e>cur){s.pr=true;toast('🏆 PR baru! Est. 1RM '+Math.round(e)+' kg');buzz([60,40,60]);}else buzz(30);}
+    save();render();
+    const allDone=x.sets.every(z=>z.done);if(S.settings.restAuto)startRest(restFor(x));
+    if(allDone){const nx=document.querySelectorAll('.ex')[+d.i+1];if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),150);}
+  },
+  addSet:d=>{const x=S.active.exercises[+d.i],l=x.sets[x.sets.length-1];x.sets.push({w:l?l.w:'',r:'',done:false});save();render();},
+  delSet:d=>{const x=S.active.exercises[+d.i];if(x.sets.length>1){x.sets.pop();save();render();}},
+  exMenu:d=>{const i=+d.i;modal(`<h2>${esc(S.active.exercises[i].name)}</h2>
+    <button class="btn block" data-a="moveSessEx" data-i="${i}" data-v="-1" style="margin-bottom:8px">↑ Pindah ke atas</button>
+    <button class="btn block" data-a="moveSessEx" data-i="${i}" data-v="1" style="margin-bottom:8px">↓ Pindah ke bawah</button>
+    <button class="btn block" data-a="swapSessEx" data-i="${i}" style="margin-bottom:8px">⇄ Ganti gerakan (alat dipakai)</button>
+    <button class="btn block red" data-a="delSessEx" data-i="${i}">Hapus dari sesi</button>`);},
+  moveSessEx:d=>{const a=S.active.exercises,i=+d.i,j=i+ +d.v;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];save();}closeModal();render();},
+  delSessEx:d=>{S.active.exercises.splice(+d.i,1);save();closeModal();render();},
+  swapSessEx:d=>{const x=S.active.exercises[+d.i];openLib({type:'swap',i:+d.i});libFilter=x.muscle;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.m===x.muscle));libList();},
+  cancelSess:()=>{if(confirm('Batalkan sesi ini? Data sesi tidak disimpan.')){S.active=null;save();stopRest();releaseAwake();render();}},
+  finishSess:()=>{const a=S.active;const exs=a.exercises.map(x=>({name:x.name,muscle:x.muscle,sets:x.sets.filter(s=>s.done).map(s=>({w:s.w,r:s.r,pr:!!s.pr}))})).filter(x=>x.sets.length);
+    if(!exs.length){if(confirm('Belum ada set yang dicentang. Buang sesi ini?')){S.active=null;save();stopRest();releaseAwake();render();}return;}
+    const undone=a.exercises.reduce((t,x)=>t+x.sets.filter(s=>!s.done).length,0);
+    if(undone&&!confirm(`${undone} set belum dicentang dan tidak akan disimpan. Selesaikan sesi?`))return;
+    const s={id:a.id,dayId:a.dayId,dayName:a.dayName,start:a.start,end:Date.now(),exercises:exs};s.prs=exs.reduce((t,x)=>t+x.sets.filter(z=>z.pr).length,0);
+    S.sessions.push(s);S.active=null;save();stopRest();releaseAwake();
+    modal(`<div style="text-align:center"><div style="font-size:44px">💪</div><h2 style="margin:6px 0 2px">Latihan selesai!</h2><div class="mute">${esc(s.dayName)} · ${fmtDate(s.start)}</div></div>
+      <div class="sumbig"><div class="stat"><b>${fmtDur(s.end-s.start)}</b><span>Durasi</span></div><div class="stat"><b>${fmtVol(sessVolume(s))}</b><span>Volume kg</span></div><div class="stat"><b>${sessSets(s)}</b><span>Set</span></div></div>
+      ${s.prs?`<div class="card" style="border-color:rgba(255,138,61,.5)"><b style="color:var(--acc2)">🏆 ${s.prs} rekor baru</b><div class="mute" style="font-size:13px;margin-top:4px">${exs.filter(x=>x.sets.some(z=>z.pr)).map(x=>esc(x.name)).join(', ')}</div></div>`:''}
+      <button class="btn acc block" data-a="closeModal">Mantap</button>`);
+    render();},
+  openLib:d=>openLib(d.ctx==='plan'?{type:'plan',d:+d.d}:{type:'sess'}),
+  libChip:d=>{libFilter=d.m;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.m===d.m));libList();},
+  pickLib:d=>{const base={name:d.n,muscle:d.m,sets:3,reps:d.m==='Kardio'?'15':'10-12',rest:d.m==='Kardio'?0:90,note:''};
+    if(libCtx.type==='plan'){S.plan.days[libCtx.d].exercises.push({id:uid(),...base});save();closeModal();render();toast('Ditambahkan ke '+S.plan.days[libCtx.d].name);}
+    else if(libCtx.type==='swap'){const old=S.active.exercises[libCtx.i];const n=newSessEx({...base,sets:old.sets.length,reps:old.reps,rest:old.rest});S.active.exercises[libCtx.i]=n;save();closeModal();render();}
+    else{S.active.exercises.push(newSessEx(base));save();closeModal();render();setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),50);}},
+  closeModal:()=>closeModal(),
+  editPlanEx:d=>{editRef=[+d.d,+d.x];const x=S.plan.days[+d.d].exercises[+d.x];editExModal(x,'Edit gerakan','savePlanEx',`<button class="btn block red" data-a="delPlanEx" style="margin-top:8px">Hapus gerakan</button>`);},
+  savePlanEx:()=>{readExForm(S.plan.days[editRef[0]].exercises[editRef[1]]);save();closeModal();render();},
+  delPlanEx:()=>{S.plan.days[editRef[0]].exercises.splice(editRef[1],1);save();closeModal();render();},
+  movePlanEx:d=>{const a=S.plan.days[+d.d].exercises,i=+d.x,j=i+ +d.v;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];save();render();}},
+  addDay:()=>{S.plan.days.push({id:uid(),name:'Hari '+(S.plan.days.length+1),focus:'',exercises:[]});save();render();},
+  delDay:d=>{const day=S.plan.days[+d.d];if(confirm(`Hapus hari "${day.name}" dari program?`)){S.plan.days.splice(+d.d,1);save();render();}},
+  toggleHist:d=>{openHist=openHist===d.id?null:d.id;render();},
+  delSess:d=>{if(confirm('Hapus sesi ini dari riwayat?')){S.sessions=S.sessions.filter(s=>s.id!==d.id);save();render();}},
+  repeatSess:d=>askRest(()=>{const s=S.sessions.find(x=>x.id===d.id);const day=S.plan.days.find(x=>x.id===s.dayId);
+    startSession(s.dayName,s.dayId,s.exercises.map(x=>{const p=day&&day.exercises.find(e=>e.name===x.name);return newSessEx({name:x.name,muscle:x.muscle,sets:x.sets.length,reps:p?p.reps:'10',rest:p?p.rest:S.settings.rest,note:p?p.note:''});}));}),
+  addBw:()=>{const v=num($('bwIn').value);if(!v)return toast('Isi berat badan');S.bw.push({t:Date.now(),w:v});save();render();toast('Tersimpan: '+v+' kg');},
+  undoBw:(d,t,e)=>{e.preventDefault();S.bw.pop();save();render();},
+  restAdj:d=>{if(!restEnd)return;restEnd+=(+d.v)*1000;restDur=Math.max(restDur+(+d.v),1);tickRest();},
+  restSkip:()=>stopRest(),
+  openSettings:()=>modal(`<h2>Pengaturan</h2>
+    <button class="btn block" data-a="openRestModal" style="margin-bottom:6px">⏱ Timer istirahat: ${S.settings.restAuto?S.settings.rest+' detik (otomatis)':'manual'}</button>
+    <label class="switch"><span>Bunyi saat istirahat habis</span><input type="checkbox" id="st_sound" ${S.settings.sound?'checked':''}></label>
+    <label class="switch"><span>Getar</span><input type="checkbox" id="st_vib" ${S.settings.vibrate?'checked':''}></label>
+    <button class="btn acc block" data-a="saveSettings" style="margin:14px 0 18px">Simpan</button>
+    <div class="mute" style="font-size:12.5px;margin-bottom:8px">Data tersimpan di browser HP ini. Backup rutin supaya aman.</div>
+    <div class="row" style="margin-bottom:8px"><button class="btn grow" data-a="exportData">⬇ Export backup</button><button class="btn grow" data-a="importData">⬆ Import</button></div>
+    <button class="btn block" data-a="resetPlan" style="margin-bottom:8px">Kembalikan program default</button>
+    <button class="btn block red" data-a="wipe">Hapus semua data</button>`),
+  saveSettings:()=>{S.settings.sound=$('st_sound').checked;S.settings.vibrate=$('st_vib').checked;save();unlockAudio();closeModal();toast('Pengaturan disimpan');},
+  exportData:()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gymlog-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();},
+  importData:()=>$('importFile').click(),
+  resetPlan:()=>{if(confirm('Ganti program sekarang dengan program default? Riwayat tetap aman.')){S.plan=defaultPlan();save();closeModal();render();}},
+  wipe:()=>{if(confirm('Hapus SEMUA data (program, riwayat, berat badan)? Tidak bisa dibatalkan.')){S=blank();save();stopRest();closeModal();render();}}
+};
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;unlockAudio();const f=A[t.dataset.a];if(f)f(t.dataset,t,e);});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.f&&S.active){const s=S.active.exercises[+t.dataset.i].sets[+t.dataset.j];s[t.dataset.f]=t.value.replace(',','.');save();}
+  if(t.id==='libq')libList();});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.pd){S.plan.days[+t.dataset.d][t.dataset.pd]=t.value;save();}
+  if(t.id==='progSel'){progEx=t.value;render();}});
+document.addEventListener('focusin',e=>{if(e.target.matches('.setrow input'))setTimeout(()=>e.target.select(),0);});
+$('importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.plan||!d.sessions)throw 0;S=Object.assign(blank(),d);save();closeModal();render();toast('Backup berhasil di-import');}catch(_){toast('File backup tidak valid');}};r.readAsText(f);e.target.value='';});
+window.addEventListener('resize',()=>{if(tab==='progress')drawProgress();});
+
+/* ikon home screen iOS (PNG dari canvas) */
+(function(){try{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');g.fillStyle='#0b0b0d';g.fillRect(0,0,180,180);g.strokeStyle='#3ddc84';g.lineWidth=12;g.beginPath();[[90,22],[150,56],[150,124],[90,158],[30,124],[30,56]].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.stroke();g.strokeStyle='#f3f3f5';g.lineWidth=12;g.lineCap='round';g.beginPath();g.moveTo(62,90);g.lineTo(118,90);g.moveTo(62,70);g.lineTo(62,110);g.moveTo(118,70);g.lineTo(118,110);g.stroke();$('appleIcon').href=c.toDataURL('image/png');}catch(e){}})();
+
+render();
+if(S.active)keepAwake();
+</script>
+</body>
+</html>
