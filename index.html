@@ -269,6 +269,35 @@ nav button{font-size:10.5px}
 .gym{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .gym b{font-size:14px}.gym .grow div{font-size:12px;color:var(--mute);margin-top:2px}
 .gym .col{display:flex;gap:6px}
+
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:14px 0 12px}
+.seg button{flex:1;padding:9px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--mute)}
+.seg button.on{background:var(--card2);color:var(--text)}
+.daynav{display:flex;align-items:center;gap:10px;margin:14px 0 12px}
+.sleepbig{display:flex;align-items:baseline;gap:10px;margin-top:10px}.sleepbig b{font-family:Oswald;font-size:30px}.sleepbig span{color:var(--mute);font-size:13px}
+.sleepdur{text-align:center;margin:0 0 12px;font-size:14px}.sleepdur b{font-family:Oswald;font-size:28px;margin-right:6px}
+.qrow{display:flex;gap:8px}.qbtn{flex:1;font-size:26px;padding:8px 0;border-radius:12px;background:var(--card2);border:1px solid var(--line);filter:grayscale(.8);opacity:.6}
+.qbtn.on{filter:none;opacity:1;border-color:var(--acc)}
+.recov{border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;margin-bottom:12px}
+.recov.bad{background:rgba(255,77,94,.12);border:1px solid rgba(255,77,94,.35)}
+.recov.good{background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.35)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.strip div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.strip span{font-size:18px;display:block}.strip b{font-family:Oswald;font-size:18px;display:block}.strip b small{font-size:11px;color:var(--mute);font-family:Inter}.strip>div>small{font-size:10.5px;color:var(--mute);font-weight:600}
+.nutop{display:flex;gap:14px;align-items:center}
+.ringw{position:relative;width:112px;height:112px;flex:none}.ringt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringt b{font-family:Oswald;font-size:24px;line-height:1}.ringt span{font-size:10.5px;color:var(--mute)}
+.mrow{display:grid;grid-template-columns:52px 1fr 64px;gap:8px;align-items:center;font-size:12px;margin:6px 0}.mrow b{text-align:right;font-size:12.5px}.mrow b small{color:var(--mute);font-weight:500}.mrow .mbar{margin:0}
+.addrow{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-top:14px}.addrow .btn{padding:11px 6px;font-size:13px}
+.slot{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 2px 6px}
+.meal{display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:8px}.meal img,.meal .mimg{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:var(--card2);display:grid;place-items:center;font-size:22px}
+.meal b{font-size:14px}.meal .kc{font-family:Oswald;font-size:18px;color:var(--acc)}
+.fimg{width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-bottom:8px}
+.ftot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;text-align:center}.ftot div{background:var(--card2);border-radius:10px;padding:8px 2px}.ftot b{display:block;font-family:Oswald;font-size:19px}.ftot span{font-size:10.5px;color:var(--mute)}
+.fitem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px}
+.fitem .fn{font-weight:600;padding:7px 9px}
+.fgrid{display:grid;grid-template-columns:1.2fr 1.1fr 1fr 1fr 1fr;gap:5px;margin-top:6px}.fgrid label{font-size:10px;color:var(--mute);font-weight:700;text-align:center}.fgrid input{padding:7px 2px;text-align:center;font-size:14px;margin-top:2px}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--card2);border-top-color:var(--acc);margin:0 auto 10px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -293,13 +322,14 @@ nav button{font-size:10.5px}
   <button data-a="tab" data-t="workout" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Latihan</button>
   <button data-a="tab" data-t="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Program</button>
   <button data-a="tab" data-t="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Riwayat</button>
-  <button data-a="tab" data-t="ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Prestasi</button>
+  <button data-a="tab" data-t="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/></svg>Harian</button>
   <button data-a="tab" data-t="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Progres</button>
 </div></nav>
 
 <div id="modal" class="hidden"><div class="sheet" id="sheet"></div></div>
 <div id="toast" style="opacity:0"></div>
 <input type="file" id="importFile" accept="application/json" class="hidden">
+<input type="file" id="photoIn" accept="image/*" capture="environment" class="hidden">
 
 <script>
 /* ============ DATA ============ */
@@ -415,7 +445,7 @@ function planMeta(){const t=TPL.find(x=>x.tid===S.plan.tid);return t;}
 function planSched(){const t=planMeta();return t?'Jadwal: '+t.sched:S.plan.days.length+' hari';}
 
 
-function blank(){const p=defaultPlan();return {plans:[p],planId:p.id,sessions:[],active:null,settings:{rest:60,sound:true,vibrate:true,restAuto:true,restPerEx:false,countdown:true,notif:false,iosTimer:false,iosShortcut:'Gym Rest'},bw:[],ach:{},mis:{}};}
+function blank(){const p=defaultPlan();return {plans:[p],planId:p.id,sessions:[],active:null,settings:{rest:60,sound:true,vibrate:true,restAuto:true,restPerEx:false,countdown:true,notif:false,iosTimer:false,iosShortcut:'Gym Rest'},bw:[],ach:{},mis:{},nut:{profile:null,days:{}},sleep:[]};}
 function attach(st){Object.defineProperty(st,'plan',{configurable:true,enumerable:false,
   get(){return st.plans.find(p=>p.id===st.planId)||st.plans[0];},
   set(v){const i=st.plans.findIndex(p=>p.id===st.planId);if(i>=0){v.id=st.planId;st.plans[i]=v;}else{st.plans.push(v);st.planId=v.id;}}});return st;}
@@ -682,6 +712,9 @@ const DAYC=['#3ddc84','#3da5ff','#ff8a3d','#c77dff','#ffd166','#ef476f','#06d6a0
 const dayColor=id=>{if(id&&String(id).startsWith('travel'))return '#7dd3fc';const i=S.plan.days.findIndex(d=>d.id===id);return i<0?'#8b8b95':DAYC[i%DAYC.length];};
 const dKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 const LEG=['Paha Depan','Paha Belakang','Glute'];
+function nutStats(){ensureD();const sl=S.sleep.filter(x=>sleepMin(x)>=420).length,tg=targets();let prot=0,ai=0,days=0;
+  Object.values(S.nut.days).forEach(ms=>{if(ms.length)days++;ai+=ms.filter(m=>m.src==='ai').length;});
+  if(tg)Object.keys(S.nut.days).forEach(k=>{const p=S.nut.days[k].reduce((a,m)=>a+m.p,0);if(p>=tg.p*.95)prot++;});return {sleepOk:sl,protDays:prot,aiMeals:ai,foodDays:days};}
 function stats(){
   const ss=S.sessions;let sets=0,vol=0,prs=0,maxSess=0,early=0,night=0,cardio=0,longS=0;
   ss.forEach(s=>{const v=sessVolume(s);vol+=v;maxSess=Math.max(maxSess,v);sets+=sessSets(s);prs+=s.prs||0;const h=new Date(s.start).getHours();if(h<7)early++;if(h>=21)night++;if(s.exercises.some(x=>isCardio(x.muscle)))cardio++;if(s.end-s.start>=75*6e4)longS++;});
@@ -695,7 +728,7 @@ function stats(){
   const best=n=>{let b=0;ss.forEach(s=>s.exercises.forEach(x=>{if(n.includes(x.name))x.sets.forEach(z=>b=Math.max(b,num(z.w)));}));return b;};
   const bw=S.bw.length?S.bw[S.bw.length-1].w:0;
   return {n:ss.length,sets,vol,prs,maxSess,early,night,cardio,longS,streak,fullWeek,split,bal,bw,bwLogs:S.bw.length,
-    travel:ss.filter(isTravel).length,bench:best(['Barbell Bench Press']),squat:best(['Barbell Back Squat','Smith Squat'])};
+    travel:ss.filter(isTravel).length,...nutStats(),bench:best(['Barbell Bench Press']),squat:best(['Barbell Back Squat','Smith Squat'])};
 }
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const ACH=[
@@ -729,6 +762,10 @@ const ACH=[
  ['long','⏳','Marathon','Sesi 75 menit atau lebih',s=>[s.longS,1]],
  ['cardio5','❤️','Jantung Kuat','5 sesi dengan kardio',s=>[s.cardio,5]],
  ['bw7','📉','Pantau Badan','Catat berat badan 7×',s=>[s.bwLogs,7]],
+ ['sleep7','🛌','Tidur Juara','Tidur ≥7 jam sebanyak 7 malam',s=>[s.sleepOk,7]],
+ ['prot7','🍗','Protein Hero','Target protein tercapai 7 hari',s=>[s.protDays,7]],
+ ['ai1','📸','Food Scanner','Foto makanan pertama dengan AI',s=>[s.aiMeals,1]],
+ ['food14','🥗','Makan Terukur','Catat makanan 14 hari',s=>[s.foodDays,14]],
  ['trav1','🧳','Road Warrior','Latihan saat dinas luar kota',s=>[s.travel,1]],
  ['trav10','🌏','No Excuse','10 sesi saat luar kota',s=>[s.travel,10]]
 ];
@@ -761,9 +798,12 @@ function missionRows(compact){const ws=weekStats(),done=(S.mis||{})[weekStart(Da
   return MISSIONS.map(([id,ic,name,f])=>{const[v,m]=f(ws),ok=v>=m;return `<div class="mis ${ok?'ok':''}"><span class="mi">${ok?'✅':ic}</span><div class="grow"><div class="row"><b class="grow">${name}</b><span>${Math.min(v,m)}/${m}</span></div><div class="mbar"><i style="width:${Math.min(100,v/m*100)}%"></i></div></div>${compact?'':`<span class="xpt">+75</span>`}</div>`;}).join('');}
 function daysToReset(){const n=weekStart(Date.now())+6048e5-Date.now();const d=Math.floor(n/864e5),h=Math.floor(n%864e5/36e5);return d?d+' hari '+h+' jam':h+' jam';}
 
+function todayStrip(){ensureD();const s=lastSleep(),fresh=s&&Date.now()-s.wake<20*36e5,t=dayTot(todayT()),tg=targets();
+  return `<div class="strip" data-a="tab" data-t="daily"><div><span>😴</span><b>${fresh?fmtH(sleepMin(s)):'–'}</b><small>tidur</small></div><div><span>🔥</span><b>${Math.round(t.kcal)}${tg?'<small>/'+tg.kcal+'</small>':''}</b><small>kcal</small></div><div><span>🍗</span><b>${Math.round(t.p)}${tg?'<small>/'+tg.p+'</small>':''}</b><small>protein g</small></div></div>`;}
+function segHTML(){return `<div class="seg"><button class="${tab==='ach'?'on':''}" data-a="tab" data-t="ach">🏆 Prestasi</button><button class="${tab==='progress'?'on':''}" data-a="tab" data-t="progress">📈 Statistik</button></div>`;}
 function vAch(){
   const st=stats(),un=S.ach||{},cnt=Object.keys(un).length,ws=weekStats(),md=MISSIONS.filter(m=>{const[v,x]=m[3](ws);return v>=x;}).length;
-  let h=`<div style="height:14px"></div>${lvlCard(false)}
+  let h=`${lvlCard(false)}
   <div class="sec-title"><h2>Misi minggu ini</h2><span class="sub">${md}/${MISSIONS.length} · reset ${daysToReset()}</span></div><div class="card">${missionRows(false)}</div>
   <div class="sec-title"><h2>Achievement</h2><span class="sub">${cnt}/${ACH.length} terbuka</span></div><div class="achg">`;
   const order=[...ACH].sort((a,b)=>(un[b[0]]?1:0)-(un[a[0]]?1:0));
@@ -877,13 +917,157 @@ function findGym(){
   },()=>gymFallback('Izin lokasi ditolak. Kamu tetap bisa cari lewat Google Maps 👇'),{timeout:12000,maximumAge:300000});
 }
 
+/* ============ HARIAN: TIDUR & NUTRISI ============ */
+const GKEY='gymlog.gemini';
+let GK=(()=>{try{return JSON.parse(localStorage.getItem(GKEY))||{};}catch(e){return {};}})();
+const saveGK=()=>{try{localStorage.setItem(GKEY,JSON.stringify(GK));}catch(e){}};
+const GAPI='https://generativelanguage.googleapis.com/v1beta';
+let dayT=(()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime();})();
+const todayT=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime();};
+const r1=v=>Math.round((+v||0)*10)/10;
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+const fmtH=min=>Math.floor(min/60)+'j '+String(Math.round(min%60)).padStart(2,'0')+'m';
+function ensureD(){S.nut=S.nut||{profile:null,days:{}};S.nut.days=S.nut.days||{};S.sleep=S.sleep||[];}
+/* ---- target nutrisi (Mifflin-St Jeor) ---- */
+const ACTS=[[1.375,'Ringan (latihan 1–3×/minggu)'],[1.55,'Sedang (latihan 3–5×/minggu)'],[1.725,'Tinggi (latihan 6–7× / kerja fisik)']];
+const GOALS=[['cut','Turun lemak',-400,2.2],['keep','Pertahankan',0,1.8],['bulk','Naik massa (lean bulk)',300,1.8]];
+function curWeight(){return S.bw.length?S.bw[S.bw.length-1].w:(S.nut.profile&&S.nut.profile.w)||0;}
+function targets(){ensureD();const p=S.nut.profile;if(!p)return null;const w=curWeight()||p.w;
+  const bmr=10*w+6.25*p.h-5*p.age+(p.sex==='L'?5:-161),tdee=bmr*p.act,g=GOALS.find(x=>x[0]===p.goal)||GOALS[1];
+  let kcal=p.kcalO||Math.round(Math.max(bmr*1.1,tdee+g[2])/10)*10;const pro=p.proO||Math.round(w*g[3]);const fat=Math.round(kcal*.25/9);const carb=Math.max(0,Math.round((kcal-pro*4-fat*9)/4));
+  return {kcal,p:pro,c:carb,f:fat,fib:p.sex==='L'?35:28,bmr:Math.round(bmr),tdee:Math.round(tdee)};}
+function dayMeals(t){ensureD();return S.nut.days[dKey(t)]||[];}
+function dayTot(t){return dayMeals(t).reduce((a,m)=>{a.kcal+=m.kcal;a.p+=m.p;a.c+=m.c;a.f+=m.f;a.fib+=m.fib||0;return a;},{kcal:0,p:0,c:0,f:0,fib:0});}
+/* ---- tidur ---- */
+function sleepFor(t){ensureD();return S.sleep.find(s=>s.date===dKey(t));}
+function sleepMin(s){return s?Math.round((s.wake-s.bed)/6e4):0;}
+function lastSleep(){ensureD();return [...S.sleep].sort((a,b)=>b.wake-a.wake)[0];}
+const QUAL=['😫','😕','😐','🙂','😴'];
+function sleepModal(){const s=sleepFor(dayT),bed=s?hm(s.bed):'23:00',wake=s?hm(s.wake):'06:00',q=s?s.q:4;
+  modal(`<h2>😴 Catat tidur</h2><div class="mute" style="font-size:13px;margin:-6px 0 12px">Tidur malam sebelum ${fmtDate(dayT)}</div>
+  <div class="grid3" style="grid-template-columns:1fr 1fr"><div class="field"><label>Jam tidur</label><input type="time" id="sl_bed" value="${bed}"></div><div class="field"><label>Jam bangun</label><input type="time" id="sl_wake" value="${wake}"></div></div>
+  <div id="sl_dur" class="sleepdur"></div>
+  <div class="field"><label>Kualitas tidur</label><div class="qrow">${QUAL.map((e,i)=>`<button class="qbtn ${q===i+1?'on':''}" data-a="slQ" data-v="${i+1}">${e}</button>`).join('')}</div></div>
+  <button class="btn acc block" data-a="saveSleep">Simpan</button>${s?'<button class="btn red block" data-a="delSleep" style="margin-top:8px">Hapus</button>':''}`);
+  window._slq=q;updSleepDur();}
+function sleepCalc(){const [bh,bm]=$('sl_bed').value.split(':').map(Number),[wh,wm]=$('sl_wake').value.split(':').map(Number);
+  const wake=new Date(dayT);wake.setHours(wh,wm,0,0);const bed=new Date(dayT);bed.setHours(bh,bm,0,0);if(bed>=wake)bed.setDate(bed.getDate()-1);return {bed:bed.getTime(),wake:wake.getTime()};}
+function updSleepDur(){const el=$('sl_dur');if(!el)return;try{const c=sleepCalc(),m=(c.wake-c.bed)/6e4;el.innerHTML=`<b>${fmtH(m)}</b> <span style="color:${m>=420?'var(--acc)':m>=360?'var(--acc2)':'var(--red)'}">${m>=420?'cukup ✓':m>=360?'agak kurang':'kurang tidur'}</span>`;}catch(e){}}
+function recoveryNote(){const s=lastSleep();if(!s||Date.now()-s.wake>20*36e5)return '';const m=sleepMin(s);
+  if(m<360)return `<div class="recov bad">😵 Tidur semalam cuma ${fmtH(m)}. Hari ini pertimbangkan beban lebih ringan atau kurangi 1 set per gerakan.</div>`;
+  if(m>=420&&s.q>=4)return `<div class="recov good">⚡ Tidur ${fmtH(m)} & nyenyak. Waktu yang bagus untuk kejar PR!</div>`;return '';}
+/* ---- Gemini ---- */
+const FOOD_SCHEMA={type:'OBJECT',properties:{is_food:{type:'BOOLEAN'},meal_name:{type:'STRING'},items:{type:'ARRAY',items:{type:'OBJECT',properties:{name:{type:'STRING'},portion:{type:'STRING'},grams:{type:'NUMBER'},kcal:{type:'NUMBER'},protein_g:{type:'NUMBER'},carbs_g:{type:'NUMBER'},fat_g:{type:'NUMBER'},fiber_g:{type:'NUMBER'}},required:['name','grams','kcal','protein_g','carbs_g','fat_g']}},confidence:{type:'STRING',enum:['tinggi','sedang','rendah']},tips:{type:'STRING'}},required:['is_food','items']};
+const FOOD_PROMPT=`Kamu ahli gizi. Identifikasi SEMUA makanan dan minuman di foto ini (kemungkinan besar masakan Indonesia).
+Untuk tiap item: perkirakan berat porsi dalam gram dari ukuran piring/sendok/tangan, lalu hitung kalori (kcal), protein, karbohidrat, lemak, dan serat (gram) berdasarkan data gizi standar (TKPI Indonesia / USDA).
+Perhitungkan minyak goreng, santan, gula, dan saus bila terlihat. Pisahkan item (mis. nasi, lauk, sayur, sambal, minuman).
+Nama item dan meal_name dalam Bahasa Indonesia, singkat. Jika foto bukan makanan, is_food=false dan items kosong.
+tips: satu kalimat singkat dan praktis terkait tujuan latihan gym (mis. kecukupan protein).`;
+async function geminiModel(force){if(GK.model&&!force)return GK.model;
+  try{const r=await fetch(GAPI+'/models?pageSize=200',{headers:{'x-goog-api-key':GK.key}});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
+    const c=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>/^gemini-\d+(\.\d+)?-flash$/.test(n))
+      .sort((a,b)=>parseFloat(b.split('-')[1])-parseFloat(a.split('-')[1]));GK.model=c[0]||'gemini-3.8-flash';
+  }catch(e){if(force)throw e;GK.model=GK.model||'gemini-3.8-flash';}saveGK();return GK.model;}
+async function geminiAnalyze(b64,note,retry){const model=await geminiModel();
+  const r=await fetch(`${GAPI}/models/${model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GK.key},
+    body:JSON.stringify({contents:[{parts:[{inline_data:{mime_type:'image/jpeg',data:b64}},{text:FOOD_PROMPT+(note?`\nKeterangan dari pengguna (prioritaskan): ${note}`:'')}]}],generationConfig:{responseMimeType:'application/json',responseSchema:FOOD_SCHEMA,temperature:.2}})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){if(r.status===404&&!retry){GK.model='';saveGK();await geminiModel(true);return geminiAnalyze(b64,note,true);}throw new Error(j.error?.message||('HTTP '+r.status));}
+  const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');return JSON.parse(txt.replace(/^```json|```$/g,'').trim());}
+function geminiModal(after){modal(`<div class="row"><div class="tic big">✨</div><div class="grow"><h2 style="margin:0">Hubungkan Gemini</h2><div class="mute" style="font-size:12.5px">Untuk hitung kalori dari foto</div></div></div>
+  <ol class="cues" style="margin-top:12px"><li>Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--acc3)">aistudio.google.com/apikey</a>, login dengan akun Google.</li><li>Ketuk <b>Create API key</b>, salin kuncinya.</li><li>Tempel di bawah lalu ketuk Simpan & tes.</li></ol>
+  <div class="field"><label>Gemini API key</label><input id="gk_key" type="password" value="${esc(GK.key||'')}" placeholder="AIza…"></div>
+  <div class="note" style="margin-bottom:8px">🔒 Kunci hanya disimpan di HP ini (tidak ikut backup). Foto makanan dikirim ke Google untuk dianalisis. Hasilnya <b>perkiraan</b>, jadi selalu bisa kamu koreksi.</div>
+  ${GK.model?`<div class="mute" style="font-size:12px;margin-bottom:8px">Model aktif: <b style="color:var(--text)">${esc(GK.model)}</b></div>`:''}
+  <button class="btn acc block" data-a="gkSave" data-after="${after||''}">Simpan & tes</button>${GK.key?'<button class="btn red block" data-a="gkDel" style="margin-top:8px">Hapus kunci</button>':''}`);}
+/* ---- foto makanan ---- */
+let food=null;
+function loadImg(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('Gambar tidak bisa dibaca'));im.src=URL.createObjectURL(file);});}
+function toJpeg(im,max,q){const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q);}
+const slotOf=t=>{const h=new Date(t).getHours();return h<10?'Sarapan':h<15?'Makan siang':h<18?'Camilan':'Makan malam';};
+const SLOTS=['Sarapan','Makan siang','Camilan','Makan malam'];
+function mealTime(){const n=new Date(),d=new Date(dayT);d.setHours(n.getHours(),n.getMinutes(),0,0);return d.getTime();}
+async function onPhoto(file){try{const im=await loadImg(file);const big=toJpeg(im,1024,.82),thumb=toJpeg(im,200,.6);
+  food={img:big,thumb,items:[],name:'',note:'',slot:slotOf(mealTime()),t:mealTime(),src:'ai',editId:null};analyzeFood();}catch(e){toast(e.message);}}
+async function analyzeFood(){food.loading=true;foodModal();
+  try{const res=await geminiAnalyze(food.img.split(',')[1],food.note);food.loading=false;
+    if(!res.is_food||!res.items.length){food.err='Gemini tidak menemukan makanan di foto ini. Coba foto lebih dekat & terang, atau isi keterangan.';foodModal();return;}
+    food.err='';food.name=res.meal_name||res.items.map(i=>i.name).join(', ');food.conf=res.confidence||'';food.tips=res.tips||'';
+    food.items=res.items.map(i=>{const it={n:i.name,por:i.portion||'',g:r1(i.grams),kcal:Math.round(i.kcal),p:r1(i.protein_g),c:r1(i.carbs_g),f:r1(i.fat_g),fib:r1(i.fiber_g||0)};it.base={...it};return it;});foodModal();
+  }catch(e){food.loading=false;food.err='Gagal analisis: '+e.message;foodModal();}}
+function foodTot(){return food.items.reduce((a,i)=>{a.kcal+=+i.kcal||0;a.p+=+i.p||0;a.c+=+i.c||0;a.f+=+i.f||0;a.fib+=+i.fib||0;return a;},{kcal:0,p:0,c:0,f:0,fib:0});}
+function totHTML(t){return `<div class="ftot"><div><b>${Math.round(t.kcal)}</b><span>kcal</span></div><div style="color:#ff6b7d"><b>${r1(t.p)}</b><span>Protein</span></div><div style="color:#ffd166"><b>${r1(t.c)}</b><span>Karbo</span></div><div style="color:#7dd3fc"><b>${r1(t.f)}</b><span>Lemak</span></div></div>`;}
+function foodModal(){const f=food;
+  if(f.loading){modal(`<h2>✨ Menganalisis…</h2>${f.thumb?`<img class="fimg" src="${f.img}">`:''}<div class="empty" style="padding:18px"><div class="spin"></div>Gemini sedang mengenali makanan & menghitung gizi</div>`);return;}
+  modal(`<h2>${f.editId?'Edit makanan':f.src==='ai'?'Hasil analisis':'Tambah makanan'}</h2>
+  ${f.img?`<img class="fimg" src="${f.img}">`:f.thumb?`<img class="fimg" src="${f.thumb}">`:''}
+  ${f.err?`<div class="recov bad">${esc(f.err)}</div>`:''}
+  ${f.src==='ai'&&f.img?`<div class="row" style="margin:8px 0"><input id="fd_note" value="${esc(f.note)}" placeholder="Koreksi, mis: nasi setengah porsi, ayam paha"><button class="btn sm" data-a="reAnalyze">↻</button></div>`:''}
+  ${f.items.length||f.src!=='ai'?`
+  <div class="field"><label>Nama</label><input id="fd_name" value="${esc(f.name)}" placeholder="mis. Nasi ayam bakar"></div>
+  <div class="chips">${SLOTS.map(s=>`<button class="chip ${f.slot===s?'on':''}" data-a="fdSlot" data-v="${s}">${s}</button>`).join('')}</div>
+  <div id="fdTot">${totHTML(foodTot())}</div>
+  ${f.conf?`<div class="mute" style="font-size:12px;margin:6px 0">Keyakinan AI: <b style="color:${f.conf==='tinggi'?'var(--acc)':f.conf==='sedang'?'var(--acc2)':'var(--red)'}">${f.conf}</b> · ubah gram untuk menyesuaikan porsi</div>`:''}
+  ${f.items.map((i,k)=>`<div class="fitem"><div class="row"><input class="fn" data-fi="n" data-k="${k}" value="${esc(i.n)}"><button class="icon-btn" data-a="fdDel" data-k="${k}" style="width:34px;height:34px;color:var(--red)">✕</button></div>${i.por?`<div class="mute" style="font-size:11.5px;margin:2px 0 0 2px">${esc(i.por)}</div>`:''}
+   <div class="fgrid"><label>gram<input data-fi="g" data-k="${k}" inputmode="decimal" value="${i.g}"></label><label>kcal<input data-fi="kcal" data-k="${k}" inputmode="decimal" value="${i.kcal}"></label><label>P<input data-fi="p" data-k="${k}" inputmode="decimal" value="${i.p}"></label><label>K<input data-fi="c" data-k="${k}" inputmode="decimal" value="${i.c}"></label><label>L<input data-fi="f" data-k="${k}" inputmode="decimal" value="${i.f}"></label></div></div>`).join('')}
+  <button class="btn sm block ghost" data-a="fdAddItem" style="margin:6px 0 10px">+ Tambah item</button>
+  ${f.tips?`<div class="note" style="margin-bottom:10px">💡 ${esc(f.tips)}</div>`:''}
+  <button class="btn acc block" data-a="fdSave">Simpan</button>${f.editId?'<button class="btn red block" data-a="fdRemove" style="margin-top:8px">Hapus makanan ini</button>':''}`:`<button class="btn block" data-a="reAnalyze">↻ Coba lagi</button>`}`);}
+function foodInput(t){const it=food.items[+t.dataset.k],k=t.dataset.fi;if(!it)return;if(k==='n'){it.n=t.value;return;}const v=num(t.value);
+  if(k==='g'&&it.base.g>0){const r=v/it.base.g;['kcal','p','c','f','fib'].forEach(x=>{it[x]=x==='kcal'?Math.round(it.base[x]*r):r1(it.base[x]*r);const el=document.querySelector(`[data-fi="${x}"][data-k="${t.dataset.k}"]`);if(el)el.value=it[x];});it.g=v;}
+  else{it[k]=v;if(k!=='g'&&it.g>0&&it.base.g>0)it.base[k]=v*it.base.g/it.g;if(k==='g')it.base.g=v;}
+  const tt=$('fdTot');if(tt)tt.innerHTML=totHTML(foodTot());}
+function saveFood(){const t=foodTot();if(!food.items.length)return toast('Belum ada item');ensureD();
+  const m={id:food.editId||uid(),t:food.t,slot:food.slot,name:($('fd_name')?.value||'').trim()||food.items.map(i=>i.n).join(', '),items:food.items.map(({base,...i})=>i),
+    kcal:Math.round(t.kcal),p:r1(t.p),c:r1(t.c),f:r1(t.f),fib:r1(t.fib),img:food.thumb||'',src:food.src};
+  const k=dKey(food.t),arr=S.nut.days[k]=S.nut.days[k]||[];const i=arr.findIndex(x=>x.id===m.id);if(i>=0)arr[i]=m;else arr.push(m);arr.sort((a,b)=>a.t-b.t);
+  const cut=dKey(Date.now()-30*864e5);Object.entries(S.nut.days).forEach(([dk,ms])=>{if(new Date(dk.replace(/-/g,'/'))<new Date(cut.replace(/-/g,'/')))ms.forEach(x=>delete x.img);});
+  save();const unl=checkProgress();closeModal();food=null;render();if(unl.na.length)modal(unlockHTML(unl)+'<button class="btn acc block" data-a="closeModal">Mantap</button>');else toast('🍽️ Tersimpan · '+m.kcal+' kcal');}
+function recentFoods(){ensureD();const seen=new Map();Object.keys(S.nut.days).forEach(k=>S.nut.days[k].forEach(m=>{if(!seen.has(m.name)||seen.get(m.name).t<m.t)seen.set(m.name,m);}));return [...seen.values()].sort((a,b)=>b.t-a.t).slice(0,25);}
+function ring(v,max,color,size=112){const r=46,c=2*Math.PI*r,p=Math.min(1,max?v/max:0);return `<svg viewBox="0 0 110 110" width="${size}" height="${size}"><circle cx="55" cy="55" r="${r}" fill="none" stroke="#24242b" stroke-width="10"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="${v>max*1.05?'#ff4d5e':color}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 55 55)"/></svg>`;}
+function macroBar(lbl,v,t,col){return `<div class="mrow"><span>${lbl}</span><div class="mbar" style="height:8px"><i style="width:${Math.min(100,t?v/t*100:0)}%;background:${col}"></i></div><b>${Math.round(v)}<small>/${t||'–'}g</small></b></div>`;}
+function vDaily(){ensureD();const tg=targets(),tot=dayTot(dayT),meals=dayMeals(dayT),isToday=dayT===todayT(),sl=sleepFor(dayT);
+  const lbl=isToday?'Hari ini':dayT===todayT()-864e5?'Kemarin':fmtDate(dayT);
+  let h=`<div class="daynav"><button class="icon-btn" data-a="dayNav" data-v="-1">‹</button><div class="grow" style="text-align:center"><h2 style="font-size:18px">${lbl}</h2>${isToday?'':`<div class="mute" style="font-size:12px">${fmtDate(dayT)}</div>`}</div><button class="icon-btn" data-a="dayNav" data-v="1" ${isToday?'disabled style="opacity:.3"':''}>›</button></div>`;
+  // tidur
+  const sm=sleepMin(sl),last7=[];for(let i=6;i>=0;i--){const t=dayT-i*864e5;last7.push({x:HARI[new Date(t).getDay()],y:Math.round(sleepMin(sleepFor(t))/6)/10});}
+  const avg=last7.filter(p=>p.y).reduce((a,p,_,A)=>a+p.y/A.length,0);
+  h+=`<div class="card"><div class="row"><span style="font-size:26px">😴</span><div class="grow"><h3 style="font-size:15px">Tidur</h3><div class="mute" style="font-size:12px">${avg?'Rata-rata 7 hari: '+avg.toFixed(1)+' jam · target 7–9 jam':'Target 7–9 jam per malam'}</div></div><button class="btn sm ${sl?'':'acc'}" data-a="openSleep">${sl?'Edit':'+ Catat'}</button></div>
+   ${sl?`<div class="sleepbig"><b style="color:${sm>=420?'var(--acc)':sm>=360?'var(--acc2)':'var(--red)'}">${fmtH(sm)}</b><span>${hm(sl.bed)} → ${hm(sl.wake)} · ${QUAL[sl.q-1]}</span></div>`:''}
+   <canvas id="cSleep" style="height:120px;margin-top:8px"></canvas></div>`;
+  // nutrisi
+  h+=`<div class="sec-title"><h2>Nutrisi</h2>${tg?`<button class="btn sm ghost" data-a="openProfile">🎯 Target</button>`:''}</div>`;
+  if(!tg)h+=`<div class="card" data-a="openProfile"><div class="row"><span style="font-size:26px">🎯</span><div class="grow"><b>Atur target kalori & protein</b><div class="mute" style="font-size:12.5px">Dihitung dari berat, tinggi, umur & tujuanmu</div></div><span class="mute">›</span></div></div>`;
+  const T=tg||{kcal:0,p:0,c:0,f:0};
+  h+=`<div class="card"><div class="nutop"><div class="ringw">${ring(tot.kcal,T.kcal||2000,'#3ddc84')}<div class="ringt"><b>${Math.round(tot.kcal)}</b><span>${T.kcal?'/ '+T.kcal+' kcal':'kcal'}</span></div></div>
+   <div class="grow">${T.kcal?`<div class="mute" style="font-size:12px;margin-bottom:6px">${tot.kcal<=T.kcal?'Sisa <b style="color:var(--text)">'+Math.round(T.kcal-tot.kcal)+' kcal</b>':'Lebih <b style="color:var(--red)">'+Math.round(tot.kcal-T.kcal)+' kcal</b>'}</div>`:''}
+   ${macroBar('Protein',tot.p,T.p,'#ff6b7d')}${macroBar('Karbo',tot.c,T.c,'#ffd166')}${macroBar('Lemak',tot.f,T.f,'#7dd3fc')}</div></div>
+   <div class="addrow"><button class="btn acc" data-a="snapFood">📷 Foto (AI)</button><button class="btn" data-a="manualFood">✍️ Manual</button><button class="btn" data-a="recentFood">⭐ Ulangi</button></div></div>`;
+  if(meals.length){SLOTS.forEach(sl_=>{const ms=meals.filter(m=>m.slot===sl_);if(!ms.length)return;const k=ms.reduce((a,m)=>a+m.kcal,0);
+    h+=`<div class="slot"><span>${sl_}</span><span>${k} kcal</span></div>`+ms.map(m=>`<div class="card meal" data-a="editFood" data-id="${m.id}">${m.img?`<img src="${m.img}">`:`<div class="mimg">${m.src==='ai'?'📷':'🍽️'}</div>`}<div class="grow"><b>${esc(m.name)}</b><div class="mute" style="font-size:12px">${hm(m.t)} · P ${Math.round(m.p)} · K ${Math.round(m.c)} · L ${Math.round(m.f)}</div></div><b class="kc">${m.kcal}</b></div>`).join('');});}
+  else h+=`<div class="empty" style="padding:22px">Belum ada makanan ${isToday?'hari ini':'di tanggal ini'}.<br><span style="font-size:12.5px">Foto makananmu, Gemini yang hitung gizinya ✨</span></div>`;
+  h+=`<div class="sec-title"><h2>Kalori 7 hari</h2>${T.kcal?`<span class="sub">target ${T.kcal}</span>`:''}</div><div class="card"><canvas id="cKcal" style="height:150px"></canvas>
+   <div class="mute" style="font-size:12px;margin-top:6px">Protein rata-rata: <b style="color:var(--text)">${(()=>{let s=0,n=0;for(let i=0;i<7;i++){const d=dayTot(dayT-i*864e5);if(d.kcal){s+=d.p;n++;}}return n?Math.round(s/n)+' g/hari':'–';})()}</b>${T.p?' · target '+T.p+' g':''}</div></div>`;
+  return h;}
+function drawDaily(){const ss=[],kk=[];for(let i=6;i>=0;i--){const t=dayT-i*864e5,d=new Date(t);ss.push({x:HARI[d.getDay()],y:Math.round(sleepMin(sleepFor(t))/6)/10});kk.push({x:HARI[d.getDay()],y:Math.round(dayTot(t).kcal)});}
+  barChart('cSleep',ss,'#a78bfa');barChart('cKcal',kk,'#3ddc84');}
+function profileModal(){ensureD();const p=S.nut.profile||{sex:'L',age:30,h:170,w:curWeight()||70,act:1.55,goal:'keep'},w=curWeight()||p.w;
+  modal(`<h2>🎯 Target nutrisi</h2>
+  <div class="chips">${[['L','Laki-laki'],['P','Perempuan']].map(([v,l])=>`<button class="chip ${p.sex===v?'on':''}" data-a="pfSex" data-v="${v}">${l}</button>`).join('')}</div>
+  <div class="grid3"><div class="field"><label>Umur</label><input id="pf_age" inputmode="numeric" value="${p.age}"></div><div class="field"><label>Tinggi (cm)</label><input id="pf_h" inputmode="numeric" value="${p.h}"></div><div class="field"><label>Berat (kg)</label><input id="pf_w" inputmode="decimal" value="${w}"></div></div>
+  <div class="field"><label>Aktivitas</label><select id="pf_act">${ACTS.map(([v,l])=>`<option value="${v}" ${p.act==v?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="field"><label>Tujuan</label><select id="pf_goal">${GOALS.map(g=>`<option value="${g[0]}" ${p.goal===g[0]?'selected':''}>${g[1]}</option>`).join('')}</select></div>
+  <details><summary class="mute" style="font-size:12.5px;margin-bottom:8px">Atur manual (opsional)</summary><div class="grid3" style="grid-template-columns:1fr 1fr"><div class="field"><label>Kalori/hari</label><input id="pf_kO" inputmode="numeric" value="${p.kcalO||''}" placeholder="otomatis"></div><div class="field"><label>Protein g/hari</label><input id="pf_pO" inputmode="numeric" value="${p.proO||''}" placeholder="otomatis"></div></div></details>
+  <input type="hidden" id="pf_sex" value="${p.sex}"><button class="btn acc block" data-a="saveProfile">Hitung & simpan</button>
+  <div class="mute" style="font-size:11.5px;margin-top:10px;line-height:1.5">Rumus Mifflin-St Jeor. Protein 1,8–2,2 g/kg, lemak 25% kalori, sisanya karbo. Kalori tidak pernah diset di bawah kebutuhan dasar tubuh. Ini panduan umum, bukan saran medis.</div>`);}
+
 /* ============ VIEWS ============ */
 let tab='workout',openHist=null,progEx=null,libFilter='Semua',libCtx=null;
 
 function render(){
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
-  $('view').innerHTML=({workout:vWorkout,plan:vPlan,history:vHistory,progress:vProgress,ach:vAch})[tab]();
-  if(tab==='progress')drawProgress();
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab||(b.dataset.t==='progress'&&tab==='ach')));
+  $('view').innerHTML=({workout:vWorkout,plan:vPlan,history:vHistory,progress:()=>segHTML()+vProgress(),ach:()=>segHTML()+vAch(),daily:vDaily})[tab]();
+  if(tab==='progress')drawProgress();if(tab==='daily')drawDaily();
 }
 
 function nextDayIdx(){const d=S.plan.days;if(!d.length)return -1;const last=[...S.sessions].reverse().find(s=>d.some(x=>x.id===s.dayId));if(!last)return 0;return (d.findIndex(x=>x.id===last.dayId)+1)%d.length;}
@@ -896,13 +1080,13 @@ function vWorkout(){
   const wvol=thisWeek.reduce((a,s)=>a+sessVolume(s),0);
   let streak=0;{let w=ws;while(S.sessions.some(s=>s.start>=w&&s.start<w+6048e5)){streak++;w-=6048e5;}}
   let h=`<div class="hero"><svg class="hexbg" viewBox="0 0 100 100"><path d="M50 4 92 28v44L50 96 8 72V28z" fill="none" stroke="#3ddc84" stroke-width="6"/></svg>
-    <div class="k">${nd?'LATIHAN BERIKUTNYA':'MULAI'}</div>
+    ${recoveryNote()}<div class="k">${nd?'LATIHAN BERIKUTNYA':'MULAI'}</div>
     <h2>${nd?esc(nd.name):'Latihan bebas'}</h2>
     <p>${nd?esc(nd.focus)+' · '+nd.exercises.length+' gerakan':'Buat program dulu di tab Program'}</p>
     ${nd?`<button class="btn acc block" data-a="startDay" data-d="${ni}">▶ Mulai ${esc(nd.name)}</button>`:''}
   </div>
   <div class="stats"><div class="stat"><b>${thisWeek.length}</b><span>Sesi minggu ini</span></div><div class="stat"><b>${fmtVol(wvol)}</b><span>Volume (kg)</span></div><div class="stat"><b>${stats().streak}</b><span>Minggu beruntun</span></div></div>
-  <div style="height:12px"></div>${lvlCard(true)}<div class="card" data-a="tab" data-t="ach"><div class="row" style="margin-bottom:4px"><h3 class="grow" style="font-size:15px">Misi minggu ini</h3><span class="mute" style="font-size:12px">reset ${daysToReset()} ›</span></div>${missionRows(true)}</div>
+  <div style="height:12px"></div>${todayStrip()}${lvlCard(true)}<div class="card" data-a="tab" data-t="ach"><div class="row" style="margin-bottom:4px"><h3 class="grow" style="font-size:15px">Misi minggu ini</h3><span class="mute" style="font-size:12px">reset ${daysToReset()} ›</span></div>${missionRows(true)}</div>
   <div class="sec-title"><h2>Semua hari</h2><span class="sub">${esc(planSched())}</span></div>`;
   days.forEach((d,i)=>{const last=[...S.sessions].reverse().find(s=>s.dayId===d.id);
     h+=`<div class="card day ${i===ni?'next':''}"><div class="num">${i+1}</div><div class="grow"><h3>${esc(d.name)}</h3><div class="meta">${esc(d.focus)} · ${d.exercises.length} gerakan${last?' · terakhir '+fmtDate(last.start):''}</div></div><button class="btn sm ${i===ni?'acc':''}" data-a="startDay" data-d="${i}">Mulai</button></div>`;});
@@ -1122,6 +1306,30 @@ const A={
   calDay:d=>{calSel=calSel===d.k?null:d.k;render();},
   achInfo:d=>achInfo(d.id),
   openPlans:()=>plansModal(),
+  openGemini:()=>geminiModal(),
+  dayNav:d=>{const n=dayT+(+d.v)*864e5;if(n>todayT())return;dayT=n;render();},
+  openSleep:()=>sleepModal(),
+  slQ:d=>{window._slq=+d.v;document.querySelectorAll('.qbtn').forEach(b=>b.classList.toggle('on',b.dataset.v===d.v));},
+  saveSleep:()=>{ensureD();const c=sleepCalc(),m=(c.wake-c.bed)/6e4;if(m<30||m>16*60)return toast('Durasi tidur tidak masuk akal, cek jamnya');const k=dKey(dayT);S.sleep=S.sleep.filter(x=>x.date!==k);S.sleep.push({id:uid(),date:k,bed:c.bed,wake:c.wake,q:window._slq||3});save();const unl=checkProgress();closeModal();render();if(unl.na.length)modal(unlockHTML(unl)+'<button class="btn acc block" data-a="closeModal">Mantap</button>');else toast('😴 Tidur '+fmtH(m)+' tersimpan');},
+  delSleep:()=>{S.sleep=S.sleep.filter(x=>x.date!==dKey(dayT));save();closeModal();render();},
+  openProfile:()=>profileModal(),
+  pfSex:d=>{$('pf_sex').value=d.v;document.querySelectorAll('[data-a=pfSex]').forEach(c=>c.classList.toggle('on',c.dataset.v===d.v));},
+  saveProfile:()=>{ensureD();const w=num($('pf_w').value),pr={sex:$('pf_sex').value,age:parseInt($('pf_age').value)||30,h:num($('pf_h').value)||170,w,act:+$('pf_act').value,goal:$('pf_goal').value,kcalO:parseInt($('pf_kO').value)||0,proO:parseInt($('pf_pO').value)||0};
+    if(pr.age<14||pr.h<120||w<30)return toast('Cek lagi umur/tinggi/berat');const lastBw=S.bw.length?S.bw[S.bw.length-1].w:0;S.nut.profile=pr;if(w&&Math.abs(w-lastBw)>.05)S.bw.push({t:Date.now(),w});checkProgress();save();closeModal();render();const t=targets();toast(`🎯 Target: ${t.kcal} kcal · ${t.p} g protein`);},
+  snapFood:()=>{if(!GK.key)return geminiModal('snap');$('photoIn').click();},
+  reAnalyze:()=>{food.note=($('fd_note')?.value||'').trim();analyzeFood();},
+  manualFood:()=>{food={items:[{n:'',g:100,kcal:0,p:0,c:0,f:0,fib:0,base:{g:100,kcal:0,p:0,c:0,f:0,fib:0}}],name:'',slot:slotOf(mealTime()),t:mealTime(),src:'manual',editId:null};foodModal();},
+  recentFood:()=>{const r=recentFoods();if(!r.length)return toast('Belum ada riwayat makanan');modal(`<h2>⭐ Ulangi makanan</h2>${r.map(m=>`<div class="card meal" data-a="pickRecent" data-id="${m.id}">${m.img?`<img src="${m.img}">`:`<div class="mimg">🍽️</div>`}<div class="grow"><b>${esc(m.name)}</b><div class="mute" style="font-size:12px">P ${Math.round(m.p)} · K ${Math.round(m.c)} · L ${Math.round(m.f)}</div></div><b class="kc">${m.kcal}</b></div>`).join('')}`);},
+  pickRecent:d=>{let m;Object.values(S.nut.days).forEach(ms=>ms.forEach(x=>{if(x.id===d.id)m=x;}));food={items:m.items.map(i=>({...i,base:{...i}})),name:m.name,slot:slotOf(mealTime()),t:mealTime(),src:m.src,thumb:m.img,editId:null};foodModal();},
+  editFood:d=>{const m=dayMeals(dayT).find(x=>x.id===d.id);food={items:m.items.map(i=>({...i,base:{...i}})),name:m.name,slot:m.slot,t:m.t,src:m.src,thumb:m.img,editId:m.id};foodModal();},
+  fdSlot:d=>{food.slot=d.v;food.name=$('fd_name')?.value||food.name;document.querySelectorAll('[data-a=fdSlot]').forEach(c=>c.classList.toggle('on',c.dataset.v===d.v));},
+  fdDel:d=>{food.name=$('fd_name')?.value||food.name;food.items.splice(+d.k,1);foodModal();},
+  fdAddItem:()=>{food.name=$('fd_name')?.value||food.name;food.items.push({n:'',g:100,kcal:0,p:0,c:0,f:0,fib:0,base:{g:100,kcal:0,p:0,c:0,f:0,fib:0}});foodModal();},
+  fdSave:()=>saveFood(),
+  fdRemove:()=>{if(!confirm('Hapus makanan ini?'))return;const k=dKey(food.t);S.nut.days[k]=(S.nut.days[k]||[]).filter(x=>x.id!==food.editId);save();closeModal();food=null;render();},
+  gkSave:async d=>{const k=$('gk_key').value.trim();if(k.length<20)return toast('API key belum benar');GK.key=k;GK.model='';saveGK();toast('Mengecek kunci…');
+    try{const m=await geminiModel(true);toast('✅ Gemini siap · '+m);closeModal();if(d.after==='snap')$('photoIn').click();}catch(e){toast('Kunci ditolak: '+e.message);}},
+  gkDel:()=>{GK={};saveGK();closeModal();toast('Kunci Gemini dihapus');},
   openTravel:()=>travelModal(),
   travelOn:()=>{const k=(document.querySelector('input[name=tvkit]:checked')||{}).value||'bw';S.travel={on:true,kit:k,city:$('tv_city').value.trim(),since:Date.now()};save();closeModal();tab='workout';render();window.scrollTo(0,0);toast('✈️ Mode luar kota aktif. Semangat dinasnya!');},
   travelOff:()=>{if(!confirm('Sudah pulang? Mode luar kota dimatikan dan program utama dilanjutkan.'))return;const n=S.sessions.filter(s=>s.start>=S.travel.since&&isTravel(s)).length;S.travel.on=false;save();render();window.scrollTo(0,0);toast(`🏠 Selamat datang kembali! ${n} sesi selama dinas 💪`);},
@@ -1142,6 +1350,7 @@ const A={
   restSkip:()=>stopRest(),
   openSettings:()=>modal(`<h2>Pengaturan</h2>
     <button class="btn block" data-a="openRestModal" style="margin-bottom:6px">⏱ Timer istirahat: ${S.settings.restAuto?S.settings.rest+' detik (otomatis)':'manual'}</button>
+    <button class="btn block" data-a="openGemini" style="margin-bottom:6px">✨ Gemini (foto makanan): ${GK.key?'terhubung ✓':'belum diatur'}</button>
     <label class="switch"><span>Bunyi saat istirahat habis</span><input type="checkbox" id="st_sound" ${S.settings.sound?'checked':''}></label>
     <label class="switch"><span>Getar</span><input type="checkbox" id="st_vib" ${S.settings.vibrate?'checked':''}></label>
     <button class="btn acc block" data-a="saveSettings" style="margin:14px 0 18px">Simpan</button>
@@ -1158,6 +1367,8 @@ const A={
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;unlockAudio();const f=A[t.dataset.a];if(f)f(t.dataset,t,e);});
 document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.fi!=null&&food){foodInput(t);return;}
+  if(t.id==='sl_bed'||t.id==='sl_wake')updSleepDur();
   if(t.dataset.f&&S.active){const s=S.active.exercises[+t.dataset.i].sets[+t.dataset.j];s[t.dataset.f]=t.value.replace(',','.');save();}
   if(t.id==='libq')libList();});
 document.addEventListener('change',e=>{const t=e.target;
@@ -1165,6 +1376,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.pn){S.plan.name=t.value.trim()||S.plan.name;save();}
   if(t.id==='progSel'){progEx=t.value;render();}});
 document.addEventListener('focusin',e=>{if(e.target.matches('.setrow input'))setTimeout(()=>e.target.select(),0);});
+$('photoIn').addEventListener('change',e=>{const f=e.target.files[0];if(f)onPhoto(f);e.target.value='';});
 $('importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!(d.plan||d.plans)||!d.sessions)throw 0;S=migrate(d);save();closeModal();render();toast('Backup berhasil di-import');}catch(_){toast('File backup tidak valid');}};r.readAsText(f);e.target.value='';});
 window.addEventListener('resize',()=>{if(tab==='progress')drawProgress();});
 
