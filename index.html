@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Gym Log">
 <title>Gym Log</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0b0d'/%3E%3Cpath d='M50 14 81 32v36L50 86 19 68V32z' fill='none' stroke='%233ddc84' stroke-width='7'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" id="appleIcon" href="">
+<link rel="apple-touch-icon" id="appleIcon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -171,7 +172,7 @@ canvas{width:100%;height:190px;display:block}
 .switch input{width:auto;transform:scale(1.3)}
 .sumbig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}
 
-#toast{position:fixed;left:50%;top:calc(66px + var(--safe-t));transform:translateX(-50%);z-index:60;background:#22222a;border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-weight:600;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .25s;white-space:nowrap}
+#toast{pointer-events:none;position:fixed;left:50%;top:calc(66px + var(--safe-t));transform:translateX(-50%);z-index:60;background:#22222a;border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-weight:600;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .25s;white-space:nowrap}
 .empty{text-align:center;color:var(--mute);padding:34px 10px}
 .empty svg{width:54px;height:54px;opacity:.35;margin-bottom:8px}
 
@@ -200,6 +201,74 @@ svg.fig .cb{stroke:var(--acc3);stroke-width:2;stroke-dasharray:4 3}
 #rest.urgent .bar i{background:var(--red)}
 .restchip{padding:8px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--acc)}
 a.btn{color:inherit;text-decoration:none}
+
+nav button{font-size:10.5px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .wd{font-size:10.5px;color:var(--mute);text-align:center;font-weight:700;padding-bottom:2px}
+.cd{aspect-ratio:1;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:600;position:relative;border:1.5px solid transparent}
+.cd.fut{opacity:.35}
+.cd.today{border-color:var(--acc)}
+.cd.has{color:#06120a;font-weight:800}
+.cd.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #fff}
+.cd .dots{position:absolute;bottom:3px;display:flex;gap:2px}
+.cd .dots i{width:4px;height:4px;border-radius:50%;background:#06120a}
+.cd .prd{position:absolute;top:1px;right:3px;font-size:9px;color:#06120a}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:11.5px;color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.lvl{display:flex;gap:14px;align-items:center;background:radial-gradient(120% 160% at 100% 0%,rgba(255,138,61,.16),transparent 55%),var(--card)}
+.hexl{width:56px;height:62px;flex:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#ffb36b,#ff6a3d);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1a0b02}
+.hexl b{font-family:Oswald;font-size:24px;line-height:1}.hexl span{font-size:9px;font-weight:800;letter-spacing:.1em}
+.xpbar{height:8px;background:var(--card2);border-radius:6px;overflow:hidden;margin-top:6px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a3d,#ffd166);border-radius:6px}
+.mis{display:flex;align-items:center;gap:10px;padding:8px 0}
+.mis+.mis{border-top:1px solid var(--line)}
+.mis .mi{font-size:20px;width:28px;text-align:center}
+.mis b{font-size:13.5px;font-weight:600}.mis .row span{font-size:12px;color:var(--mute);font-weight:700}
+.mis.ok b{color:var(--acc)}
+.mbar{height:5px;background:var(--card2);border-radius:4px;overflow:hidden;margin-top:5px}
+.mbar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.xpt{font-size:11px;font-weight:800;color:var(--acc2)}
+.achg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.ach{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 7px 10px;text-align:center}
+.ach .ic{font-size:26px;width:52px;height:58px;margin:0 auto 7px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#24242b;filter:grayscale(1);opacity:.4}
+.ach.ok{border-color:rgba(61,220,132,.4)}
+.ach.ok .ic{filter:none;opacity:1;background:linear-gradient(160deg,#2b6e47,#163a26)}
+.ach b{display:block;font-size:11.5px;line-height:1.25;min-height:29px}
+.ach:not(.ok) b{color:var(--mute)}
+.ach .ad{font-size:10px;color:var(--acc);margin-top:3px}
+.achbig{font-size:46px;width:96px;height:106px;margin:0 auto;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#24242b;filter:grayscale(1)}
+.achbig.ok{filter:none;background:linear-gradient(160deg,#3ddc84,#16603a);animation:pop .5s}
+.unlock{border-color:rgba(255,138,61,.5);background:linear-gradient(160deg,#2a1a0e,#151518)}
+.ul{display:flex;gap:12px;align-items:center;padding:6px 0;animation:pop .5s both}
+.ul+.ul{border-top:1px solid var(--line)}
+.uic{font-size:28px}.ul b{color:var(--acc2);font-size:13px}.ul div div{font-size:13.5px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+
+.planhero{background:radial-gradient(120% 160% at 100% 0%,rgba(61,165,255,.16),transparent 55%),var(--card)}
+.planhero .k{font-size:10.5px;letter-spacing:.16em;color:var(--acc3);font-weight:700}
+.tic{width:42px;height:42px;flex:none;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:22px}
+.tic.big{width:52px;height:52px;font-size:28px;border-radius:14px}
+.subh{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--mute);text-transform:uppercase;margin:16px 0 6px}
+.tpl{display:flex;align-items:center;gap:10px;padding:11px 10px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--card)}
+.tpl.on{border-color:var(--acc)}
+.tpl b{font-size:14px}.tpl .grow>div{font-size:12px;color:var(--mute);margin-top:2px}
+.tpl .td{font-size:12px;color:#a9a9b3!important;line-height:1.4}
+.pvx{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13.5px;border-top:1px solid var(--line);margin-top:6px}
+.pvx .thumb.sm{width:42px;height:36px}
+
+.hero.travel{background:radial-gradient(120% 140% at 100% 0%,rgba(125,211,252,.25),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(255,209,102,.12),transparent 60%),var(--card)}
+.hero.travel .k{color:#7dd3fc}
+.hero.travel .chips{margin-bottom:6px}
+.travelcta{background:linear-gradient(120deg,rgba(125,211,252,.12),transparent 60%),var(--card)}
+.tvx{display:flex;gap:5px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.tvx::-webkit-scrollbar{display:none}
+.tvx .thumb.sm{width:46px;height:40px;flex:none}
+.kit{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.kit input{width:auto;transform:scale(1.2)}
+.kit:has(input:checked){border-color:var(--acc)}
+.gym{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.gym b{font-size:14px}.gym .grow div{font-size:12px;color:var(--mute);margin-top:2px}
+.gym .col{display:flex;gap:6px}
 </style>
 </head>
 <body>
@@ -224,6 +293,7 @@ a.btn{color:inherit;text-decoration:none}
   <button data-a="tab" data-t="workout" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Latihan</button>
   <button data-a="tab" data-t="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Program</button>
   <button data-a="tab" data-t="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Riwayat</button>
+  <button data-a="tab" data-t="ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Prestasi</button>
   <button data-a="tab" data-t="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Progres</button>
 </div></nav>
 
@@ -245,7 +315,7 @@ const LIB=[
  ['Incline DB Press','Dada','Dumbbell + bench'],['Assisted Dip','Trisep','Dip/chin assist'],
  ['Lat Pulldown','Punggung','Multi-station cable'],['Iso-Lateral Front Pulldown','Punggung','Plate-loaded'],['Seated Cable Row','Punggung','Multi-station cable'],
  ['Iso-Lateral Row','Punggung','Plate-loaded'],['Single-Arm Cable Row','Punggung','Dual cable cross'],['One-Arm DB Row','Punggung','Dumbbell + bench'],
- ['Assisted Chin-Up','Punggung','Dip/chin assist'],['Straight-Arm Pulldown','Punggung','Cable'],['Barbell Deadlift','Punggung','Platform + bumper'],
+ ['Assisted Chin-Up','Punggung','Dip/chin assist'],['Straight-Arm Pulldown','Punggung','Cable'],['Barbell Deadlift','Punggung','Platform + bumper'],['Barbell Row','Punggung','Barbell'],
  ['45° Back Extension','Punggung','Hyperextension'],
  ['DB Shoulder Press','Bahu','Dumbbell + bench'],['Smith Shoulder Press','Bahu','Smith machine'],['Cable Lateral Raise','Bahu','Dual cable cross'],
  ['DB Lateral Raise','Bahu','Dumbbell'],['Rear Delt Fly Machine','Bahu','Rear delt / pec fly'],['Face Pull','Bahu','Cable + rope'],
@@ -258,10 +328,18 @@ const LIB=[
  ['Smith Calf Raise','Betis','Smith machine'],['Leg Press Calf Raise','Betis','Plate-loaded'],
  ['Cable Crunch','Perut','Cable + rope'],['Captain\'s Chair Knee Raise','Perut','Dip station'],['Plank','Perut','Matras'],
  ['Treadmill Incline Walk','Kardio','Treadmill'],['Treadmill Run','Kardio','Treadmill'],['Punching Bag Rounds','Kardio','Samsak']
+
+ ,['Push-Up','Dada','Tanpa alat'],['Pike Push-Up','Bahu','Tanpa alat'],['Chair Dip','Trisep','Kursi'],['Bodyweight Squat','Paha Depan','Tanpa alat'],['Jump Squat','Paha Depan','Tanpa alat'],
+ ['Reverse Lunge','Paha Depan','Tanpa alat'],['Glute Bridge','Glute','Tanpa alat'],['Single-Leg Glute Bridge','Glute','Tanpa alat'],['Wall Sit','Paha Depan','Dinding'],['Superman','Punggung','Tanpa alat'],
+ ['Backpack Row','Punggung','Tas berisi'],['Mountain Climber','Perut','Tanpa alat'],['Burpee','Kardio','Tanpa alat'],['Step-Up','Paha Depan','Kursi'],['Calf Raise (BW)','Betis','Tangga'],
+ ['DB Floor Press','Dada','Dumbbell'],['DB Romanian Deadlift','Paha Belakang','Dumbbell'],['DB Overhead Extension','Trisep','Dumbbell'],
+ ['Band Row','Punggung','Resistance band'],['Band Chest Press','Dada','Resistance band'],['Band Pull-Apart','Bahu','Resistance band'],['Band Squat','Paha Depan','Resistance band'],
+ ['Band Overhead Press','Bahu','Resistance band'],['Band Curl','Bisep','Resistance band'],['Band Pushdown','Trisep','Resistance band'],['Band Good Morning','Paha Belakang','Resistance band'],
+ ['Jalan / Jogging Luar','Kardio','Outdoor'],['Lompat Tali','Kardio','Skipping rope']
 ].map(([n,m,e])=>({n,m,e}));
 
 function ex(n,m,sets,reps,rest,note=''){return {id:uid(),name:n,muscle:m,sets,reps,rest,note};}
-function defaultPlan(){return {days:[
+function ulDays(){return [
  {id:uid(),name:'Upper A',focus:'Dada & punggung · berat',exercises:[
    ex('Smith Incline Press','Dada',4,'6-8',120,'Bangku 30°. Turun pelan 2–3 detik.'),
    ex('Iso-Lateral Front Pulldown','Punggung',3,'8-10',120,'Tarik ke dada atas, siku ke bawah.'),
@@ -297,10 +375,55 @@ function defaultPlan(){return {days:[
    ex('Abductor Machine','Glute',3,'15-20',60),
    ex('Cable Crunch','Perut',3,'12-15',60),
    ex('Treadmill Incline Walk','Kardio',1,'15',0,'Kolom kiri = kecepatan (km/j), kanan = menit.')]}
-]};}
+];}
+/* ============ TEMPLATE PROGRAM ============ */
+const TPL=[
+ {tid:'ul4',icon:'⚖️',name:'Upper/Lower 4 Hari',freq:'4×/minggu',lvl:'Menengah',goal:'Hipertrofi',sched:'Sen · Sel · Kam · Jum',desc:'Seimbang: tiap otot dilatih 2× seminggu, cocok untuk naik massa otot.',days:ulDays},
+ {tid:'ppl6',icon:'🔺',name:'Push Pull Legs 6 Hari',freq:'6×/minggu',lvl:'Lanjut',goal:'Hipertrofi maksimal',sched:'Sen–Sab, Minggu libur',desc:'Volume tinggi. Dorong, tarik, kaki — diulang 2× dengan variasi A/B.',days:()=>[
+  {id:uid(),name:'Push A',focus:'Dada, bahu, trisep · berat',exercises:[ex('Barbell Bench Press','Dada',4,'6-8',150),ex('Smith Shoulder Press','Bahu',3,'8-10',120),ex('Incline DB Press','Dada',3,'10-12',90),ex('Cable Lateral Raise','Bahu',4,'12-15',60),ex('Cable Pushdown','Trisep',3,'10-12',60),ex('Overhead Cable Extension','Trisep',3,'12-15',60)]},
+  {id:uid(),name:'Pull A',focus:'Punggung tebal & bisep',exercises:[ex('Iso-Lateral Front Pulldown','Punggung',4,'8-10',120),ex('Barbell Row','Punggung',3,'8-10',120),ex('Seated Cable Row','Punggung',3,'10-12',90),ex('Face Pull','Bahu',3,'15',60),ex('EZ Bar Curl','Bisep',3,'10-12',60),ex('DB Hammer Curl','Bisep',3,'12',60)]},
+  {id:uid(),name:'Legs A',focus:'Quad & hamstring',exercises:[ex('Barbell Back Squat','Paha Depan',4,'6-8',150),ex('Romanian Deadlift','Paha Belakang',3,'8-10',120),ex('Plate Leg Press / Hack Squat','Paha Depan',3,'10-12',120),ex('Seated Leg Curl','Paha Belakang',3,'12',75),ex('Smith Calf Raise','Betis',4,'12-15',60),ex('Cable Crunch','Perut',3,'15',60)]},
+  {id:uid(),name:'Push B',focus:'Dada atas & bahu · volume',exercises:[ex('Plate Chest Press','Dada',4,'8-10',120),ex('Smith Incline Press','Dada',3,'8-10',120),ex('DB Shoulder Press','Bahu',3,'10-12',90),ex('Pec Fly Machine','Dada',3,'12-15',60),ex('DB Lateral Raise','Bahu',3,'15',60),ex('Assisted Dip','Trisep',3,'10-12',90)]},
+  {id:uid(),name:'Pull B',focus:'Punggung lebar & bahu belakang',exercises:[ex('Lat Pulldown','Punggung',4,'10-12',90),ex('Iso-Lateral Row','Punggung',3,'8-10',90),ex('Single-Arm Cable Row','Punggung',3,'12',60,'Reps per sisi.'),ex('Rear Delt Fly Machine','Bahu',3,'15-20',60),ex('Preacher Curl','Bisep',3,'10-12',60),ex('Cable Curl','Bisep',2,'15',60)]},
+  {id:uid(),name:'Legs B',focus:'Glute & paha belakang',exercises:[ex('Hip Thrust Machine','Glute',4,'8-10',120),ex('Bulgarian Split Squat','Paha Depan',3,'10',90,'Reps per kaki.'),ex('Prone Leg Curl','Paha Belakang',3,'12',75),ex('Leg Extension','Paha Depan',3,'15',60),ex('Abductor Machine','Glute',3,'15-20',60),ex("Captain's Chair Knee Raise",'Perut',3,'12',60)]}]},
+ {tid:'fb3',icon:'🧱',name:'Full Body 3 Hari',freq:'3×/minggu',lvl:'Pemula',goal:'Fondasi & kekuatan',sched:'Sen · Rab · Jum',desc:'Seluruh badan tiap sesi. Pas untuk pemula atau yang jadwalnya padat.',days:()=>[
+  {id:uid(),name:'Full Body A',focus:'Squat · press · pulldown',exercises:[ex('Smith Squat','Paha Depan',3,'8-10',120),ex('Plate Chest Press','Dada',3,'8-10',90),ex('Lat Pulldown','Punggung',3,'10-12',90),ex('Romanian Deadlift','Paha Belakang',3,'10',90),ex('DB Lateral Raise','Bahu',2,'15',60),ex('Cable Crunch','Perut',2,'15',60)]},
+  {id:uid(),name:'Full Body B',focus:'Leg press · incline · row',exercises:[ex('Plate Leg Press / Hack Squat','Paha Depan',3,'10-12',120),ex('Incline DB Press','Dada',3,'10',90),ex('Seated Cable Row','Punggung',3,'10-12',90),ex('Seated Leg Curl','Paha Belakang',3,'12',60),ex('Cable Pushdown','Trisep',2,'12',60),ex('EZ Bar Curl','Bisep',2,'12',60)]},
+  {id:uid(),name:'Full Body C',focus:'Hip thrust · bahu · row',exercises:[ex('Hip Thrust Machine','Glute',3,'10',90),ex('DB Shoulder Press','Bahu',3,'10',90),ex('Iso-Lateral Row','Punggung',3,'10',90),ex('Leg Extension','Paha Depan',2,'15',60),ex('Pec Fly Machine','Dada',2,'15',60),ex('Plank','Perut',3,'45',45,'Reps = detik tahan.')]}]},
+ {tid:'bro5',icon:'💪',name:'Bro Split 5 Hari',freq:'5×/minggu',lvl:'Menengah',goal:'Bodybuilding',sched:'Sen–Jum',desc:'Satu otot besar per hari dengan volume tinggi. Klasik ala bodybuilder.',days:()=>[
+  {id:uid(),name:'Dada',focus:'Chest day',exercises:[ex('Barbell Bench Press','Dada',4,'6-8',150),ex('Smith Incline Press','Dada',3,'8-10',120),ex('Plate Decline Press','Dada',3,'10',90),ex('Pec Fly Machine','Dada',3,'12-15',60),ex('Cable Crossover','Dada',3,'15',60)]},
+  {id:uid(),name:'Punggung',focus:'Back day',exercises:[ex('Iso-Lateral Front Pulldown','Punggung',4,'8-10',120),ex('Barbell Row','Punggung',3,'8',120),ex('Seated Cable Row','Punggung',3,'10-12',90),ex('Straight-Arm Pulldown','Punggung',3,'12-15',60),ex('45° Back Extension','Punggung',3,'12-15',60)]},
+  {id:uid(),name:'Bahu',focus:'Shoulder day',exercises:[ex('Smith Shoulder Press','Bahu',4,'8-10',120),ex('DB Lateral Raise','Bahu',4,'12-15',60),ex('Cable Lateral Raise','Bahu',3,'15',60),ex('Rear Delt Fly Machine','Bahu',3,'15-20',60),ex('Face Pull','Bahu',3,'15',60)]},
+  {id:uid(),name:'Kaki',focus:'Leg day',exercises:[ex('Barbell Back Squat','Paha Depan',4,'6-8',150),ex('Plate Leg Press / Hack Squat','Paha Depan',3,'10-12',120),ex('Romanian Deadlift','Paha Belakang',3,'8-10',120),ex('Seated Leg Curl','Paha Belakang',3,'12',60),ex('Leg Extension','Paha Depan',3,'15',60),ex('Smith Calf Raise','Betis',4,'15',60)]},
+  {id:uid(),name:'Lengan',focus:'Arm day',exercises:[ex('EZ Bar Curl','Bisep',3,'8-10',60),ex('Cable Pushdown','Trisep',3,'10-12',60),ex('Preacher Curl','Bisep',3,'10-12',60),ex('Overhead Cable Extension','Trisep',3,'12',60),ex('DB Hammer Curl','Bisep',3,'12',60),ex('EZ Skull Crusher','Trisep',3,'10',60)]}]},
+ {tid:'glute4',icon:'🍑',name:'Glute & Leg Focus 4 Hari',freq:'4×/minggu',lvl:'Semua level',goal:'Bokong & kaki',sched:'Sen · Sel · Kam · Jum',desc:'2 hari fokus glute/kaki + 2 hari upper body ringan. Favorit untuk membentuk lower body.',days:()=>[
+  {id:uid(),name:'Glute A',focus:'Hip thrust & hinge',exercises:[ex('Hip Thrust Machine','Glute',4,'8-10',120),ex('Romanian Deadlift','Paha Belakang',3,'10',120),ex('Bulgarian Split Squat','Paha Depan',3,'10',90,'Reps per kaki.'),ex('Abductor Machine','Glute',3,'15-20',60),ex('Cable Glute Kickback','Glute',3,'12-15',60,'Reps per kaki.'),ex('45° Back Extension','Punggung',2,'15',60,'Bulatkan punggung atas sedikit untuk fokus glute.')]},
+  {id:uid(),name:'Upper A',focus:'Punggung & bahu',exercises:[ex('Lat Pulldown','Punggung',3,'10-12',90),ex('Plate Chest Press','Dada',3,'10-12',90),ex('Seated Cable Row','Punggung',3,'12',60),ex('DB Shoulder Press','Bahu',3,'12',60),ex('DB Lateral Raise','Bahu',3,'15',60),ex('Cable Crunch','Perut',3,'15',60)]},
+  {id:uid(),name:'Glute B',focus:'Squat & lunge',exercises:[ex('Smith Squat','Paha Depan',4,'8-10',120,'Kaki agak maju untuk fokus glute.'),ex('Plate Leg Press / Hack Squat','Paha Depan',3,'12',90,'Kaki tinggi & lebar di pijakan.'),ex('Prone Leg Curl','Paha Belakang',3,'12',60),ex('DB Walking Lunge','Paha Depan',3,'12',90),ex('Abductor Machine','Glute',3,'20',60),ex('Treadmill Incline Walk','Kardio',1,'15',0)]},
+  {id:uid(),name:'Upper B',focus:'Row & lengan',exercises:[ex('Iso-Lateral Row','Punggung',3,'10-12',90),ex('Incline DB Press','Dada',3,'10-12',90),ex('Assisted Chin-Up','Punggung',3,'8-10',90),ex('Face Pull','Bahu',3,'15',60),ex('Cable Pushdown','Trisep',2,'12',60),ex('Cable Curl','Bisep',2,'12',60)]}]},
+ {tid:'str3',icon:'🏋️',name:'Strength 5×5',freq:'3×/minggu',lvl:'Pemula–Menengah',goal:'Kekuatan',sched:'Sen · Rab · Jum (gantian A/B)',desc:'Compound berat di power rack. Naikkan 2,5 kg tiap sesi kalau semua 5×5 berhasil.',days:()=>[
+  {id:uid(),name:'Workout A',focus:'Squat · bench · row',exercises:[ex('Barbell Back Squat','Paha Depan',5,'5',180,'Naik 2,5 kg tiap sesi kalau 5×5 tuntas.'),ex('Barbell Bench Press','Dada',5,'5',180),ex('Barbell Row','Punggung',5,'5',150),ex("Captain's Chair Knee Raise",'Perut',3,'10',60)]},
+  {id:uid(),name:'Workout B',focus:'Squat · press · deadlift',exercises:[ex('Barbell Back Squat','Paha Depan',5,'5',180),ex('Smith Shoulder Press','Bahu',5,'5',150),ex('Barbell Deadlift','Punggung',1,'5',180,'Pemanasan bertahap, lalu 1 set berat ×5.'),ex('Assisted Chin-Up','Punggung',3,'8',90)]}]},
+ {tid:'fat3',icon:'🔥',name:'Fat Loss Circuit 3 Hari',freq:'3×/minggu',lvl:'Semua level',goal:'Bakar lemak',sched:'Sen · Rab · Jum + jalan kaki',desc:'Rest pendek, reps tinggi, ditutup kardio. Detak jantung tetap tinggi sepanjang sesi.',days:()=>[
+  {id:uid(),name:'Sirkuit A',focus:'Full body + incline walk',exercises:[ex('Goblet Squat','Paha Depan',3,'15',45),ex('Lat Pulldown','Punggung',3,'12',45),ex('Plate Chest Press','Dada',3,'12',45),ex('DB Walking Lunge','Paha Depan',3,'12',45),ex('Cable Crunch','Perut',3,'15',45),ex('Treadmill Incline Walk','Kardio',1,'20',0)]},
+  {id:uid(),name:'Sirkuit B',focus:'Full body + samsak',exercises:[ex('Plate Leg Press / Hack Squat','Paha Depan',3,'15',45),ex('Seated Cable Row','Punggung',3,'12',45),ex('DB Shoulder Press','Bahu',3,'12',45),ex('Hip Thrust Machine','Glute',3,'15',45),ex('Plank','Perut',3,'45',30,'Reps = detik tahan.'),ex('Punching Bag Rounds','Kardio',3,'3',60,'Kolom kanan = menit per ronde.')]},
+  {id:uid(),name:'Sirkuit C',focus:'Full body + lari',exercises:[ex('Smith Squat','Paha Depan',3,'12',45),ex('Iso-Lateral Row','Punggung',3,'12',45),ex('Incline DB Press','Dada',3,'12',45),ex('Seated Leg Curl','Paha Belakang',3,'15',45),ex("Captain's Chair Knee Raise",'Perut',3,'12',45),ex('Treadmill Run','Kardio',1,'15',0)]}]}
+];
+function makePlan(tid){const t=TPL.find(x=>x.tid===tid)||TPL[0];return {id:uid(),tid:t.tid,name:t.name,days:t.days()};}
+function defaultPlan(){return makePlan('ul4');}
+function planMeta(){const t=TPL.find(x=>x.tid===S.plan.tid);return t;}
+function planSched(){const t=planMeta();return t?'Jadwal: '+t.sched:S.plan.days.length+' hari';}
 
-function blank(){return {plan:defaultPlan(),sessions:[],active:null,settings:{rest:60,sound:true,vibrate:true,restAuto:true,restPerEx:false,countdown:true},bw:[]};}
-function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.plan){const r=Object.assign(blank(),s);r.settings=Object.assign(blank().settings,s.settings||{});return r;}}catch(e){}return blank();}
+
+function blank(){const p=defaultPlan();return {plans:[p],planId:p.id,sessions:[],active:null,settings:{rest:60,sound:true,vibrate:true,restAuto:true,restPerEx:false,countdown:true,notif:false,iosTimer:false,iosShortcut:'Gym Rest'},bw:[],ach:{},mis:{}};}
+function attach(st){Object.defineProperty(st,'plan',{configurable:true,enumerable:false,
+  get(){return st.plans.find(p=>p.id===st.planId)||st.plans[0];},
+  set(v){const i=st.plans.findIndex(p=>p.id===st.planId);if(i>=0){v.id=st.planId;st.plans[i]=v;}else{st.plans.push(v);st.planId=v.id;}}});return st;}
+function migrate(raw){const plan=raw.plan;delete raw.plan;const s=Object.assign(blank(),raw);
+  if(plan&&!raw.plans){s.plans=[Object.assign({id:uid(),tid:'ul4',name:'Upper/Lower 4 Hari'},plan)];s.planId=s.plans[0].id;}
+  if(!s.plans||!s.plans.length){const p=defaultPlan();s.plans=[p];s.planId=p.id;}
+  s.settings=Object.assign(blank().settings,raw.settings||{});return attach(s);}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&(s.plan||s.plans))return migrate(s);}catch(e){}return attach(blank());}
 let S=load();
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){toast('Gagal menyimpan');}}
 
@@ -458,8 +581,33 @@ const FIG={
  facePull:{bg:'',a:o(ST,{E:[122,46],W:[146,40]}),b:{E:[98,34],W:[118,26]},prop:p=>cable(p,'W',196,28)+grip(p,'W'),hl:['N-E'],
   cues:['Pulley setinggi wajah, pegang tali dengan ibu jari ke belakang.','Tarik ke arah wajah, siku tinggi & tangan terbuka ke samping.','Kembali pelan. Fokus bahu belakang.']}
 };
+const PU={A:[36,146],T:[30,150],K:[68,133],P:[98,120],N:[140,102],H:[152,96],E:[140,126],W:[140,148]};
+const SQ_A={H:[100,24],N:[100,38],P:[100,86],K:[101,117],A:[100,147],T:[112,149],E:[122,44],W:[146,44]},SQ_B={H:[106,61],N:[102,74],P:[82,118],K:[112,122],E:[124,80],W:[148,80]};
+Object.assign(FIG,{
+ pushup:{bg:'',a:PU,b:{P:[98,134],K:[68,140],N:[140,132],H:[152,128],E:[124,124]},hl:['N-E'],cues:['Tangan sedikit lebih lebar dari bahu, badan lurus dari kepala ke tumit.','Turunkan dada sampai hampir menyentuh lantai, siku ±45° dari badan.','Dorong naik. Terlalu berat? Lakukan dengan lutut atau tangan di tepi kasur.']},
+ pike:{bg:'',a:{A:[50,146],T:[42,150],K:[66,118],P:[88,76],N:[120,110],H:[126,124],E:[126,128],W:[130,148]},b:{N:[118,122],H:[124,140],E:[108,126]},hl:['N-E'],cues:['Posisi V terbalik: pinggul tinggi, tangan & kaki di lantai.','Tekuk siku, turunkan kepala ke arah lantai di antara tangan.','Dorong kembali. Ini latihan bahu versi tanpa alat.']},
+ benchDip:{bg:'<rect x="34" y="94" width="46" height="8" rx="3" class="eqf"/><line x1="40" y1="102" x2="40" y2="148" class="eq"/><line x1="74" y1="102" x2="74" y2="148" class="eq"/>',
+  a:{H:[82,60],N:[80,74],P:[86,118],K:[124,124],A:[158,146],T:[166,140],E:[78,86],W:[76,96]},b:{H:[84,82],N:[82,96],P:[88,140],K:[124,134],E:[62,90]},hl:['N-E'],cues:['Tangan di tepi kursi/kasur di belakang badan, kaki ke depan.','Tekuk siku turunkan badan sampai siku ±90°.','Dorong naik sampai lengan lurus. Tekuk lutut agar lebih ringan.']},
+ airSquat:{bg:'',a:SQ_A,b:SQ_B,hl:['P-K'],cues:['Kaki selebar bahu, tangan lurus ke depan untuk keseimbangan.','Turun dengan pinggul ke belakang sampai paha sejajar lantai.','Dorong naik lewat tumit. Versi jump: meledak ke atas lalu mendarat empuk.']},
+ lungeBW:{bg:'',a:o(LUNGE_A,{E:[112,62],W:[102,84]}),b:o(LUNGE_B,{E:[108,88],W:[96,110]}),hl:['P-K'],cues:['Berdiri tegak, tangan di pinggang.','Langkah mundur, turunkan lutut belakang hampir menyentuh lantai.','Dorong lewat tumit depan untuk kembali. Ganti kaki.']},
+ bridge:{bg:'',a:{H:[30,140],N:[42,142],P:[90,144],K:[118,116],A:[132,146],T:[143,148],E:[64,146],W:[84,147]},b:{P:[92,116],K:[124,112]},hl:['P-K'],cues:['Berbaring, lutut ditekuk, telapak kaki di lantai.','Dorong pinggul ke atas sampai badan lurus dari bahu ke lutut.','Peras glute 1–2 detik di atas, turunkan pelan.']},
+ superman:{bg:'',a:{H:[40,138],N:[52,142],P:[104,144],K:[138,144],A:[170,144],T:[176,148],E:[30,142],W:[10,142]},b:{H:[40,124],N:[52,130],E:[30,120],W:[10,112],K:[138,138],A:[170,128],T:[178,126]},hl:['N-P'],cues:['Tengkurap, tangan lurus ke depan.','Angkat dada, tangan, dan kaki bersamaan.','Tahan 2 detik, turunkan pelan.']},
+ climber:{bg:'',a:o(PU,{K2:[68,133],A2:[36,146],T2:[30,150]}),b:{K:[120,132],A:[100,146],T:[106,148]},hl:['P-K'],cues:['Posisi push-up dengan lengan lurus.','Tarik lutut ke dada bergantian dengan cepat.','Pinggul tetap rendah, perut kencang.']},
+ stepUp:{bg:'<rect x="108" y="124" width="40" height="26" rx="3" class="eqf"/>',a:{H:[93,26],N:[92,40],P:[90,88],K:[116,94],A:[120,122],T:[130,124],K2:[88,118],A2:[84,148],T2:[94,150],E:[94,64],W:[96,86]},
+  b:{H:[119,2],N:[118,16],P:[116,62],K:[118,92],A:[120,122],K2:[124,92],A2:[112,116],T2:[120,118],E:[116,40],W:[118,62]},hl:['P-K'],cues:['Satu kaki di atas kursi/bangku yang kokoh.','Naik dengan mendorong lewat tumit kaki atas.','Turun pelan. Selesaikan satu sisi lalu ganti.']},
+ calfBW:o(FIG.calf,{prop:null,under:0,a:o(ST,{E:[112,62],W:[102,84]}),b:{H:[100,15],N:[100,29],P:[100,77],K:[101,108],A:[98,139],E:[112,53],W:[102,75]},cues:['Ujung kaki di anak tangga, tumit menggantung. Pegang dinding.','Jinjit setinggi mungkin, tahan 1 detik.','Turunkan tumit pelan sampai betis meregang.']}),
+ floorPress:{bg:'',a:{H:[46,138],N:[58,142],P:[110,142],K:[138,118],A:[150,147],T:[161,149],E:[76,148],W:[70,124]},b:{E:[62,118],W:[60,94]},prop:p=>plate(p,'W',8),hl:['N-E'],cues:['Berbaring di lantai, lutut ditekuk, dumbbell di atas dada.','Turunkan sampai lengan atas menyentuh lantai.','Dorong naik sampai lengan lurus.']},
+ bandPress:{bg:'',a:o(ST,{E:[86,64],W:[110,60]}),b:{E:[124,56],W:[148,54]},prop:p=>cable(p,'W',10,56)+grip(p,'W'),hl:['N-E'],cues:['Band melingkar di punggung atau dikaitkan di pintu di belakangmu.','Dorong tangan lurus ke depan setinggi dada.','Kembali pelan, jangan biarkan band menarik cepat.']},
+ pullApart:{v:'front',bg:'',a:o(FR,{EL:[94,48],WL:[98,50],ER:[106,48],WR:[102,50]}),b:{EL:[66,44],WL:[42,44],ER:[134,44],WR:[158,44]},prop:p=>{const[a,b]=pt(p,'WL'),[c,d]=pt(p,'WR');return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="cb" style="stroke-dasharray:none;stroke-width:3"/>`;},hl:['SL-EL','SR-ER'],
+  cues:['Pegang band di depan dada, lengan lurus.','Tarik band ke samping sampai menyentuh dada, peras belikat.','Kembali pelan.']},
+ walkOut:o(FIG.walk,{bg:'',cues:['Jalan cepat atau jogging santai di sekitar hotel.','Kolom kiri = kecepatan (km/j, perkiraan), kanan = menit.','Cari rute aman & terang.']})
+});
 FIG.smithIncline=o(FIG.incline,{bg:INC+'<line x1="66" y1="-8" x2="66" y2="148" class="eq"/>',cues:['Atur bangku ±30° di bawah Smith, bar segaris dada atas.','Buka pengait, turunkan bar ke dada atas 2–3 detik.','Dorong naik, kunci kembali pengait setelah set selesai.']});
-const FIGMAP={'Barbell Bench Press':'bench','Smith Incline Press':'smithIncline','Plate Chest Press':'seatedPress','Plate Decline Press':'seatedPress','Pec Fly Machine':'fly','Cable Crossover':'cableCross','Incline DB Press':'incline','Assisted Dip':'dip','Lat Pulldown':'pulldown','Iso-Lateral Front Pulldown':'pulldown','Seated Cable Row':'row','Iso-Lateral Row':'row','Single-Arm Cable Row':'row','One-Arm DB Row':'bentRow','Assisted Chin-Up':'chinUp','Straight-Arm Pulldown':'straightArm','Barbell Deadlift':'hinge','45° Back Extension':'backExt','DB Shoulder Press':'shoulderPress','Smith Shoulder Press':'shoulderPress','Cable Lateral Raise':'lateral','DB Lateral Raise':'lateral','Rear Delt Fly Machine':'rearDelt','Face Pull':'facePull','EZ Bar Curl':'curl','Preacher Curl':'preacher','DB Hammer Curl':'curl','Cable Curl':'curl','Incline DB Curl':'curl','Cable Pushdown':'pushdown','Overhead Cable Extension':'ohExt','EZ Skull Crusher':'skull','Barbell Back Squat':'squat','Smith Squat':'squat','Plate Leg Press / Hack Squat':'legPress','Leg Extension':'legExt','Bulgarian Split Squat':'bulgarian','Goblet Squat':'squat','DB Walking Lunge':'lunge','Romanian Deadlift':'hinge','Seated Leg Curl':'legCurl','Prone Leg Curl':'proneCurl','Hip Thrust Machine':'hipThrust','Cable Glute Kickback':'kickback','Abductor Machine':'abductor','Adductor Machine':'adductor','Smith Calf Raise':'calf','Leg Press Calf Raise':'calf',"Captain's Chair Knee Raise":'kneeRaise','Cable Crunch':'crunch','Plank':'plank','Treadmill Incline Walk':'walk','Treadmill Run':'walk','Punching Bag Rounds':'bag'};
+const FIGMAP={'Barbell Bench Press':'bench','Smith Incline Press':'smithIncline','Plate Chest Press':'seatedPress','Plate Decline Press':'seatedPress','Pec Fly Machine':'fly','Cable Crossover':'cableCross','Incline DB Press':'incline','Assisted Dip':'dip','Lat Pulldown':'pulldown','Iso-Lateral Front Pulldown':'pulldown','Seated Cable Row':'row','Iso-Lateral Row':'row','Single-Arm Cable Row':'row','One-Arm DB Row':'bentRow','Assisted Chin-Up':'chinUp','Straight-Arm Pulldown':'straightArm','Barbell Deadlift':'hinge','Barbell Row':'bentRow','45° Back Extension':'backExt','DB Shoulder Press':'shoulderPress','Smith Shoulder Press':'shoulderPress','Cable Lateral Raise':'lateral','DB Lateral Raise':'lateral','Rear Delt Fly Machine':'rearDelt','Face Pull':'facePull','EZ Bar Curl':'curl','Preacher Curl':'preacher','DB Hammer Curl':'curl','Cable Curl':'curl','Incline DB Curl':'curl','Cable Pushdown':'pushdown','Overhead Cable Extension':'ohExt','EZ Skull Crusher':'skull','Barbell Back Squat':'squat','Smith Squat':'squat','Plate Leg Press / Hack Squat':'legPress','Leg Extension':'legExt','Bulgarian Split Squat':'bulgarian','Goblet Squat':'squat','DB Walking Lunge':'lunge','Romanian Deadlift':'hinge','Seated Leg Curl':'legCurl','Prone Leg Curl':'proneCurl','Hip Thrust Machine':'hipThrust','Cable Glute Kickback':'kickback','Abductor Machine':'abductor','Adductor Machine':'adductor','Smith Calf Raise':'calf','Leg Press Calf Raise':'calf',"Captain's Chair Knee Raise":'kneeRaise','Cable Crunch':'crunch','Plank':'plank','Treadmill Incline Walk':'walk','Treadmill Run':'walk','Punching Bag Rounds':'bag',
+ 'Push-Up':'pushup','Pike Push-Up':'pike','Chair Dip':'benchDip','Bodyweight Squat':'airSquat','Jump Squat':'airSquat','Wall Sit':'airSquat','Reverse Lunge':'lungeBW','Glute Bridge':'bridge','Single-Leg Glute Bridge':'bridge',
+ 'Superman':'superman','Backpack Row':'bentRow','Mountain Climber':'climber','Burpee':'climber','Step-Up':'stepUp','Calf Raise (BW)':'calfBW','DB Floor Press':'floorPress','DB Romanian Deadlift':'hinge',
+ 'DB Overhead Extension':'ohExt','Band Row':'row','Band Chest Press':'bandPress','Band Pull-Apart':'pullApart','Band Squat':'airSquat','Band Overhead Press':'shoulderPress','Band Curl':'curl','Band Pushdown':'pushdown',
+ 'Band Good Morning':'hinge','Jalan / Jogging Luar':'walkOut','Lompat Tali':'walkOut'};
 const MDEF={'Dada':'bench','Punggung':'row','Bahu':'lateral','Bisep':'curl','Trisep':'pushdown','Paha Depan':'squat','Paha Belakang':'hinge','Glute':'hipThrust','Betis':'calf','Perut':'crunch','Kardio':'walk'};
 function figKey(n,m){return FIGMAP[n]||MDEF[m]||'curl';}
 function figSVG(key,t){
@@ -481,6 +629,27 @@ function animLoop(now){
 }
 requestAnimationFrame(animLoop);
 
+/* ============ BACKGROUND: NOTIFIKASI & TIMER iOS ============ */
+const IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const STANDALONE=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let swReg=null;
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{});
+function notifOn(){return S.settings.notif&&('Notification' in window)&&Notification.permission==='granted';}
+async function notify(title,body,tag,opts={}){if(!notifOn())return;try{const r=swReg||await navigator.serviceWorker.ready;await r.showNotification(title,Object.assign({body,tag,icon:'icon-192.png',badge:'icon-192.png',renotify:true,vibrate:[300,120,300,120,600]},opts));}catch(e){try{new Notification(title,{body,tag,icon:'icon-192.png'});}catch(_){}}}
+async function closeNotifs(tag){try{const r=swReg||(navigator.serviceWorker&&await navigator.serviceWorker.getRegistration());if(r)(await r.getNotifications({tag})).forEach(n=>n.close());}catch(e){}}
+function iosTimer(sec,force){if(!(force||S.settings.iosTimer))return;
+  const name=encodeURIComponent(S.settings.iosShortcut||'Gym Rest');
+  location.href=STANDALONE?`shortcuts://run-shortcut?name=${name}&input=text&text=${sec}`:`shortcuts://x-callback-url/run-shortcut?name=${name}&input=text&text=${sec}&x-success=${encodeURIComponent(location.href)}`;}
+let bgT=null;
+function nextSetLabel(){const a=S.active;if(!a)return '';for(const x of a.exercises){const j=x.sets.findIndex(z=>!z.done);if(j>=0)return x.name+' · set '+(j+1);}return 'Semua set selesai 🎉';}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    if(restEnd>Date.now()){const end=new Date(restEnd),hm=end.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      notify('⏱ Istirahat sampai '+hm,'Berikutnya: '+nextSetLabel(),'rest',{silent:true,timestamp:restEnd,requireInteraction:true});
+      clearTimeout(bgT);bgT=setTimeout(()=>{if(document.hidden)notify('💪 Waktunya set berikutnya!',nextSetLabel(),'rest',{silent:false,requireInteraction:true});},restEnd-Date.now());}
+  }else{clearTimeout(bgT);closeNotifs('rest');}
+});
+
 /* ============ REST MODAL ============ */
 let pendingStart=null;
 function restFor(x){return S.settings.restPerEx&&x.rest?x.rest:S.settings.rest;}
@@ -495,6 +664,10 @@ function restModal(start){const st=S.settings;
   <label class="switch"><span>Pakai rest per gerakan<br><small class="mute">Ikuti angka di Program (mis. squat 150 dtk)</small></span><input type="checkbox" id="rm_perex" ${st.restPerEx?'checked':''}></label>
   <label class="switch"><span>Bunyi hitung mundur<br><small class="mute">Bip di sisa 10 dtk lalu 3-2-1, bunyi panjang saat habis</small></span><input type="checkbox" id="rm_cd" ${st.countdown?'checked':''}></label>
   <label class="switch"><span>Suara</span><input type="checkbox" id="rm_snd" ${st.sound?'checked':''}></label>
+  <div class="subh">Saat aplikasi diminimize</div>
+  <div class="switch"><span>🔔 Notifikasi istirahat<br><small class="mute">Android: muncul jam selesai & bunyi saat waktu habis walau app di background</small></span><button class="btn sm" id="notifBtn" data-a="enableNotif">${notifOn()?'Aktif ✓':'Aktifkan'}</button></div>
+  <label class="switch"><span>🏝️ Timer iPhone (Dynamic Island)<br><small class="mute">Jalankan timer bawaan iOS lewat Shortcut tiap set selesai</small></span><input type="checkbox" id="rm_ios" ${st.iosTimer?'checked':''}></label>
+  <button class="btn sm ghost" data-a="iosHelp" style="margin-top:6px">📱 Cara setup Shortcut iPhone ›</button>
   <div class="row" style="margin-top:14px"><button class="btn grow" data-a="testSound">🔊 Tes suara</button><button class="btn acc grow" data-a="saveRest">${start?'▶ Mulai latihan':'Simpan'}</button></div>`);}
 function exInfoModal(n,m){const k=figKey(n,m),f=FIG[k]||FIG.curl,lib=LIB.find(l=>l.n===n);
   let note='';S.plan.days.forEach(d=>d.exercises.forEach(x=>{if(x.name===n&&x.note)note=x.note;}));
@@ -504,12 +677,212 @@ function exInfoModal(n,m){const k=figKey(n,m),f=FIG[k]||FIG.curl,lib=LIB.find(l=
   <a class="btn block" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(n+' proper form')}">▶ Lihat video contoh di YouTube</a>
   <button class="btn acc block" data-a="closeModal" style="margin-top:8px">Tutup</button>`);}
 
+/* ============ PRESTASI: XP, MISI, ACHIEVEMENT ============ */
+const DAYC=['#3ddc84','#3da5ff','#ff8a3d','#c77dff','#ffd166','#ef476f','#06d6a0'];
+const dayColor=id=>{if(id&&String(id).startsWith('travel'))return '#7dd3fc';const i=S.plan.days.findIndex(d=>d.id===id);return i<0?'#8b8b95':DAYC[i%DAYC.length];};
+const dKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+const LEG=['Paha Depan','Paha Belakang','Glute'];
+function stats(){
+  const ss=S.sessions;let sets=0,vol=0,prs=0,maxSess=0,early=0,night=0,cardio=0,longS=0;
+  ss.forEach(s=>{const v=sessVolume(s);vol+=v;maxSess=Math.max(maxSess,v);sets+=sessSets(s);prs+=s.prs||0;const h=new Date(s.start).getHours();if(h<7)early++;if(h>=21)night++;if(s.exercises.some(x=>isCardio(x.muscle)))cardio++;if(s.end-s.start>=75*6e4)longS++;});
+  const cnt=a=>ss.filter(s=>s.start>=a&&s.start<a+6048e5).length;
+  let w=weekStart(Date.now()),streak=0;if(cnt(w)<3)w-=6048e5;while(cnt(w)>=3){streak++;w-=6048e5;}
+  const weeks={};ss.forEach(s=>{const k=weekStart(s.start);(weeks[k]=weeks[k]||[]).push(s);});
+  let fullWeek=0,split=0;const ids=S.plan.days.map(d=>d.id);
+  Object.values(weeks).forEach(a=>{fullWeek=Math.max(fullWeek,a.length);if(ids.length&&ids.every(id=>a.some(s=>s.dayId===id)))split++;});
+  const since=Date.now()-7*864e5,mus=new Set();ss.filter(s=>s.start>=since).forEach(s=>s.exercises.forEach(x=>mus.add(x.muscle)));
+  const bal=MUSCLES.filter(m=>m!=='Kardio'&&mus.has(m)).length;
+  const best=n=>{let b=0;ss.forEach(s=>s.exercises.forEach(x=>{if(n.includes(x.name))x.sets.forEach(z=>b=Math.max(b,num(z.w)));}));return b;};
+  const bw=S.bw.length?S.bw[S.bw.length-1].w:0;
+  return {n:ss.length,sets,vol,prs,maxSess,early,night,cardio,longS,streak,fullWeek,split,bal,bw,bwLogs:S.bw.length,
+    travel:ss.filter(isTravel).length,bench:best(['Barbell Bench Press']),squat:best(['Barbell Back Squat','Smith Squat'])};
+}
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const ACH=[
+ ['first','👟','Langkah Pertama','Selesaikan sesi pertama',s=>[s.n,1]],
+ ['s10','💪','Mulai Rajin','10 sesi latihan',s=>[s.n,10]],
+ ['s25','🔥','Konsisten','25 sesi latihan',s=>[s.n,25]],
+ ['s50','🦍','Gym Rat','50 sesi latihan',s=>[s.n,50]],
+ ['s100','👑','Legendary','100 sesi latihan',s=>[s.n,100]],
+ ['w4','📅','Minggu Penuh','4 sesi dalam 1 minggu',s=>[s.fullWeek,4]],
+ ['split','🧩','Split Lengkap','Semua hari program dalam 1 minggu',s=>[s.split,1]],
+ ['st2','⚡','On Fire','2 minggu beruntun (≥3 sesi/minggu)',s=>[s.streak,2]],
+ ['st4','🌋','Tak Terhentikan','4 minggu beruntun',s=>[s.streak,4]],
+ ['st8','🛡️','Disiplin Baja','8 minggu beruntun',s=>[s.streak,8]],
+ ['st12','🏛️','Gaya Hidup','12 minggu beruntun',s=>[s.streak,12]],
+ ['set100','🎯','100 Set','Total 100 set selesai',s=>[s.sets,100]],
+ ['set500','🎖️','500 Set','Total 500 set selesai',s=>[s.sets,500]],
+ ['set1k','💎','1.000 Set','Total 1.000 set selesai',s=>[s.sets,1000]],
+ ['v10','🏋️','10 Ton','Total angkat 10.000 kg',s=>[s.vol,1e4]],
+ ['v50','🚛','50 Ton','Total angkat 50.000 kg',s=>[s.vol,5e4]],
+ ['v100','🐘','100 Ton','Total angkat 100.000 kg',s=>[s.vol,1e5]],
+ ['v500','🚀','500 Ton','Total angkat 500.000 kg',s=>[s.vol,5e5]],
+ ['monster','👹','Monster Session','5.000 kg dalam 1 sesi',s=>[s.maxSess,5000]],
+ ['pr1','🏆','Rekor Pertama','Pecahkan 1 PR',s=>[s.prs,1]],
+ ['pr10','🥇','Pemburu Rekor','10 PR',s=>[s.prs,10]],
+ ['pr25','🌟','Mesin PR','25 PR',s=>[s.prs,25]],
+ ['bal','⚖️','Seimbang','Latih 10 otot dalam 7 hari',s=>[s.bal,10]],
+ ['bench1','🛏️','Bench = Badan','Bench press seberat badanmu',s=>[s.bw?pct(s.bench,s.bw):0,100]],
+ ['squat125','🦵','Kaki Besi','Squat 1,25× berat badan',s=>[s.bw?pct(s.squat,s.bw):0,125]],
+ ['early','🌅','Early Bird','Latihan sebelum jam 7 pagi',s=>[s.early,1]],
+ ['night','🌙','Night Owl','Latihan setelah jam 9 malam',s=>[s.night,1]],
+ ['long','⏳','Marathon','Sesi 75 menit atau lebih',s=>[s.longS,1]],
+ ['cardio5','❤️','Jantung Kuat','5 sesi dengan kardio',s=>[s.cardio,5]],
+ ['bw7','📉','Pantau Badan','Catat berat badan 7×',s=>[s.bwLogs,7]],
+ ['trav1','🧳','Road Warrior','Latihan saat dinas luar kota',s=>[s.travel,1]],
+ ['trav10','🌏','No Excuse','10 sesi saat luar kota',s=>[s.travel,10]]
+];
+const MISSIONS=[
+ ['m_sess','🗓️','Latihan 4× minggu ini',w=>[w.n,4]],
+ ['m_sets','🔥','Selesaikan 60 set',w=>[w.sets,60]],
+ ['m_leg','🦵','Latih kaki 2×',w=>[w.leg,2]],
+ ['m_pr','🏆','Pecahkan 1 PR',w=>[w.prs,1]],
+ ['m_bw','⚖️','Catat berat badan',w=>[w.bw,1]]
+];
+function weekStats(){const a=weekStart(Date.now()),ss=S.sessions.filter(s=>s.start>=a);
+  return {n:ss.length,sets:ss.reduce((t,s)=>t+sessSets(s),0),leg:ss.filter(s=>s.exercises.some(x=>LEG.includes(x.muscle))).length,prs:ss.reduce((t,s)=>t+(s.prs||0),0),bw:S.bw.filter(b=>b.t>=a).length};}
+function checkProgress(){
+  S.ach=S.ach||{};S.mis=S.mis||{};const st=stats(),now=Date.now(),na=[],nm=[];
+  ACH.forEach(([id,ic,nm_])=>{const[v,m]=ACH.find(a=>a[0]===id)[4](st);if(v>=m&&!S.ach[id]){S.ach[id]=now;na.push(id);}});
+  const wk=weekStart(now),ws=weekStats();S.mis[wk]=S.mis[wk]||[];
+  MISSIONS.forEach(([id,,,f])=>{const[v,m]=f(ws);if(v>=m&&!S.mis[wk].includes(id)){S.mis[wk].push(id);nm.push(id);}});
+  if(na.length||nm.length)save();return {na,nm};
+}
+function xpInfo(){const st=stats(),mis=Object.values(S.mis||{}).reduce((t,a)=>t+a.length,0);
+  const xp=st.sets*10+st.n*50+st.prs*30+Object.keys(S.ach||{}).length*100+mis*75;
+  let l=1;while(150*(l+1)*l<=xp)l++;const lo=150*l*(l-1),hi=150*(l+1)*l;
+  const T=['Pemula','Rookie','Rutin','Atlet','Tangguh','Beast','Elite','Legend','Titan'];
+  return {xp,l,lo,hi,title:T[Math.min(T.length-1,Math.floor((l-1)/2))]};}
+const fmtN=n=>Math.round(n).toLocaleString('id-ID');
+function lvlCard(compact){const x=xpInfo(),p=(x.xp-x.lo)/(x.hi-x.lo)*100;
+  return `<div class="card lvl" ${compact?'data-a="tab" data-t="ach"':''}><div class="hexl"><b>${x.l}</b><span>LV</span></div><div class="grow"><div class="row"><h3 class="grow">${x.title}</h3><span class="mute" style="font-size:12px">${fmtN(x.xp)} XP</span></div>
+   <div class="xpbar"><i style="width:${p}%"></i></div><div class="mute" style="font-size:11.5px;margin-top:5px">${fmtN(x.hi-x.xp)} XP lagi ke level ${x.l+1}${compact?' · lihat prestasi ›':''}</div></div></div>`;}
+function missionRows(compact){const ws=weekStats(),done=(S.mis||{})[weekStart(Date.now())]||[];
+  return MISSIONS.map(([id,ic,name,f])=>{const[v,m]=f(ws),ok=v>=m;return `<div class="mis ${ok?'ok':''}"><span class="mi">${ok?'✅':ic}</span><div class="grow"><div class="row"><b class="grow">${name}</b><span>${Math.min(v,m)}/${m}</span></div><div class="mbar"><i style="width:${Math.min(100,v/m*100)}%"></i></div></div>${compact?'':`<span class="xpt">+75</span>`}</div>`;}).join('');}
+function daysToReset(){const n=weekStart(Date.now())+6048e5-Date.now();const d=Math.floor(n/864e5),h=Math.floor(n%864e5/36e5);return d?d+' hari '+h+' jam':h+' jam';}
+
+function vAch(){
+  const st=stats(),un=S.ach||{},cnt=Object.keys(un).length,ws=weekStats(),md=MISSIONS.filter(m=>{const[v,x]=m[3](ws);return v>=x;}).length;
+  let h=`<div style="height:14px"></div>${lvlCard(false)}
+  <div class="sec-title"><h2>Misi minggu ini</h2><span class="sub">${md}/${MISSIONS.length} · reset ${daysToReset()}</span></div><div class="card">${missionRows(false)}</div>
+  <div class="sec-title"><h2>Achievement</h2><span class="sub">${cnt}/${ACH.length} terbuka</span></div><div class="achg">`;
+  const order=[...ACH].sort((a,b)=>(un[b[0]]?1:0)-(un[a[0]]?1:0));
+  order.forEach(([id,ic,name,desc,f])=>{const[v,m]=f(st),ok=!!un[id];
+    h+=`<div class="ach ${ok?'ok':''}" data-a="achInfo" data-id="${id}"><div class="ic">${ic}</div><b>${name}</b>${ok?`<div class="ad">${fmtDate(un[id]).split(', ')[1]}</div>`:`<div class="mbar"><i style="width:${Math.min(100,v/m*100)}%"></i></div>`}</div>`;});
+  return h+`</div><div class="card" style="margin-top:14px"><div class="mute" style="font-size:12.5px;line-height:1.55"><b style="color:var(--text)">Cara dapat XP:</b> 10 XP per set · 50 per sesi · 30 per PR · 100 per achievement · 75 per misi mingguan.</div></div>`;
+}
+function achInfo(id){const a=ACH.find(x=>x[0]===id),[v,m]=a[4](stats()),ok=(S.ach||{})[id];
+  modal(`<div style="text-align:center"><div class="achbig ${ok?'ok':''}">${a[1]}</div><h2 style="margin:10px 0 4px">${a[2]}</h2><div class="mute">${a[3]}</div>
+  <div style="margin:16px 0">${ok?`<span class="tag" style="color:var(--acc)">✓ Terbuka ${fmtDate(ok)}</span>`:`<div class="mbar" style="height:8px"><i style="width:${Math.min(100,v/m*100)}%"></i></div><div class="mute" style="font-size:12.5px;margin-top:6px">${fmtN(Math.min(v,m))} / ${fmtN(m)}</div>`}</div>
+  <button class="btn acc block" data-a="closeModal">Oke</button></div>`);}
+function unlockHTML(r){if(!r.na.length&&!r.nm.length)return '';
+  return `<div class="card unlock">${r.na.map(id=>{const a=ACH.find(x=>x[0]===id);return `<div class="ul"><span class="uic">${a[1]}</span><div><b>Achievement terbuka!</b><div>${a[2]} · +100 XP</div></div></div>`;}).join('')}
+  ${r.nm.map(id=>{const m=MISSIONS.find(x=>x[0]===id);return `<div class="ul"><span class="uic">✅</span><div><b>Misi selesai</b><div>${m[2]} · +75 XP</div></div></div>`;}).join('')}</div>`;}
+
+/* ============ KALENDER RIWAYAT ============ */
+let calM=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1).getTime();})(),calSel=null;
+const BULANP=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function histCard(s){const d=new Date(s.start),op=openHist===s.id;
+  return `<div class="card hist" style="border-left:3px solid ${dayColor(s.dayId)}"><div class="top" data-a="toggleHist" data-id="${s.id}"><div class="date"><b>${d.getDate()}</b><span>${BULAN[d.getMonth()]}</span></div>
+    <div class="grow"><h3 style="font-size:16px">${esc(s.dayName)}</h3><div class="mute" style="font-size:12.5px;margin-top:3px">${HARI[d.getDay()]} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${fmtDur(s.end-s.start)} · ${fmtVol(sessVolume(s))} kg · ${sessSets(s)} set${s.prs?` · <span style="color:var(--acc2)">🏆 ${s.prs} PR</span>`:''}</div></div><span class="mute">${op?'▴':'▾'}</span></div>
+    ${op?`<div class="detail">${s.exercises.map(x=>`<div class="hx"><b>${esc(x.name)}</b><div>${x.sets.map(z=>esc(z.w)+'×'+esc(z.r)+(z.pr?' 🏆':'')).join(' · ')}</div></div>`).join('')}
+    <div class="row" style="margin-top:6px"><button class="btn sm grow" data-a="repeatSess" data-id="${s.id}">↻ Ulangi sesi ini</button><button class="btn sm red" data-a="delSess" data-id="${s.id}">Hapus</button></div></div>`:''}</div>`;}
+function vHistory(){
+  const m0=new Date(calM),y=m0.getFullYear(),mo=m0.getMonth(),mEnd=new Date(y,mo+1,1).getTime();
+  const inM=S.sessions.filter(s=>s.start>=calM&&s.start<mEnd),byDay={};inM.forEach(s=>(byDay[dKey(s.start)]=byDay[dKey(s.start)]||[]).push(s));
+  const tk=dKey(Date.now()),lead=(m0.getDay()+6)%7,nd=new Date(y,mo+1,0).getDate();
+  let h=`<div class="card" style="margin-top:14px"><div class="row" style="margin-bottom:12px"><button class="icon-btn" data-a="calNav" data-v="-1">‹</button><div class="grow" style="text-align:center"><h2 style="font-size:19px">${BULANP[mo]} ${y}</h2><div class="mute" style="font-size:12px">${Object.keys(byDay).length} hari latihan · ${inM.length} sesi · ${fmtVol(inM.reduce((t,s)=>t+sessVolume(s),0))} kg</div></div><button class="icon-btn" data-a="calNav" data-v="1">›</button></div>
+  <div class="cal">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>`<div class="wd">${d}</div>`).join('')}`;
+  for(let i=0;i<lead;i++)h+='<div></div>';
+  for(let d=1;d<=nd;d++){const t=new Date(y,mo,d).getTime(),k=dKey(t),ss=byDay[k],fut=t>Date.now();
+    h+=`<button class="cd ${ss?'has':''} ${k===tk?'today':''} ${k===calSel?'sel':''} ${fut?'fut':''}" data-a="calDay" data-k="${k}" ${ss?`style="background:${dayColor(ss[0].dayId)}"`:''}>${d}${ss&&ss.length>1?'<span class="dots">'+'<i></i>'.repeat(Math.min(ss.length,3))+'</span>':''}${ss&&ss.some(s=>s.prs)?'<span class="prd">★</span>':''}</button>`;}
+  h+=`</div><div class="legend">${S.plan.days.map((d,i)=>`<span><i style="background:${DAYC[i%DAYC.length]}"></i>${esc(d.name)}</span>`).join('')}<span><i style="background:#7dd3fc"></i>Luar kota</span><span><i style="background:#8b8b95"></i>Bebas</span><span style="color:var(--acc2)">★ PR</span></div></div>`;
+  const tv=S.sessions.reduce((a,s)=>a+sessVolume(s),0),st=stats();
+  h+=`<div class="stats" style="margin-top:0"><div class="stat"><b>${S.sessions.length}</b><span>Total sesi</span></div><div class="stat"><b>${fmtVol(tv)}</b><span>Total volume</span></div><div class="stat"><b>${st.streak}</b><span>Minggu beruntun</span></div></div>`;
+  if(calSel){const ss=S.sessions.filter(s=>dKey(s.start)===calSel),p=calSel.split('-');
+    h+=`<div class="sec-title"><h2>${+p[2]} ${BULANP[+p[1]-1]}</h2><button class="btn sm ghost" data-a="calDay" data-k="${calSel}">Semua bulan ini</button></div>`;
+    h+=ss.length?[...ss].reverse().map(histCard).join(''):`<div class="card empty" style="padding:22px">Rest day 😴<br><span style="font-size:12.5px">Tidak ada latihan di tanggal ini.</span></div>`;
+  }else{h+=`<div class="sec-title"><h2>Sesi ${BULANP[mo]}</h2></div>`;h+=inM.length?[...inM].reverse().map(histCard).join(''):`<div class="card empty" style="padding:22px">Belum ada latihan di bulan ini.</div>`;}
+  return h;
+}
+
+/* ============ PILIH PROGRAM ============ */
+function plansModal(){
+  let h=`<h2>Pilih program</h2><div class="subh">Program saya</div>`;
+  h+=S.plans.map(p=>{const t=TPL.find(x=>x.tid===p.tid),on=p.id===S.planId;return `<div class="tpl ${on?'on':''}"><div class="tic">${t?t.icon:'📝'}</div><div class="grow"><b>${esc(p.name)}</b><div>${p.days.length} hari · ${p.days.map(d=>esc(d.name)).join(' · ')}</div></div>
+    ${on?'<span class="tag" style="color:var(--acc)">Aktif</span>':`<button class="btn sm acc" data-a="usePlan" data-id="${p.id}">Pakai</button><button class="btn sm red" data-a="delPlan" data-id="${p.id}" aria-label="Hapus">✕</button>`}</div>`;}).join('');
+  h+=`<div class="subh">Template program</div>`+TPL.map(t=>`<div class="tpl" data-a="previewTpl" data-t="${t.tid}"><div class="tic">${t.icon}</div><div class="grow"><b>${t.name}</b><div><span style="color:var(--acc)">${t.freq}</span> · ${t.lvl} · ${t.goal}</div><div class="td">${t.desc}</div></div><span class="mute">›</span></div>`).join('');
+  h+=`<button class="btn block ghost" data-a="newPlan" style="margin-top:10px">+ Buat program kosong sendiri</button>`;modal(h);}
+function previewTpl(tid){const t=TPL.find(x=>x.tid===tid),days=t.days();
+  modal(`<div class="row"><div class="tic big">${t.icon}</div><div class="grow"><h2 style="margin:0">${t.name}</h2><div class="mute" style="font-size:12.5px">${t.freq} · ${t.lvl} · ${t.goal}</div></div></div>
+  <p class="mute" style="font-size:13.5px;line-height:1.5">${t.desc}<br><b style="color:var(--text)">Jadwal:</b> ${t.sched}</p>
+  ${days.map((d,i)=>`<div class="card" style="padding:12px;border-left:3px solid ${DAYC[i%DAYC.length]}"><b class="disp" style="font-size:15px">${esc(d.name)}</b> <span class="mute" style="font-size:12px">${esc(d.focus)}</span>
+   ${d.exercises.map(x=>`<div class="pvx"><span class="thumb sm"><svg class="fig" ${FIGVB}>${figSVG(figKey(x.name,x.muscle),1)}</svg></span><span class="grow">${esc(x.name)}</span><span class="mute">${x.sets}×${esc(x.reps)}</span></div>`).join('')}</div>`).join('')}
+  <div class="row"><button class="btn grow" data-a="openPlans">‹ Kembali</button><button class="btn acc grow" data-a="addTpl" data-t="${tid}">Pakai program ini</button></div>`);}
+
+/* ============ MODE LUAR KOTA ============ */
+const TKITS=[
+ {id:'bw',icon:'🛏️',name:'Tanpa alat',desc:'kamar hotel',w:[
+  {name:'Hotel Full Body',min:30,ex:()=>[ex('Bodyweight Squat','Paha Depan',3,'20',45),ex('Push-Up','Dada',3,'10-15',60,'Terlalu berat? Tangan di tepi kasur/meja.'),ex('Reverse Lunge','Paha Depan',3,'12',45,'Reps per kaki.'),ex('Backpack Row','Punggung',3,'12-15',60,'Isi tas dengan botol air/baju, lalu row.'),ex('Pike Push-Up','Bahu',3,'8-10',60),ex('Glute Bridge','Glute',3,'15',45),ex('Plank','Perut',3,'45',30,'Reps = detik tahan.')]},
+  {name:'Lower + Core',min:30,ex:()=>[ex('Jump Squat','Paha Depan',4,'12',60),ex('Step-Up','Paha Depan',3,'12',60,'Pakai kursi yang kokoh. Reps per kaki.'),ex('Single-Leg Glute Bridge','Glute',3,'12',45,'Reps per kaki.'),ex('Wall Sit','Paha Depan',3,'45',45,'Reps = detik tahan.'),ex('Calf Raise (BW)','Betis',3,'20',30),ex('Mountain Climber','Perut',3,'30',30,'Reps = detik.'),ex('Superman','Punggung',3,'12',45)]},
+  {name:'Express HIIT 20 mnt',min:20,ex:()=>[ex('Burpee','Kardio',4,'10',30,'Sirkuit: lakukan bergantian, istirahat 30 dtk.'),ex('Bodyweight Squat','Paha Depan',4,'20',30),ex('Push-Up','Dada',4,'10',30),ex('Mountain Climber','Perut',4,'30',30,'Reps = detik.'),ex('Reverse Lunge','Paha Depan',4,'10',30,'Reps per kaki.')]}]},
+ {id:'db',icon:'🏨',name:'Gym hotel',desc:'dumbbell + bangku',w:[
+  {name:'Hotel Gym Upper',min:40,ex:()=>[ex('Incline DB Press','Dada',4,'8-12',90),ex('One-Arm DB Row','Punggung',4,'10-12',60,'Reps per sisi.'),ex('DB Shoulder Press','Bahu',3,'10-12',60),ex('DB Lateral Raise','Bahu',3,'15',45),ex('DB Hammer Curl','Bisep',3,'12',45),ex('DB Overhead Extension','Trisep',3,'12',45),ex('Push-Up','Dada',2,'10-15',60)]},
+  {name:'Hotel Gym Lower',min:40,ex:()=>[ex('Goblet Squat','Paha Depan',4,'12',90),ex('DB Romanian Deadlift','Paha Belakang',4,'10-12',90),ex('Bulgarian Split Squat','Paha Depan',3,'10',60,'Reps per kaki.'),ex('Glute Bridge','Glute',3,'15',45,'Taruh dumbbell di pinggul.'),ex('Calf Raise (BW)','Betis',3,'20',30),ex('Treadmill Incline Walk','Kardio',1,'15',0)]},
+  {name:'Full Body 35 mnt',min:35,ex:()=>[ex('Goblet Squat','Paha Depan',3,'12',60),ex('DB Floor Press','Dada',3,'10-12',60),ex('One-Arm DB Row','Punggung',3,'12',60),ex('DB Romanian Deadlift','Paha Belakang',3,'12',60),ex('DB Shoulder Press','Bahu',3,'12',60),ex('Plank','Perut',3,'45',30,'Reps = detik tahan.')]}]},
+ {id:'band',icon:'🎗️',name:'Resistance band',desc:'muat di koper',w:[
+  {name:'Band Upper',min:30,ex:()=>[ex('Band Row','Punggung',4,'15',60,'Kaitkan band di gagang pintu (pintu tertutup).'),ex('Band Chest Press','Dada',4,'15',60),ex('Band Overhead Press','Bahu',3,'12',60),ex('Band Pull-Apart','Bahu',3,'20',45),ex('Band Curl','Bisep',3,'15',45),ex('Band Pushdown','Trisep',3,'15',45),ex('Push-Up','Dada',2,'10-15',60)]},
+  {name:'Band Lower',min:30,ex:()=>[ex('Band Squat','Paha Depan',4,'15',60),ex('Band Good Morning','Paha Belakang',3,'15',60),ex('Reverse Lunge','Paha Depan',3,'12',45,'Reps per kaki.'),ex('Single-Leg Glute Bridge','Glute',3,'12',45,'Reps per kaki.'),ex('Calf Raise (BW)','Betis',3,'20',30),ex('Mountain Climber','Perut',3,'30',30,'Reps = detik.')]}]}
+];
+const BWEQ=['Tanpa alat','Kursi','Dinding','Tangga','Outdoor','Tas berisi','Skipping rope'];
+const isBW=n=>{const l=LIB.find(x=>x.n===n);return !!l&&BWEQ.includes(l.e);};
+const isTravel=s=>!!(s.dayId&&String(s.dayId).startsWith('travel'));
+function travelModal(){const t=S.travel||{};
+  modal(`<h2>✈️ Mode Luar Kota</h2><div class="mute" style="font-size:13.5px;line-height:1.5;margin:-4px 0 12px">Program utama dijeda tanpa merusak urutan. Selama dinas kamu dapat latihan versi tanpa gym. Riwayat, streak, misi & achievement tetap jalan.</div>
+  <div class="field"><label>Kota tujuan (opsional)</label><input id="tv_city" value="${esc(t.city||'')}" placeholder="mis. Surabaya"></div>
+  <div class="field"><label>Alat yang tersedia</label>${TKITS.map(k=>`<label class="kit"><input type="radio" name="tvkit" value="${k.id}" ${(t.kit||'bw')===k.id?'checked':''}><span class="tic">${k.icon}</span><span class="grow"><b>${k.name}</b><br><small class="mute">${k.desc} · ${k.w.length} latihan</small></span></label>`).join('')}</div>
+  <button class="btn acc block" data-a="travelOn">Aktifkan Mode Luar Kota</button>`);}
+function vTravel(){
+  const t=S.travel,kit=TKITS.find(k=>k.id===t.kit)||TKITS[0],trip=S.sessions.filter(s=>s.start>=t.since&&isTravel(s)).length,days=Math.max(1,Math.ceil((Date.now()-t.since)/864e5));
+  let h=`<div class="hero travel"><div class="k">✈️ MODE LUAR KOTA${t.city?' · '+esc(t.city).toUpperCase():''}</div><h2>No gym, no excuse</h2>
+   <p>Hari ke-${days} dinas · ${trip} sesi selama trip ini. Program utama lanjut lagi saat kamu pulang.</p>
+   <div class="chips">${TKITS.map(k=>`<button class="chip ${k.id===kit.id?'on':''}" data-a="setKit" data-k="${k.id}">${k.icon} ${k.name}</button>`).join('')}</div>
+   <div class="row" style="gap:8px"><button class="btn grow" data-a="findGym">📍 Cari gym terdekat</button><button class="btn" data-a="travelOff">🏠 Pulang</button></div></div>
+  <div class="sec-title"><h2>Latihan · ${kit.name}</h2><span class="sub">${kit.desc}</span></div>`;
+  kit.w.forEach((w,i)=>{const exs=w.ex();h+=`<div class="card"><div class="day"><div class="num" style="color:#7dd3fc">${kit.icon}</div><div class="grow"><h3>${esc(w.name)}</h3><div class="meta">±${w.min} menit · ${exs.length} gerakan</div></div><button class="btn sm acc" data-a="startTravel" data-k="${kit.id}" data-i="${i}">Mulai</button></div>
+   <div class="tvx">${exs.map(x=>`<span class="thumb sm"><svg class="fig" ${FIGVB}>${figSVG(figKey(x.name,x.muscle),1)}</svg></span>`).join('')}</div><div class="mute" style="font-size:12px;margin-top:6px">${exs.map(x=>esc(x.name)).join(' · ')}</div></div>`;});
+  return h;
+}
+const distKm=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
+function gymFallback(msg,la,lo){const u=la!=null?`https://www.google.com/maps/search/gym/@${la},${lo},14z`:'https://www.google.com/maps/search/gym+terdekat';
+  const el=$('gymList');if(el)el.outerHTML=`<div class="empty" style="padding:16px">${msg||''}</div>`;$('gymMaps').href=u;}
+function findGym(){
+  modal(`<h2>📍 Gym terdekat</h2><div id="gymList" class="empty" style="padding:20px">Mencari lokasimu…</div>
+   <a id="gymMaps" class="btn block" target="_blank" rel="noopener" href="https://www.google.com/maps/search/gym+terdekat" style="margin-top:10px">🗺️ Cari di Google Maps (lebih lengkap)</a>
+   <div class="note" style="margin-top:10px">💡 Banyak gym punya tiket harian / day pass. Telepon atau cek Instagram-nya dulu untuk harga & jam buka.</div>`);
+  if(!navigator.geolocation)return gymFallback('Lokasi tidak tersedia di browser ini.');
+  navigator.geolocation.getCurrentPosition(async pos=>{const la=pos.coords.latitude,lo=pos.coords.longitude;$('gymMaps').href=`https://www.google.com/maps/search/gym/@${la},${lo},14z`;
+    const el=$('gymList');if(el)el.textContent='Mencari gym dalam radius 5 km…';
+    try{const q=`[out:json][timeout:20];(nwr["leisure"="fitness_centre"](around:5000,${la},${lo});nwr["sport"="fitness"](around:5000,${la},${lo}););out center 60;`;
+      const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});
+      const j=await r.json(),seen=new Set();
+      const list=j.elements.map(e=>{const y=e.lat??e.center?.lat,x=e.lon??e.center?.lon,tg=e.tags||{};return {n:tg.name||'Gym / fitness (tanpa nama)',y,x,d:y?distKm(la,lo,y,x):99,h:tg.opening_hours||'',p:tg.phone||tg['contact:phone']||'',a:[tg['addr:street'],tg['addr:city']].filter(Boolean).join(', ')};})
+        .filter(g=>g.y&&!seen.has(g.n+Math.round(g.d*10))&&seen.add(g.n+Math.round(g.d*10))).sort((a,b)=>a.d-b.d).slice(0,15);
+      const box=$('gymList');if(!box)return;
+      if(!list.length)return gymFallback('Belum ada gym tercatat di OpenStreetMap sekitar sini. Coba cari di Google Maps 👇',la,lo);
+      box.outerHTML=`<div>${list.map(g=>`<div class="gym"><div class="grow"><b>${esc(g.n)}</b><div>${g.d<1?Math.round(g.d*1000)+' m':g.d.toFixed(1)+' km'}${g.a?' · '+esc(g.a):''}</div>${g.h?`<div>🕐 ${esc(g.h)}</div>`:''}</div>
+        <div class="col">${g.p?`<a class="btn sm" href="tel:${esc(g.p.replace(/\s/g,''))}">📞</a>`:''}<a class="btn sm acc" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${g.y},${g.x}">Rute</a></div></div>`).join('')}
+        <div class="mute" style="font-size:11px;margin-top:6px">Data © OpenStreetMap contributors</div></div>`;
+    }catch(e){gymFallback('Gagal memuat daftar gym. Pakai Google Maps 👇',la,lo);}
+  },()=>gymFallback('Izin lokasi ditolak. Kamu tetap bisa cari lewat Google Maps 👇'),{timeout:12000,maximumAge:300000});
+}
+
 /* ============ VIEWS ============ */
 let tab='workout',openHist=null,progEx=null,libFilter='Semua',libCtx=null;
 
 function render(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
-  $('view').innerHTML=({workout:vWorkout,plan:vPlan,history:vHistory,progress:vProgress})[tab]();
+  $('view').innerHTML=({workout:vWorkout,plan:vPlan,history:vHistory,progress:vProgress,ach:vAch})[tab]();
   if(tab==='progress')drawProgress();
 }
 
@@ -517,6 +890,7 @@ function nextDayIdx(){const d=S.plan.days;if(!d.length)return -1;const last=[...
 
 function vWorkout(){
   if(S.active)return vActive();
+  if(S.travel&&S.travel.on)return vTravel()+`<div style="height:12px"></div>${lvlCard(true)}`;
   const days=S.plan.days,ni=nextDayIdx(),nd=days[ni];
   const ws=weekStart(Date.now()),thisWeek=S.sessions.filter(s=>s.start>=ws);
   const wvol=thisWeek.reduce((a,s)=>a+sessVolume(s),0);
@@ -527,11 +901,13 @@ function vWorkout(){
     <p>${nd?esc(nd.focus)+' · '+nd.exercises.length+' gerakan':'Buat program dulu di tab Program'}</p>
     ${nd?`<button class="btn acc block" data-a="startDay" data-d="${ni}">▶ Mulai ${esc(nd.name)}</button>`:''}
   </div>
-  <div class="stats"><div class="stat"><b>${thisWeek.length}</b><span>Sesi minggu ini</span></div><div class="stat"><b>${fmtVol(wvol)}</b><span>Volume (kg)</span></div><div class="stat"><b>${streak}</b><span>Streak minggu</span></div></div>
-  <div class="sec-title"><h2>Semua hari</h2><span class="sub">Saran: Sen · Sel · Kam · Jum</span></div>`;
+  <div class="stats"><div class="stat"><b>${thisWeek.length}</b><span>Sesi minggu ini</span></div><div class="stat"><b>${fmtVol(wvol)}</b><span>Volume (kg)</span></div><div class="stat"><b>${stats().streak}</b><span>Minggu beruntun</span></div></div>
+  <div style="height:12px"></div>${lvlCard(true)}<div class="card" data-a="tab" data-t="ach"><div class="row" style="margin-bottom:4px"><h3 class="grow" style="font-size:15px">Misi minggu ini</h3><span class="mute" style="font-size:12px">reset ${daysToReset()} ›</span></div>${missionRows(true)}</div>
+  <div class="sec-title"><h2>Semua hari</h2><span class="sub">${esc(planSched())}</span></div>`;
   days.forEach((d,i)=>{const last=[...S.sessions].reverse().find(s=>s.dayId===d.id);
     h+=`<div class="card day ${i===ni?'next':''}"><div class="num">${i+1}</div><div class="grow"><h3>${esc(d.name)}</h3><div class="meta">${esc(d.focus)} · ${d.exercises.length} gerakan${last?' · terakhir '+fmtDate(last.start):''}</div></div><button class="btn sm ${i===ni?'acc':''}" data-a="startDay" data-d="${i}">Mulai</button></div>`;});
-  h+=`<button class="btn block ghost" data-a="startEmpty" style="margin-top:4px">+ Latihan bebas (kosong)</button>`;
+  h+=`<button class="btn block ghost" data-a="startEmpty" style="margin-top:4px">+ Latihan bebas (kosong)</button>
+  <div class="card travelcta" data-a="openTravel" style="margin-top:12px"><div class="row"><span style="font-size:28px">✈️</span><div class="grow"><b>Lagi dinas luar kota?</b><div class="mute" style="font-size:12.5px">Latihan tanpa gym + cari gym terdekat</div></div><span class="mute">›</span></div></div>`;
   return h;
 }
 
@@ -549,19 +925,22 @@ function exCard(x,i){
   const rows=x.sets.map((s,j)=>{const p=prev&&(prev[j]||prev[prev.length-1]);
     return `<div class="setrow ${s.done?'done':''}"><span class="sn">${j+1}</span>
       <span class="prev">${p?esc(p.w)+(c?' km/j':' kg')+' × '+esc(p.r):'—'}${s.pr?'<span class="pr">PR</span>':''}</span>
-      <input inputmode="decimal" data-f="w" data-i="${i}" data-j="${j}" value="${esc(s.w)}" placeholder="${p?esc(p.w):(c?'km/j':'kg')}">
+      <input inputmode="decimal" data-f="w" data-i="${i}" data-j="${j}" value="${esc(s.w)}" placeholder="${p?esc(p.w):(c?'km/j':isBW(x.name)?'—':'kg')}">
       <input inputmode="numeric" data-f="r" data-i="${i}" data-j="${j}" value="${esc(s.r)}" placeholder="${p?esc(p.r):repLow(x.reps)}">
       <button class="chk" data-a="toggleSet" data-i="${i}" data-j="${j}" aria-label="Selesai set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></button></div>`;}).join('');
   return `<div class="card ex"><div class="row"><button class="thumb" data-a="exInfo" data-n="${esc(x.name)}" data-m="${esc(x.muscle)}" aria-label="Lihat ilustrasi"><svg class="fig" data-fig="${figKey(x.name,x.muscle)}" ${FIGVB}></svg><span>ⓘ</span></button><div class="grow" data-a="exInfo" data-n="${esc(x.name)}" data-m="${esc(x.muscle)}"><h3>${esc(x.name)}</h3>
       <div class="target"><span class="tag" style="color:${MCOLOR[x.muscle]||'#aaa'}">${esc(x.muscle)}</span> &nbsp;Target ${x.tsets||x.sets.length}×${esc(x.reps)}${S.settings.restAuto?' · rest '+restFor(x)+'s':''}</div></div>
       <button class="icon-btn" data-a="exMenu" data-i="${i}" aria-label="Opsi">⋯</button></div>
     ${x.note?`<div class="note">💡 ${esc(x.note)}</div>`:''}
-    <div class="sets"><div class="sethead"><span>Set</span><span>Sebelumnya</span><span style="text-align:center">${c?'km/j':'kg'}</span><span style="text-align:center">${c?'Menit':'Reps'}</span><span></span></div>${rows}</div>
+    <div class="sets"><div class="sethead"><span>Set</span><span>Sebelumnya</span><span style="text-align:center">${c?'km/j':isBW(x.name)?'+kg':'kg'}</span><span style="text-align:center">${c?'Menit':'Reps'}</span><span></span></div>${rows}</div>
     <div class="ex-actions"><button class="btn sm" data-a="addSet" data-i="${i}">+ Set</button><button class="btn sm" data-a="delSet" data-i="${i}">− Set</button><button class="btn sm" data-a="manualRest" data-i="${i}">⏱ Rest</button></div></div>`;
 }
 
 function vPlan(){
-  let h=`<div class="sec-title"><h2>Program latihan</h2><span class="sub">Upper/Lower · 4 hari</span></div>`;
+  let h=`<div class="card planhero" style="margin-top:14px"><div class="row"><div class="tic big">${(planMeta()||{icon:'📝'}).icon}</div><div class="grow"><div class="k">PROGRAM AKTIF</div><input class="dayname" data-pn="1" value="${esc(S.plan.name)}"></div></div>
+  <div class="mute" style="font-size:12.5px;margin:8px 0 12px">${planMeta()?esc(planMeta().freq+' · '+planMeta().lvl+' · '+planMeta().goal+' · '+planMeta().sched):S.plan.days.length+' hari · program custom'}</div>
+  <button class="btn acc block" data-a="openPlans">📚 Ganti / pilih program lain</button></div>
+  <div class="sec-title"><h2>Hari latihan</h2><span class="sub">ketuk gerakan untuk edit</span></div>`;
   S.plan.days.forEach((d,di)=>{
     h+=`<div class="card"><div class="row" style="align-items:flex-start"><div class="grow">
       <input class="dayname" data-pd="name" data-d="${di}" value="${esc(d.name)}">
@@ -573,18 +952,6 @@ function vPlan(){
   h+=`<button class="btn block" data-a="addDay">+ Tambah hari</button>
   <div class="card" style="margin-top:14px"><h3 style="font-size:15px;margin-bottom:6px">Cara progres (double progression)</h3>
   <div class="mute" style="font-size:13px;line-height:1.5">Kalau semua set sudah mencapai batas atas reps (misal 12 di target 8-12) dengan form bagus, naikkan beban di sesi berikutnya: +2,5 kg untuk alat upper body, +5 kg untuk lower body. Sisakan 1–2 reps di tiap set, jangan sampai gagal total di gerakan compound.</div></div>`;
-  return h;
-}
-
-function vHistory(){
-  if(!S.sessions.length)return `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><div>Belum ada riwayat.<br>Selesaikan latihan pertamamu!</div></div>`;
-  const tv=S.sessions.reduce((a,s)=>a+sessVolume(s),0),tm=S.sessions.reduce((a,s)=>a+(s.end-s.start),0);
-  let h=`<div class="stats"><div class="stat"><b>${S.sessions.length}</b><span>Total sesi</span></div><div class="stat"><b>${fmtVol(tv)}</b><span>Total volume</span></div><div class="stat"><b>${Math.round(tm/36e5)}j</b><span>Waktu latihan</span></div></div><div class="sec-title"><h2>Riwayat</h2></div>`;
-  [...S.sessions].reverse().forEach(s=>{const d=new Date(s.start),op=openHist===s.id;
-    h+=`<div class="card hist"><div class="top" data-a="toggleHist" data-id="${s.id}"><div class="date"><b>${d.getDate()}</b><span>${BULAN[d.getMonth()]}</span></div>
-      <div class="grow"><h3 style="font-size:16px">${esc(s.dayName)}</h3><div class="mute" style="font-size:12.5px;margin-top:3px">${HARI[d.getDay()]} · ${fmtDur(s.end-s.start)} · ${fmtVol(sessVolume(s))} kg · ${sessSets(s)} set${s.prs?` · <span style="color:var(--acc2)">🏆 ${s.prs} PR</span>`:''}</div></div><span class="mute">${op?'▴':'▾'}</span></div>
-      ${op?`<div class="detail">${s.exercises.map(x=>`<div class="hx"><b>${esc(x.name)}</b><div>${x.sets.map(z=>esc(z.w)+'×'+esc(z.r)+(z.pr?' 🏆':'')).join(' · ')}</div></div>`).join('')}
-      <div class="row" style="margin-top:6px"><button class="btn sm grow" data-a="repeatSess" data-id="${s.id}">↻ Ulangi sesi ini</button><button class="btn sm red" data-a="delSess" data-id="${s.id}">Hapus</button></div></div>`:''}</div>`;});
   return h;
 }
 
@@ -688,10 +1055,21 @@ const A={
   restPreset:d=>{$('rm_sec').value=d.v;document.querySelectorAll('[data-a=restPreset]').forEach(c=>c.classList.toggle('on',c.dataset.v===d.v));},
   restStep:d=>{const v=Math.max(5,(parseInt($('rm_sec').value)||60)+(+d.v));$('rm_sec').value=v;document.querySelectorAll('[data-a=restPreset]').forEach(c=>c.classList.toggle('on',+c.dataset.v===v));},
   testSound:()=>{unlockAudio();const snd=S.settings.sound;S.settings.sound=true;[0,700,1400].forEach(ms=>setTimeout(tickSnd,ms));setTimeout(()=>{beep();S.settings.sound=snd;},2100);},
-  saveRest:()=>{const st=S.settings;st.rest=Math.max(5,parseInt($('rm_sec').value)||60);st.restAuto=$('rm_auto').checked;st.restPerEx=$('rm_perex').checked;st.countdown=$('rm_cd').checked;st.sound=$('rm_snd').checked;save();unlockAudio();
+  saveRest:()=>{const st=S.settings;st.rest=Math.max(5,parseInt($('rm_sec').value)||60);st.restAuto=$('rm_auto').checked;st.restPerEx=$('rm_perex').checked;st.countdown=$('rm_cd').checked;st.sound=$('rm_snd').checked;st.iosTimer=$('rm_ios').checked;save();unlockAudio();
     const f=pendingStart;closeModal();if(f)f();else{render();toast('Timer: '+(st.restAuto?st.rest+' detik':'manual'));}},
-  manualRest:d=>{unlockAudio();startRest(restFor(S.active.exercises[+d.i]));},
+  manualRest:d=>{unlockAudio();const r=restFor(S.active.exercises[+d.i]);startRest(r);iosTimer(r);},
   exInfo:d=>exInfoModal(d.n,d.m),
+  enableNotif:async()=>{if(!('Notification' in window)){toast(IS_IOS?'Pasang ke Home Screen dulu (iOS 16.4+)':'Browser ini belum mendukung notifikasi');return;}
+    const r=await Notification.requestPermission();S.settings.notif=r==='granted';save();const b=$('notifBtn');if(b)b.textContent=notifOn()?'Aktif ✓':'Aktifkan';
+    if(notifOn()){notify('✅ Notifikasi aktif','Kamu akan diberi tahu saat istirahat selesai.','test');}else toast('Izin notifikasi ditolak. Aktifkan lewat pengaturan browser.');},
+  iosHelp:()=>modal(`<h2>Timer di Dynamic Island</h2>
+    <div class="mute" style="font-size:13px;line-height:1.5;margin-bottom:12px">Web app tidak bisa tampil di Dynamic Island. Triknya: tiap set selesai, Gym Log menjalankan <b style="color:var(--text)">timer bawaan iPhone</b> lewat Shortcut. Timer itu yang muncul di Dynamic Island & lock screen, lengkap dengan alarm meski HP terkunci.</div>
+    <ol class="cues"><li>Buka app <b>Shortcuts</b> → ketuk <b>+</b>.</li><li>Tambah aksi <b>Get Numbers from Input</b> (input = <i>Shortcut Input</i>).</li><li>Tambah aksi <b>Start Timer</b> → isi angka dengan variabel <i>Numbers</i>, satuan ubah ke <b>seconds</b>.</li><li>Beri nama shortcut persis sama dengan kolom di bawah (default <b>Gym Rest</b>).</li><li>Nyalakan toggle <b>Timer iPhone</b> di pengaturan timer, lalu tes.</li></ol>
+    <div class="field"><label>Nama shortcut</label><input id="ios_sc" value="${esc(S.settings.iosShortcut)}"></div>
+    <div class="note" style="margin-bottom:12px">ℹ️ Setiap set selesai, iPhone akan membuka Shortcuts sebentar. Ketuk <b>◀ kembali</b> di pojok kiri atas untuk balik ke Gym Log.</div>
+    <div class="row"><button class="btn grow" data-a="iosTest">▶ Tes 10 detik</button><button class="btn acc grow" data-a="iosSave">Simpan</button></div>`),
+  iosSave:()=>{S.settings.iosShortcut=$('ios_sc').value.trim()||'Gym Rest';S.settings.iosTimer=true;save();closeModal();toast('Timer iPhone aktif');render();},
+  iosTest:()=>{S.settings.iosShortcut=$('ios_sc').value.trim()||'Gym Rest';save();iosTimer(10,true);},
   toggleSet:d=>{const x=S.active.exercises[+d.i],s=x.sets[+d.j];
     if(s.done){s.done=false;s.pr=false;save();render();return;}
     const prev=lastSets(x.name),p=prev&&(prev[+d.j]||prev[prev.length-1]);
@@ -701,7 +1079,7 @@ const A={
     if(!isCardio(x.muscle)){const e=e1rm(num(s.w),num(s.r)),pb=bestE1(x.name);let cur=0;x.sets.forEach((z,k)=>{if(k!==+d.j&&z.done)cur=Math.max(cur,e1rm(num(z.w),num(z.r)));});
       if(pb>0&&e>pb&&e>cur){s.pr=true;toast('🏆 PR baru! Est. 1RM '+Math.round(e)+' kg');buzz([60,40,60]);}else buzz(30);}
     save();render();
-    const allDone=x.sets.every(z=>z.done);if(S.settings.restAuto)startRest(restFor(x));
+    const allDone=x.sets.every(z=>z.done);if(S.settings.restAuto){startRest(restFor(x));iosTimer(restFor(x));}
     if(allDone){const nx=document.querySelectorAll('.ex')[+d.i+1];if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),150);}
   },
   addSet:d=>{const x=S.active.exercises[+d.i],l=x.sets[x.sets.length-1];x.sets.push({w:l?l.w:'',r:'',done:false});save();render();},
@@ -720,11 +1098,11 @@ const A={
     const undone=a.exercises.reduce((t,x)=>t+x.sets.filter(s=>!s.done).length,0);
     if(undone&&!confirm(`${undone} set belum dicentang dan tidak akan disimpan. Selesaikan sesi?`))return;
     const s={id:a.id,dayId:a.dayId,dayName:a.dayName,start:a.start,end:Date.now(),exercises:exs};s.prs=exs.reduce((t,x)=>t+x.sets.filter(z=>z.pr).length,0);
-    S.sessions.push(s);S.active=null;save();stopRest();releaseAwake();
+    S.sessions.push(s);S.active=null;save();stopRest();releaseAwake();const unl=checkProgress();
     modal(`<div style="text-align:center"><div style="font-size:44px">💪</div><h2 style="margin:6px 0 2px">Latihan selesai!</h2><div class="mute">${esc(s.dayName)} · ${fmtDate(s.start)}</div></div>
       <div class="sumbig"><div class="stat"><b>${fmtDur(s.end-s.start)}</b><span>Durasi</span></div><div class="stat"><b>${fmtVol(sessVolume(s))}</b><span>Volume kg</span></div><div class="stat"><b>${sessSets(s)}</b><span>Set</span></div></div>
       ${s.prs?`<div class="card" style="border-color:rgba(255,138,61,.5)"><b style="color:var(--acc2)">🏆 ${s.prs} rekor baru</b><div class="mute" style="font-size:13px;margin-top:4px">${exs.filter(x=>x.sets.some(z=>z.pr)).map(x=>esc(x.name)).join(', ')}</div></div>`:''}
-      <button class="btn acc block" data-a="closeModal">Mantap</button>`);
+      ${unlockHTML(unl)}<button class="btn acc block" data-a="closeModal">Mantap</button>`);if(unl.na.length)buzz([80,60,80,60,200]);
     render();},
   openLib:d=>openLib(d.ctx==='plan'?{type:'plan',d:+d.d}:{type:'sess'}),
   libChip:d=>{libFilter=d.m;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.m===d.m));libList();},
@@ -740,10 +1118,25 @@ const A={
   addDay:()=>{S.plan.days.push({id:uid(),name:'Hari '+(S.plan.days.length+1),focus:'',exercises:[]});save();render();},
   delDay:d=>{const day=S.plan.days[+d.d];if(confirm(`Hapus hari "${day.name}" dari program?`)){S.plan.days.splice(+d.d,1);save();render();}},
   toggleHist:d=>{openHist=openHist===d.id?null:d.id;render();},
+  calNav:d=>{const m=new Date(calM);calM=new Date(m.getFullYear(),m.getMonth()+(+d.v),1).getTime();calSel=null;render();},
+  calDay:d=>{calSel=calSel===d.k?null:d.k;render();},
+  achInfo:d=>achInfo(d.id),
+  openPlans:()=>plansModal(),
+  openTravel:()=>travelModal(),
+  travelOn:()=>{const k=(document.querySelector('input[name=tvkit]:checked')||{}).value||'bw';S.travel={on:true,kit:k,city:$('tv_city').value.trim(),since:Date.now()};save();closeModal();tab='workout';render();window.scrollTo(0,0);toast('✈️ Mode luar kota aktif. Semangat dinasnya!');},
+  travelOff:()=>{if(!confirm('Sudah pulang? Mode luar kota dimatikan dan program utama dilanjutkan.'))return;const n=S.sessions.filter(s=>s.start>=S.travel.since&&isTravel(s)).length;S.travel.on=false;save();render();window.scrollTo(0,0);toast(`🏠 Selamat datang kembali! ${n} sesi selama dinas 💪`);},
+  setKit:d=>{S.travel.kit=d.k;save();render();},
+  startTravel:d=>{const k=TKITS.find(x=>x.id===d.k),w=k.w[+d.i];askRest(()=>startSession('✈️ '+w.name,'travel:'+k.id+d.i,w.ex().map(newSessEx)));},
+  findGym:()=>findGym(),
+  previewTpl:d=>previewTpl(d.t),
+  addTpl:d=>{const ex_=S.plans.find(p=>p.tid===d.t);if(ex_&&!confirm('Program ini sudah ada di "Program saya". Tambah salinan baru? (Batal = pakai yang sudah ada)')){S.planId=ex_.id;}else{const p=makePlan(d.t);S.plans.push(p);S.planId=p.id;}save();closeModal();tab='plan';render();window.scrollTo(0,0);toast('Program aktif: '+S.plan.name);},
+  usePlan:d=>{S.planId=d.id;save();closeModal();render();toast('Program aktif: '+S.plan.name);},
+  delPlan:d=>{const p=S.plans.find(x=>x.id===d.id);if(confirm(`Hapus program "${p.name}"? Riwayat latihan tetap aman.`)){S.plans=S.plans.filter(x=>x.id!==d.id);save();plansModal();}},
+  newPlan:()=>{const p={id:uid(),tid:null,name:'Program saya',days:[{id:uid(),name:'Hari 1',focus:'',exercises:[]}]};S.plans.push(p);S.planId=p.id;save();closeModal();tab='plan';render();toast('Program kosong dibuat. Tambahkan gerakan!');},
   delSess:d=>{if(confirm('Hapus sesi ini dari riwayat?')){S.sessions=S.sessions.filter(s=>s.id!==d.id);save();render();}},
   repeatSess:d=>askRest(()=>{const s=S.sessions.find(x=>x.id===d.id);const day=S.plan.days.find(x=>x.id===s.dayId);
     startSession(s.dayName,s.dayId,s.exercises.map(x=>{const p=day&&day.exercises.find(e=>e.name===x.name);return newSessEx({name:x.name,muscle:x.muscle,sets:x.sets.length,reps:p?p.reps:'10',rest:p?p.rest:S.settings.rest,note:p?p.note:''});}));}),
-  addBw:()=>{const v=num($('bwIn').value);if(!v)return toast('Isi berat badan');S.bw.push({t:Date.now(),w:v});save();render();toast('Tersimpan: '+v+' kg');},
+  addBw:()=>{const v=num($('bwIn').value);if(!v)return toast('Isi berat badan');S.bw.push({t:Date.now(),w:v});save();const unl=checkProgress();render();if(unl.na.length||unl.nm.length)modal(unlockHTML(unl)+'<button class="btn acc block" data-a="closeModal">Mantap</button>');else toast('Tersimpan: '+v+' kg');},
   undoBw:(d,t,e)=>{e.preventDefault();S.bw.pop();save();render();},
   restAdj:d=>{if(!restEnd)return;restEnd+=(+d.v)*1000;restDur=Math.max(restDur+(+d.v),1);tickRest();},
   restSkip:()=>stopRest(),
@@ -754,13 +1147,13 @@ const A={
     <button class="btn acc block" data-a="saveSettings" style="margin:14px 0 18px">Simpan</button>
     <div class="mute" style="font-size:12.5px;margin-bottom:8px">Data tersimpan di browser HP ini. Backup rutin supaya aman.</div>
     <div class="row" style="margin-bottom:8px"><button class="btn grow" data-a="exportData">⬇ Export backup</button><button class="btn grow" data-a="importData">⬆ Import</button></div>
-    <button class="btn block" data-a="resetPlan" style="margin-bottom:8px">Kembalikan program default</button>
+    <button class="btn block" data-a="resetPlan" style="margin-bottom:8px">Reset program aktif ke template</button>
     <button class="btn block red" data-a="wipe">Hapus semua data</button>`),
   saveSettings:()=>{S.settings.sound=$('st_sound').checked;S.settings.vibrate=$('st_vib').checked;save();unlockAudio();closeModal();toast('Pengaturan disimpan');},
   exportData:()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gymlog-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();},
   importData:()=>$('importFile').click(),
-  resetPlan:()=>{if(confirm('Ganti program sekarang dengan program default? Riwayat tetap aman.')){S.plan=defaultPlan();save();closeModal();render();}},
-  wipe:()=>{if(confirm('Hapus SEMUA data (program, riwayat, berat badan)? Tidak bisa dibatalkan.')){S=blank();save();stopRest();closeModal();render();}}
+  resetPlan:()=>{if(confirm('Kembalikan program aktif ke versi template aslinya? Riwayat tetap aman.')){S.plan=makePlan(S.plan.tid||'ul4');save();closeModal();render();}},
+  wipe:()=>{if(confirm('Hapus SEMUA data (program, riwayat, berat badan)? Tidak bisa dibatalkan.')){S=attach(blank());save();stopRest();closeModal();render();}}
 };
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;unlockAudio();const f=A[t.dataset.a];if(f)f(t.dataset,t,e);});
@@ -769,14 +1162,15 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='libq')libList();});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.pd){S.plan.days[+t.dataset.d][t.dataset.pd]=t.value;save();}
+  if(t.dataset.pn){S.plan.name=t.value.trim()||S.plan.name;save();}
   if(t.id==='progSel'){progEx=t.value;render();}});
 document.addEventListener('focusin',e=>{if(e.target.matches('.setrow input'))setTimeout(()=>e.target.select(),0);});
-$('importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.plan||!d.sessions)throw 0;S=Object.assign(blank(),d);save();closeModal();render();toast('Backup berhasil di-import');}catch(_){toast('File backup tidak valid');}};r.readAsText(f);e.target.value='';});
+$('importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!(d.plan||d.plans)||!d.sessions)throw 0;S=migrate(d);save();closeModal();render();toast('Backup berhasil di-import');}catch(_){toast('File backup tidak valid');}};r.readAsText(f);e.target.value='';});
 window.addEventListener('resize',()=>{if(tab==='progress')drawProgress();});
 
-/* ikon home screen iOS (PNG dari canvas) */
-(function(){try{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');g.fillStyle='#0b0b0d';g.fillRect(0,0,180,180);g.strokeStyle='#3ddc84';g.lineWidth=12;g.beginPath();[[90,22],[150,56],[150,124],[90,158],[30,124],[30,56]].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.stroke();g.strokeStyle='#f3f3f5';g.lineWidth=12;g.lineCap='round';g.beginPath();g.moveTo(62,90);g.lineTo(118,90);g.moveTo(62,70);g.lineTo(62,110);g.moveTo(118,70);g.lineTo(118,110);g.stroke();$('appleIcon').href=c.toDataURL('image/png');}catch(e){}})();
 
+
+checkProgress();
 render();
 if(S.active)keepAwake();
 </script>
