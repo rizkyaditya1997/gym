@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Gym Log">
 <title>Gym Log</title>
+<meta name="claude:search" content="Mobile gym workout tracker web app in Indonesian, similar to Jefit or Fitbod. Log sets with weight and reps, rest timer, animated exercise illustrations with highlighted muscles, muscle recovery body map, workout programs, calendar history, achievements, sleep and nutrition tracking. Dark theme with neon accents.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0b0d'/%3E%3Cpath d='M50 14 81 32v36L50 86 19 68V32z' fill='none' stroke='%233ddc84' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" id="appleIcon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -298,6 +299,84 @@ nav button{font-size:10.5px}
 .fitem .fn{font-weight:600;padding:7px 9px}
 .fgrid{display:grid;grid-template-columns:1.2fr 1.1fr 1fr 1fr 1fr;gap:5px;margin-top:6px}.fgrid label{font-size:10px;color:var(--mute);font-weight:700;text-align:center}.fgrid input{padding:7px 2px;text-align:center;font-size:14px;margin-top:2px}
 .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--card2);border-top-color:var(--acc);margin:0 auto 10px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+
+.sexrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sexb{padding:14px 8px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sexb span{font-size:30px}.sexb.on{border-color:var(--acc);background:rgba(61,220,132,.08)}
+.goalg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.goalb{padding:12px 10px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);text-align:left;display:flex;flex-direction:column;gap:2px}
+.goalb .gi{font-size:24px}.goalb b{font-size:14px}.goalb small{font-size:11.5px;color:var(--mute)}
+.goalb.on{border-color:var(--acc);background:rgba(61,220,132,.08)}
+.gchip{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);margin:2px 0 8px}
+.setupcta{border-color:rgba(255,138,61,.5);background:linear-gradient(120deg,rgba(255,138,61,.14),transparent 60%),var(--card);margin-top:12px}
+.wgoal{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--acc2)}
+
+svg.fig .shd{fill:rgba(0,0,0,.45)}
+svg.fig .mo{stroke:#585d6d;stroke-linecap:round}
+svg.fig .mo.h{stroke:#9e1438}
+svg.fig .mf{stroke:#e4e6ee;stroke-linecap:round}
+svg.fig .mf.d{stroke:#a2a6b4}
+svg.fig .mf.h{stroke:#ff4d6d}
+svg.fig .mj{fill:#e4e6ee;stroke:#585d6d;stroke-width:1.5}
+svg.fig .mj.h{fill:#ff4d6d;stroke:#9e1438}
+svg.fig .mh{fill:#e4e6ee;stroke:#585d6d;stroke-width:1.5}
+svg.fig .mt{fill:#e4e6ee;stroke:#585d6d;stroke-width:3;stroke-linejoin:round}
+svg.fig .mt.h{fill:#ff4d6d;stroke:#9e1438}
+svg.fig .abs{fill:#ff4d6d;stroke:#9e1438;stroke-width:1.5}
+svg.fig .wt{fill:#2b2d36;stroke:#ff8a3d;stroke-width:2.5}
+.bodymap{width:100%;height:auto;display:block}
+.bodymap .mp{stroke:#0e0e12;stroke-width:1.3;stroke-linejoin:round;transition:fill .3s}
+.bodymap .mpb{fill:#2a2a33;stroke:#0e0e12;stroke-width:1.3}
+.bodymap .mlbl{fill:#6d6d77;font:700 9px Inter,sans-serif;letter-spacing:.14em;text-anchor:middle}
+.reccard{background:radial-gradient(90% 70% at 50% 55%,rgba(255,77,109,.10),transparent 70%),var(--card)}
+.reccard .bodymap{max-width:330px;margin:4px auto 0}
+.recstats{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:4px 0 2px}
+.recstats b{display:block;font-family:Oswald;font-size:34px;line-height:1}.recstats span{font-size:9.5px;font-weight:700;letter-spacing:.12em;color:var(--mute);line-height:1.3;display:block;margin-top:3px}
+.recchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.rchip{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,90,54,.16);border:1px solid rgba(255,90,54,.55)}
+.mtiles{display:flex;gap:8px;overflow-x:auto;margin:2px 0 14px;scrollbar-width:none}.mtiles::-webkit-scrollbar{display:none}
+.mtile{flex:none;width:68px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center}
+.mtile svg{width:100%;height:62px;display:block}.mtile b{display:block;font-family:Oswald;font-size:15px;margin-top:2px}.mtile span{font-size:10px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtile .mp{stroke:#0e0e12;stroke-width:1.3}.mtile .mpb{fill:#2a2a33;stroke:#0e0e12;stroke-width:1.3}
+.figpair{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 6px;display:flex;flex-direction:column;justify-content:center}
+.mleg{display:flex;justify-content:center;gap:10px;font-size:10.5px;color:var(--mute);margin-top:4px}.mleg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px}
+.thumb{background:radial-gradient(circle at 50% 45%,#2a2230,#17171b 75%)}
+
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}
+.exart{width:100%;border-radius:16px;display:block;margin-bottom:8px;border:1px solid var(--line);background:#1b1d26}
+.figpair.small{grid-template-columns:1fr 1fr}
+.figpair.small .figbig svg{max-height:120px}
+.artbtns{display:flex;gap:6px;margin:10px 0 4px}.artbtns .btn:first-child{flex:1}
+.artload{text-align:center;color:var(--mute);font-size:13px;padding:14px;border:1px dashed var(--line);border-radius:14px;margin-bottom:8px}
+.artcta{background:linear-gradient(110deg,rgba(255,77,109,.18),rgba(61,165,255,.14));border-color:rgba(255,77,109,.4)}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}.bgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+
+svg.fig .bd{stroke:#373c48;stroke-width:1.1;stroke-linejoin:round}
+svg.fig .mus{stroke:rgba(80,20,30,.45)}
+svg.fig .sh{stroke:#0f1014}
+svg.fig .shoe{fill:#23262e;stroke:#0f1014;stroke-width:1}
+svg.fig .abl{stroke:rgba(40,44,56,.35);stroke-width:1;fill:none;stroke-linecap:round}
+svg.fig .ear{fill:#a8aebb;stroke:#5f6575;stroke-width:.8}
+svg.fig .hair{fill:#3a3e4a;stroke:#1f2228;stroke-width:1}
+svg.fig .arw{stroke:#ff7a45;stroke-width:3;fill:none;stroke-linecap:round}
+svg.fig .shd{fill:rgba(0,0,0,.5)}
+svg.fig .eq{stroke:#8e96a8;stroke-width:4.5;stroke-linecap:round;fill:none}
+svg.fig .eqb{stroke:#4a5161;stroke-width:10;stroke-linecap:round}
+svg.fig .eqf{fill:#3c4251;stroke:#5c6475;stroke-width:1.2}
+svg.fig .wt{fill:url(#gPlate);stroke:#8e96a8;stroke-width:1.6}
+svg.fig .wt2{fill:none;stroke:#454b58;stroke-width:1.2}
+svg.fig .wt3{fill:#b9c0cc}
+svg.fig .gr{fill:#2d313c;stroke:#8e96a8;stroke-width:1.5}
+svg.fig .cb{stroke:#9aa3b5;stroke-width:1.4;stroke-dasharray:none;opacity:.8}
+svg.fig .fl{display:none}
+.figbig,.thumb{background:radial-gradient(120% 100% at 50% 35%,#323a4d,#171a23 75%)!important}
+.amapw{border-radius:14px;overflow:hidden;background:#000}
+.amap{width:100%;height:auto;display:block;aspect-ratio:665/683}
+.amlbl{display:grid;grid-template-columns:330fr 335fr;text-align:center;font:700 9.5px Inter,sans-serif;letter-spacing:.14em;color:#7d8291;padding:6px 0 8px}
+.reccard .amapw{max-width:360px;margin:6px auto 0}
+.mtile .amap{height:64px;width:auto;margin:0 auto;aspect-ratio:auto;border-radius:6px}
+.mapbox .amapw{background:none}
 </style>
 </head>
 <body>
@@ -308,6 +387,16 @@ nav button{font-size:10.5px}
   <button class="icon-btn" data-a="openSettings" aria-label="Pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </div></header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="gSkin" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#f4f5f8"/><stop offset=".55" stop-color="#c4c9d4"/><stop offset="1" stop-color="#7a8193"/></radialGradient>
+ <radialGradient id="gSkinD" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#b9bec9"/><stop offset=".6" stop-color="#8c92a1"/><stop offset="1" stop-color="#5a6070"/></radialGradient>
+ <radialGradient id="gHot" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#ffc09a"/><stop offset=".45" stop-color="#ff6a45"/><stop offset="1" stop-color="#c8253c"/></radialGradient>
+ <radialGradient id="gCool" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#bfe6ff"/><stop offset=".5" stop-color="#4fa8ff"/><stop offset="1" stop-color="#2161c9"/></radialGradient>
+ <radialGradient id="gShort" cx="40%" cy="30%" r="85%"><stop offset="0" stop-color="#4a4e5a"/><stop offset="1" stop-color="#1b1d23"/></radialGradient>
+ <radialGradient id="gPlate" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#5a606e"/><stop offset="1" stop-color="#1f2229"/></radialGradient>
+ <filter id="amBl" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.8"/></filter>
+ <marker id="arrH" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff7a45"/></marker>
+</defs></svg>
 <main class="wrap" id="view"></main>
 
 <div id="rest" class="hidden"><div class="box">
@@ -332,6 +421,13 @@ nav button{font-size:10.5px}
 <input type="file" id="photoIn" accept="image/*" capture="environment" class="hidden">
 
 <script>
+/* ============ KONFIGURASI PEMILIK APLIKASI ============
+   Isi SALAH SATU supaya fitur foto makanan (Gemini) langsung jalan untuk semua pengguna:
+   - geminiProxy : alamat Cloudflare Worker kamu + "/v1beta"  (DISARANKAN, kunci tidak terlihat publik)
+                   contoh: 'https://gymlog-ai.namakamu.workers.dev/v1beta'
+   - geminiKey   : API key Gemini langsung (cepat, tapi kunci terlihat di kode; WAJIB dibatasi
+                   ke alamat situsmu di Google Cloud Console → Credentials → Website restrictions) */
+const CONFIG={geminiProxy:'https://gymlog-ai.rizkyadityarahman97.workers.dev/v1beta',geminiKey:''};
 /* ============ DATA ============ */
 const LS='gymlog.v1';
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -499,7 +595,7 @@ const ST={H:[100,24],N:[100,38],P:[100,86],K:[101,117],A:[100,147],T:[112,149],E
 const FR={H:[100,24],N:[100,38],SL:[88,42],SR:[112,42],C:[100,86],HL:[93,88],HR:[107,88],KL:[92,117],KR:[108,117],AL:[91,147],AR:[109,147],EL:[86,64],WL:[85,86],ER:[114,64],WR:[115,86]};
 const FRS=o(FR,{H:[100,36],N:[100,50],SL:[88,54],SR:[112,54],C:[100,98],HL:[92,100],HR:[108,100],KL:[88,120],KR:[112,120],AL:[88,147],AR:[112,147]});
 const pt=(p,k,dx=0,dy=0)=>[f1(p[k][0]+dx),f1(p[k][1]+dy)];
-const plate=(p,k,r=8,dx=0,dy=0)=>{if(!p[k])return '';const[x,y]=pt(p,k,dx,dy);return `<circle cx="${x}" cy="${y}" r="${r}" class="wt"/>`;};
+const plate=(p,k,r=8,dx=0,dy=0)=>{if(!p[k])return '';const[x,y]=pt(p,k,dx,dy);return `<circle cx="${x}" cy="${y}" r="${r}" class="wt"/><circle cx="${x}" cy="${y}" r="${f1(r*.62)}" class="wt2"/><circle cx="${x}" cy="${y}" r="${f1(Math.max(1.6,r*.2))}" class="wt3"/>`;};
 const grip=(p,k)=>{const[x,y]=pt(p,k);return `<circle cx="${x}" cy="${y}" r="4.5" class="gr"/>`;};
 const cable=(p,k,x2,y2)=>{const[x,y]=pt(p,k);return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" class="cb"/>`;};
 const pad=(p,k,dx,dy,r=6)=>{const[x,y]=pt(p,k,dx,dy);return `<circle cx="${x}" cy="${y}" r="${r}" class="eqf"/>`;};
@@ -640,21 +736,11 @@ const FIGMAP={'Barbell Bench Press':'bench','Smith Incline Press':'smithIncline'
  'Band Good Morning':'hinge','Jalan / Jogging Luar':'walkOut','Lompat Tali':'walkOut'};
 const MDEF={'Dada':'bench','Punggung':'row','Bahu':'lateral','Bisep':'curl','Trisep':'pushdown','Paha Depan':'squat','Paha Belakang':'hinge','Glute':'hipThrust','Betis':'calf','Perut':'crunch','Kardio':'walk'};
 function figKey(n,m){return FIGMAP[n]||MDEF[m]||'curl';}
-function figSVG(key,t){
-  const f=FIG[key]||FIG.curl,e=(1-Math.cos(Math.PI*t))/2,p={};
-  for(const k in f.a){const A=f.a[k],B=f.b[k]||A;p[k]=[A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e];}
-  const segs=f.v==='front'?FRONT_SEG:SIDE_SEG,hl=f.hl||[];
-  let s='<line x1="-10" y1="151" x2="210" y2="151" class="fl"/>'+(f.bg||'')+(f.under&&f.prop?f.prop(p):'');
-  segs.forEach(([a,b])=>{if(!p[a]||!p[b])return;const k=a+'-'+b;s+=`<line x1="${f1(p[a][0])}" y1="${f1(p[a][1])}" x2="${f1(p[b][0])}" y2="${f1(p[b][1])}" class="lb${hl.includes(k)?' hl':''}${b.endsWith('2')?' dim':''}"/>`;});
-  s+=`<circle cx="${f1(p.H[0])}" cy="${f1(p.H[1])}" r="9" class="hd"/>`;
-  if(f.prop&&!f.under)s+=f.prop(p);
-  return s;
-}
 const FIGVB='viewBox="0 -12 200 166"';
 let lastAnim=0;
 function animLoop(now){
   if(now-lastAnim>33){lastAnim=now;const els=document.querySelectorAll('svg[data-fig]');
-    if(els.length){const ph=(now%2800)/2800,t=ph<.12?0:ph<.5?(ph-.12)/.38:ph<.62?1:1-(ph-.62)/.38;els.forEach(el=>el.innerHTML=figSVG(el.dataset.fig,t));}}
+    if(els.length){const ph=(now%2800)/2800,t=ph<.12?0:ph<.5?(ph-.12)/.38:ph<.62?1:1-(ph-.62)/.38;const dir=ph<.5?1:-1;els.forEach(el=>el.innerHTML=figSVG(el.dataset.fig,t,el.dataset.m?el.dataset.m.split('|'):null,el.dataset.s!=null?el.dataset.s.split('|').filter(Boolean):null,dir));}}
   requestAnimationFrame(animLoop);
 }
 requestAnimationFrame(animLoop);
@@ -701,8 +787,8 @@ function restModal(start){const st=S.settings;
   <div class="row" style="margin-top:14px"><button class="btn grow" data-a="testSound">🔊 Tes suara</button><button class="btn acc grow" data-a="saveRest">${start?'▶ Mulai latihan':'Simpan'}</button></div>`);}
 function exInfoModal(n,m){const k=figKey(n,m),f=FIG[k]||FIG.curl,lib=LIB.find(l=>l.n===n);
   let note='';S.plan.days.forEach(d=>d.exercises.forEach(x=>{if(x.name===n&&x.note)note=x.note;}));
-  modal(`<h2>${esc(n)}</h2><div class="figbig"><svg class="fig" data-fig="${k}" ${FIGVB}></svg></div>
-  <div class="row" style="gap:6px;margin:12px 0 8px;flex-wrap:wrap"><span class="tag" style="color:${MCOLOR[m]||'#aaa'}">${esc(m)}</span>${lib?`<span class="tag">${esc(lib.e)}</span>`:''}<span class="tag" style="color:var(--acc)">● otot yang dilatih</span></div>
+  modal(`<h2>${esc(n)}</h2><div class="figpair"><div class="figbig"><svg class="fig" data-fig="${k}" data-m="${esc(exMuscles(n,m).prim.join('|'))}" data-s="${esc(exMuscles(n,m).sec.join('|'))}" ${figVB(k)}></svg></div><div class="mapbox">${bodyMap(exMapColors(n,m),false)}<div class="mleg"><span><i style="background:#ff5a36"></i>Utama</span><span><i style="background:#3aa0ff"></i>Pendukung</span></div></div></div>
+  <div class="row" style="gap:6px;margin:12px 0 8px;flex-wrap:wrap"><span class="tag" style="color:${MCOLOR[m]||'#aaa'}">${esc(m)}</span>${lib?`<span class="tag">${esc(lib.e)}</span>`:''}${exMuscles(n,m).sec.length?`<span class="tag">+ ${exMuscles(n,m).sec.join(', ')}</span>`:''}</div>
   <ol class="cues">${f.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${note?`<div class="note" style="margin-bottom:12px">💡 ${esc(note)}</div>`:''}
   <a class="btn block" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(n+' proper form')}">▶ Lihat video contoh di YouTube</a>
   <button class="btn acc block" data-a="closeModal" style="margin-top:8px">Tutup</button>`);}
@@ -769,20 +855,22 @@ const ACH=[
  ['trav1','🧳','Road Warrior','Latihan saat dinas luar kota',s=>[s.travel,1]],
  ['trav10','🌏','No Excuse','10 sesi saat luar kota',s=>[s.travel,10]]
 ];
-const MISSIONS=[
+const MIS_ALL=[
  ['m_sess','🗓️','Latihan 4× minggu ini',w=>[w.n,4]],
  ['m_sets','🔥','Selesaikan 60 set',w=>[w.sets,60]],
  ['m_leg','🦵','Latih kaki 2×',w=>[w.leg,2]],
+ ['m_cardio','❤️','Kardio 3× (sesi berisi kardio)',w=>[w.cardio,3]],
  ['m_pr','🏆','Pecahkan 1 PR',w=>[w.prs,1]],
  ['m_bw','⚖️','Catat berat badan',w=>[w.bw,1]]
 ];
+function missions(){const g=S.nut&&S.nut.profile&&S.nut.profile.goal;return MIS_ALL.filter(m=>m[0]!==(['cut','lean','tone'].includes(g)?'m_leg':'m_cardio'));}
 function weekStats(){const a=weekStart(Date.now()),ss=S.sessions.filter(s=>s.start>=a);
-  return {n:ss.length,sets:ss.reduce((t,s)=>t+sessSets(s),0),leg:ss.filter(s=>s.exercises.some(x=>LEG.includes(x.muscle))).length,prs:ss.reduce((t,s)=>t+(s.prs||0),0),bw:S.bw.filter(b=>b.t>=a).length};}
+  return {n:ss.length,sets:ss.reduce((t,s)=>t+sessSets(s),0),leg:ss.filter(s=>s.exercises.some(x=>LEG.includes(x.muscle))).length,prs:ss.reduce((t,s)=>t+(s.prs||0),0),bw:S.bw.filter(b=>b.t>=a).length,cardio:ss.filter(s=>s.exercises.some(x=>isCardio(x.muscle))).length};}
 function checkProgress(){
   S.ach=S.ach||{};S.mis=S.mis||{};const st=stats(),now=Date.now(),na=[],nm=[];
   ACH.forEach(([id,ic,nm_])=>{const[v,m]=ACH.find(a=>a[0]===id)[4](st);if(v>=m&&!S.ach[id]){S.ach[id]=now;na.push(id);}});
   const wk=weekStart(now),ws=weekStats();S.mis[wk]=S.mis[wk]||[];
-  MISSIONS.forEach(([id,,,f])=>{const[v,m]=f(ws);if(v>=m&&!S.mis[wk].includes(id)){S.mis[wk].push(id);nm.push(id);}});
+  missions().forEach(([id,,,f])=>{const[v,m]=f(ws);if(v>=m&&!S.mis[wk].includes(id)){S.mis[wk].push(id);nm.push(id);}});
   if(na.length||nm.length)save();return {na,nm};
 }
 function xpInfo(){const st=stats(),mis=Object.values(S.mis||{}).reduce((t,a)=>t+a.length,0);
@@ -795,16 +883,16 @@ function lvlCard(compact){const x=xpInfo(),p=(x.xp-x.lo)/(x.hi-x.lo)*100;
   return `<div class="card lvl" ${compact?'data-a="tab" data-t="ach"':''}><div class="hexl"><b>${x.l}</b><span>LV</span></div><div class="grow"><div class="row"><h3 class="grow">${x.title}</h3><span class="mute" style="font-size:12px">${fmtN(x.xp)} XP</span></div>
    <div class="xpbar"><i style="width:${p}%"></i></div><div class="mute" style="font-size:11.5px;margin-top:5px">${fmtN(x.hi-x.xp)} XP lagi ke level ${x.l+1}${compact?' · lihat prestasi ›':''}</div></div></div>`;}
 function missionRows(compact){const ws=weekStats(),done=(S.mis||{})[weekStart(Date.now())]||[];
-  return MISSIONS.map(([id,ic,name,f])=>{const[v,m]=f(ws),ok=v>=m;return `<div class="mis ${ok?'ok':''}"><span class="mi">${ok?'✅':ic}</span><div class="grow"><div class="row"><b class="grow">${name}</b><span>${Math.min(v,m)}/${m}</span></div><div class="mbar"><i style="width:${Math.min(100,v/m*100)}%"></i></div></div>${compact?'':`<span class="xpt">+75</span>`}</div>`;}).join('');}
+  return missions().map(([id,ic,name,f])=>{const[v,m]=f(ws),ok=v>=m;return `<div class="mis ${ok?'ok':''}"><span class="mi">${ok?'✅':ic}</span><div class="grow"><div class="row"><b class="grow">${name}</b><span>${Math.min(v,m)}/${m}</span></div><div class="mbar"><i style="width:${Math.min(100,v/m*100)}%"></i></div></div>${compact?'':`<span class="xpt">+75</span>`}</div>`;}).join('');}
 function daysToReset(){const n=weekStart(Date.now())+6048e5-Date.now();const d=Math.floor(n/864e5),h=Math.floor(n%864e5/36e5);return d?d+' hari '+h+' jam':h+' jam';}
 
 function todayStrip(){ensureD();const s=lastSleep(),fresh=s&&Date.now()-s.wake<20*36e5,t=dayTot(todayT()),tg=targets();
   return `<div class="strip" data-a="tab" data-t="daily"><div><span>😴</span><b>${fresh?fmtH(sleepMin(s)):'–'}</b><small>tidur</small></div><div><span>🔥</span><b>${Math.round(t.kcal)}${tg?'<small>/'+tg.kcal+'</small>':''}</b><small>kcal</small></div><div><span>🍗</span><b>${Math.round(t.p)}${tg?'<small>/'+tg.p+'</small>':''}</b><small>protein g</small></div></div>`;}
 function segHTML(){return `<div class="seg"><button class="${tab==='ach'?'on':''}" data-a="tab" data-t="ach">🏆 Prestasi</button><button class="${tab==='progress'?'on':''}" data-a="tab" data-t="progress">📈 Statistik</button></div>`;}
 function vAch(){
-  const st=stats(),un=S.ach||{},cnt=Object.keys(un).length,ws=weekStats(),md=MISSIONS.filter(m=>{const[v,x]=m[3](ws);return v>=x;}).length;
+  const st=stats(),un=S.ach||{},cnt=Object.keys(un).length,ws=weekStats(),md=missions().filter(m=>{const[v,x]=m[3](ws);return v>=x;}).length;
   let h=`${lvlCard(false)}
-  <div class="sec-title"><h2>Misi minggu ini</h2><span class="sub">${md}/${MISSIONS.length} · reset ${daysToReset()}</span></div><div class="card">${missionRows(false)}</div>
+  <div class="sec-title"><h2>Misi minggu ini</h2><span class="sub">${md}/${missions().length} · reset ${daysToReset()}</span></div><div class="card">${missionRows(false)}</div>
   <div class="sec-title"><h2>Achievement</h2><span class="sub">${cnt}/${ACH.length} terbuka</span></div><div class="achg">`;
   const order=[...ACH].sort((a,b)=>(un[b[0]]?1:0)-(un[a[0]]?1:0));
   order.forEach(([id,ic,name,desc,f])=>{const[v,m]=f(st),ok=!!un[id];
@@ -817,7 +905,7 @@ function achInfo(id){const a=ACH.find(x=>x[0]===id),[v,m]=a[4](stats()),ok=(S.ac
   <button class="btn acc block" data-a="closeModal">Oke</button></div>`);}
 function unlockHTML(r){if(!r.na.length&&!r.nm.length)return '';
   return `<div class="card unlock">${r.na.map(id=>{const a=ACH.find(x=>x[0]===id);return `<div class="ul"><span class="uic">${a[1]}</span><div><b>Achievement terbuka!</b><div>${a[2]} · +100 XP</div></div></div>`;}).join('')}
-  ${r.nm.map(id=>{const m=MISSIONS.find(x=>x[0]===id);return `<div class="ul"><span class="uic">✅</span><div><b>Misi selesai</b><div>${m[2]} · +75 XP</div></div></div>`;}).join('')}</div>`;}
+  ${r.nm.map(id=>{const m=MIS_ALL.find(x=>x[0]===id);return `<div class="ul"><span class="uic">✅</span><div><b>Misi selesai</b><div>${m[2]} · +75 XP</div></div></div>`;}).join('')}</div>`;}
 
 /* ============ KALENDER RIWAYAT ============ */
 let calM=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1).getTime();})(),calSel=null;
@@ -857,7 +945,7 @@ function previewTpl(tid){const t=TPL.find(x=>x.tid===tid),days=t.days();
   modal(`<div class="row"><div class="tic big">${t.icon}</div><div class="grow"><h2 style="margin:0">${t.name}</h2><div class="mute" style="font-size:12.5px">${t.freq} · ${t.lvl} · ${t.goal}</div></div></div>
   <p class="mute" style="font-size:13.5px;line-height:1.5">${t.desc}<br><b style="color:var(--text)">Jadwal:</b> ${t.sched}</p>
   ${days.map((d,i)=>`<div class="card" style="padding:12px;border-left:3px solid ${DAYC[i%DAYC.length]}"><b class="disp" style="font-size:15px">${esc(d.name)}</b> <span class="mute" style="font-size:12px">${esc(d.focus)}</span>
-   ${d.exercises.map(x=>`<div class="pvx"><span class="thumb sm"><svg class="fig" ${FIGVB}>${figSVG(figKey(x.name,x.muscle),1)}</svg></span><span class="grow">${esc(x.name)}</span><span class="mute">${x.sets}×${esc(x.reps)}</span></div>`).join('')}</div>`).join('')}
+   ${d.exercises.map(x=>`<div class="pvx"><span class="thumb sm">${thumbArt(x.name,x.muscle)}</span><span class="grow">${esc(x.name)}</span><span class="mute">${x.sets}×${esc(x.reps)}</span></div>`).join('')}</div>`).join('')}
   <div class="row"><button class="btn grow" data-a="openPlans">‹ Kembali</button><button class="btn acc grow" data-a="addTpl" data-t="${tid}">Pakai program ini</button></div>`);}
 
 /* ============ MODE LUAR KOTA ============ */
@@ -890,7 +978,7 @@ function vTravel(){
    <div class="row" style="gap:8px"><button class="btn grow" data-a="findGym">📍 Cari gym terdekat</button><button class="btn" data-a="travelOff">🏠 Pulang</button></div></div>
   <div class="sec-title"><h2>Latihan · ${kit.name}</h2><span class="sub">${kit.desc}</span></div>`;
   kit.w.forEach((w,i)=>{const exs=w.ex();h+=`<div class="card"><div class="day"><div class="num" style="color:#7dd3fc">${kit.icon}</div><div class="grow"><h3>${esc(w.name)}</h3><div class="meta">±${w.min} menit · ${exs.length} gerakan</div></div><button class="btn sm acc" data-a="startTravel" data-k="${kit.id}" data-i="${i}">Mulai</button></div>
-   <div class="tvx">${exs.map(x=>`<span class="thumb sm"><svg class="fig" ${FIGVB}>${figSVG(figKey(x.name,x.muscle),1)}</svg></span>`).join('')}</div><div class="mute" style="font-size:12px;margin-top:6px">${exs.map(x=>esc(x.name)).join(' · ')}</div></div>`;});
+   <div class="tvx">${exs.map(x=>`<span class="thumb sm">${thumbArt(x.name,x.muscle)}</span>`).join('')}</div><div class="mute" style="font-size:12px;margin-top:6px">${exs.map(x=>esc(x.name)).join(' · ')}</div></div>`;});
   return h;
 }
 const distKm=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
@@ -921,7 +1009,13 @@ function findGym(){
 const GKEY='gymlog.gemini';
 let GK=(()=>{try{return JSON.parse(localStorage.getItem(GKEY))||{};}catch(e){return {};}})();
 const saveGK=()=>{try{localStorage.setItem(GKEY,JSON.stringify(GK));}catch(e){}};
-const GAPI='https://generativelanguage.googleapis.com/v1beta';
+const GAPI_DIRECT='https://generativelanguage.googleapis.com/v1beta';
+const gUser=()=>!!(GK&&GK.key);
+const gBuiltin=()=>!!(CONFIG.geminiProxy||CONFIG.geminiKey);
+const hasGemini=()=>gUser()||gBuiltin();
+function gfetch(path,opt={}){const h=Object.assign({},opt.headers||{});let base=GAPI_DIRECT;
+  if(gUser())h['x-goog-api-key']=GK.key;else if(CONFIG.geminiProxy)base=CONFIG.geminiProxy.replace(/\/$/,'');else h['x-goog-api-key']=CONFIG.geminiKey;
+  return fetch(base+path,Object.assign({},opt,{headers:h}));}
 let dayT=(()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime();})();
 const todayT=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime();};
 const r1=v=>Math.round((+v||0)*10)/10;
@@ -933,8 +1027,8 @@ const ACTS=[[1.375,'Ringan (latihan 1–3×/minggu)'],[1.55,'Sedang (latihan 3�
 const GOALS=[['cut','Turun lemak',-400,2.2],['keep','Pertahankan',0,1.8],['bulk','Naik massa (lean bulk)',300,1.8]];
 function curWeight(){return S.bw.length?S.bw[S.bw.length-1].w:(S.nut.profile&&S.nut.profile.w)||0;}
 function targets(){ensureD();const p=S.nut.profile;if(!p)return null;const w=curWeight()||p.w;
-  const bmr=10*w+6.25*p.h-5*p.age+(p.sex==='L'?5:-161),tdee=bmr*p.act,g=GOALS.find(x=>x[0]===p.goal)||GOALS[1];
-  let kcal=p.kcalO||Math.round(Math.max(bmr*1.1,tdee+g[2])/10)*10;const pro=p.proO||Math.round(w*g[3]);const fat=Math.round(kcal*.25/9);const carb=Math.max(0,Math.round((kcal-pro*4-fat*9)/4));
+  const bmr=10*w+6.25*p.h-5*p.age+(p.sex==='L'?5:-161),tdee=bmr*p.act,g=goalOf(p);
+  let kcal=p.kcalO||Math.round(Math.max(bmr*1.1,tdee*(1+g.pct))/10)*10;const pro=p.proO||Math.round(w*g.pro);const fat=Math.round(kcal*.25/9);const carb=Math.max(0,Math.round((kcal-pro*4-fat*9)/4));
   return {kcal,p:pro,c:carb,f:fat,fib:p.sex==='L'?35:28,bmr:Math.round(bmr),tdee:Math.round(tdee)};}
 function dayMeals(t){ensureD();return S.nut.days[dKey(t)]||[];}
 function dayTot(t){return dayMeals(t).reduce((a,m)=>{a.kcal+=m.kcal;a.p+=m.p;a.c+=m.c;a.f+=m.f;a.fib+=m.fib||0;return a;},{kcal:0,p:0,c:0,f:0,fib:0});}
@@ -964,17 +1058,18 @@ Perhitungkan minyak goreng, santan, gula, dan saus bila terlihat. Pisahkan item 
 Nama item dan meal_name dalam Bahasa Indonesia, singkat. Jika foto bukan makanan, is_food=false dan items kosong.
 tips: satu kalimat singkat dan praktis terkait tujuan latihan gym (mis. kecukupan protein).`;
 async function geminiModel(force){if(GK.model&&!force)return GK.model;
-  try{const r=await fetch(GAPI+'/models?pageSize=200',{headers:{'x-goog-api-key':GK.key}});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
+  try{const r=await gfetch('/models?pageSize=200');const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
     const c=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>/^gemini-\d+(\.\d+)?-flash$/.test(n))
       .sort((a,b)=>parseFloat(b.split('-')[1])-parseFloat(a.split('-')[1]));GK.model=c[0]||'gemini-3.8-flash';
   }catch(e){if(force)throw e;GK.model=GK.model||'gemini-3.8-flash';}saveGK();return GK.model;}
 async function geminiAnalyze(b64,note,retry){const model=await geminiModel();
-  const r=await fetch(`${GAPI}/models/${model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GK.key},
+  const r=await gfetch(`/models/${model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({contents:[{parts:[{inline_data:{mime_type:'image/jpeg',data:b64}},{text:FOOD_PROMPT+(note?`\nKeterangan dari pengguna (prioritaskan): ${note}`:'')}]}],generationConfig:{responseMimeType:'application/json',responseSchema:FOOD_SCHEMA,temperature:.2}})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok){if(r.status===404&&!retry){GK.model='';saveGK();await geminiModel(true);return geminiAnalyze(b64,note,true);}throw new Error(j.error?.message||('HTTP '+r.status));}
   const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');return JSON.parse(txt.replace(/^```json|```$/g,'').trim());}
-function geminiModal(after){modal(`<div class="row"><div class="tic big">✨</div><div class="grow"><h2 style="margin:0">Hubungkan Gemini</h2><div class="mute" style="font-size:12.5px">Untuk hitung kalori dari foto</div></div></div>
+function geminiModal(after){if(gBuiltin()&&!gUser()&&after!=='own'){modal(`<div class="row"><div class="tic big">✨</div><div class="grow"><h2 style="margin:0">Foto makanan (AI)</h2><div style="color:var(--acc);font-size:13px;font-weight:600">✓ Sudah siap dipakai</div></div></div><p class="mute" style="font-size:13px;line-height:1.5;margin:12px 0">Fitur ini sudah diaktifkan oleh pengelola aplikasi. Cukup ketuk <b style="color:var(--text)">📷 Foto (AI)</b> di menu Harian. Foto makanan dikirim ke Google Gemini untuk dihitung gizinya, dan hasilnya berupa perkiraan.</p><details><summary class="mute" style="font-size:12.5px">Punya API key Gemini sendiri? (opsional)</summary><button class="btn block" data-a="ownKey" style="margin-top:8px">Pakai kunci pribadi</button></details><button class="btn acc block" data-a="closeModal" style="margin-top:12px">Oke</button>`);return;}
+  modal(`<div class="row"><div class="tic big">✨</div><div class="grow"><h2 style="margin:0">Hubungkan Gemini</h2><div class="mute" style="font-size:12.5px">Untuk hitung kalori dari foto</div></div></div>
   <ol class="cues" style="margin-top:12px"><li>Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--acc3)">aistudio.google.com/apikey</a>, login dengan akun Google.</li><li>Ketuk <b>Create API key</b>, salin kuncinya.</li><li>Tempel di bawah lalu ketuk Simpan & tes.</li></ol>
   <div class="field"><label>Gemini API key</label><input id="gk_key" type="password" value="${esc(GK.key||'')}" placeholder="AIza…"></div>
   <div class="note" style="margin-bottom:8px">🔒 Kunci hanya disimpan di HP ini (tidak ikut backup). Foto makanan dikirim ke Google untuk dianalisis. Hasilnya <b>perkiraan</b>, jadi selalu bisa kamu koreksi.</div>
@@ -1036,8 +1131,8 @@ function vDaily(){ensureD();const tg=targets(),tot=dayTot(dayT),meals=dayMeals(d
    ${sl?`<div class="sleepbig"><b style="color:${sm>=420?'var(--acc)':sm>=360?'var(--acc2)':'var(--red)'}">${fmtH(sm)}</b><span>${hm(sl.bed)} → ${hm(sl.wake)} · ${QUAL[sl.q-1]}</span></div>`:''}
    <canvas id="cSleep" style="height:120px;margin-top:8px"></canvas></div>`;
   // nutrisi
-  h+=`<div class="sec-title"><h2>Nutrisi</h2>${tg?`<button class="btn sm ghost" data-a="openProfile">🎯 Target</button>`:''}</div>`;
-  if(!tg)h+=`<div class="card" data-a="openProfile"><div class="row"><span style="font-size:26px">🎯</span><div class="grow"><b>Atur target kalori & protein</b><div class="mute" style="font-size:12.5px">Dihitung dari berat, tinggi, umur & tujuanmu</div></div><span class="mute">›</span></div></div>`;
+  h+=`<div class="sec-title"><h2>Nutrisi</h2>${tg?`<button class="btn sm ghost" data-a="openProfile">${goalOf(S.nut.profile).icon} ${goalOf(S.nut.profile).name}</button>`:''}</div>`;
+  if(!tg)h+=`<div class="card" data-a="openProfile"><div class="row"><span style="font-size:26px">🎯</span><div class="grow"><b>Atur profil & tujuan</b><div class="mute" style="font-size:12.5px">Jenis kelamin, tujuan (kurus/lean/naik massa…) & data tubuh</div></div><span class="mute">›</span></div></div>`;
   const T=tg||{kcal:0,p:0,c:0,f:0};
   h+=`<div class="card"><div class="nutop"><div class="ringw">${ring(tot.kcal,T.kcal||2000,'#3ddc84')}<div class="ringt"><b>${Math.round(tot.kcal)}</b><span>${T.kcal?'/ '+T.kcal+' kcal':'kcal'}</span></div></div>
    <div class="grow">${T.kcal?`<div class="mute" style="font-size:12px;margin-bottom:6px">${tot.kcal<=T.kcal?'Sisa <b style="color:var(--text)">'+Math.round(T.kcal-tot.kcal)+' kcal</b>':'Lebih <b style="color:var(--red)">'+Math.round(tot.kcal-T.kcal)+' kcal</b>'}</div>`:''}
@@ -1051,15 +1146,197 @@ function vDaily(){ensureD();const tg=targets(),tot=dayTot(dayT),meals=dayMeals(d
   return h;}
 function drawDaily(){const ss=[],kk=[];for(let i=6;i>=0;i--){const t=dayT-i*864e5,d=new Date(t);ss.push({x:HARI[d.getDay()],y:Math.round(sleepMin(sleepFor(t))/6)/10});kk.push({x:HARI[d.getDay()],y:Math.round(dayTot(t).kcal)});}
   barChart('cSleep',ss,'#a78bfa');barChart('cKcal',kk,'#3ddc84');}
-function profileModal(){ensureD();const p=S.nut.profile||{sex:'L',age:30,h:170,w:curWeight()||70,act:1.55,goal:'keep'},w=curWeight()||p.w;
-  modal(`<h2>🎯 Target nutrisi</h2>
-  <div class="chips">${[['L','Laki-laki'],['P','Perempuan']].map(([v,l])=>`<button class="chip ${p.sex===v?'on':''}" data-a="pfSex" data-v="${v}">${l}</button>`).join('')}</div>
-  <div class="grid3"><div class="field"><label>Umur</label><input id="pf_age" inputmode="numeric" value="${p.age}"></div><div class="field"><label>Tinggi (cm)</label><input id="pf_h" inputmode="numeric" value="${p.h}"></div><div class="field"><label>Berat (kg)</label><input id="pf_w" inputmode="decimal" value="${w}"></div></div>
-  <div class="field"><label>Aktivitas</label><select id="pf_act">${ACTS.map(([v,l])=>`<option value="${v}" ${p.act==v?'selected':''}>${l}</option>`).join('')}</select></div>
-  <div class="field"><label>Tujuan</label><select id="pf_goal">${GOALS.map(g=>`<option value="${g[0]}" ${p.goal===g[0]?'selected':''}>${g[1]}</option>`).join('')}</select></div>
-  <details><summary class="mute" style="font-size:12.5px;margin-bottom:8px">Atur manual (opsional)</summary><div class="grid3" style="grid-template-columns:1fr 1fr"><div class="field"><label>Kalori/hari</label><input id="pf_kO" inputmode="numeric" value="${p.kcalO||''}" placeholder="otomatis"></div><div class="field"><label>Protein g/hari</label><input id="pf_pO" inputmode="numeric" value="${p.proO||''}" placeholder="otomatis"></div></div></details>
-  <input type="hidden" id="pf_sex" value="${p.sex}"><button class="btn acc block" data-a="saveProfile">Hitung & simpan</button>
-  <div class="mute" style="font-size:11.5px;margin-top:10px;line-height:1.5">Rumus Mifflin-St Jeor. Protein 1,8–2,2 g/kg, lemak 25% kalori, sisanya karbo. Kalori tidak pernah diset di bawah kebutuhan dasar tubuh. Ini panduan umum, bukan saran medis.</div>`);}
+
+/* ============ PROFIL & TUJUAN ============ */
+const GOALS2=[
+ {id:'cut',icon:'🔥',name:'Turun berat',sub:'Kurus / pangkas lemak',desc:'Defisit kalori ±20%, protein tinggi supaya otot tidak ikut hilang, ditambah kardio.',pct:-.20,pro:2.2,rest:60,tip:'Target turun 0,5–1% berat badan per minggu. Tetap angkat beban berat agar yang hilang lemak, bukan otot.'},
+ {id:'lean',icon:'💎',name:'Lean / recomp',sub:'Bakar lemak, jaga otot',desc:'Defisit ringan ±10%, protein tinggi. Badan terlihat lebih "kering" & berotot.',pct:-.10,pro:2.2,rest:75,tip:'Timbangan mungkin turun pelan. Lihat juga ukuran pinggang & foto progres, bukan cuma angka berat.'},
+ {id:'bulk',icon:'💪',name:'Naik massa otot',sub:'Lean bulk',desc:'Surplus kecil ±10%, volume latihan tinggi untuk membangun otot.',pct:.10,pro:1.8,rest:90,tip:'Naik 0,25–0,5 kg per minggu sudah ideal. Lebih cepat dari itu biasanya lebih banyak lemak.'},
+ {id:'strength',icon:'🏋️',name:'Lebih kuat',sub:'Angkatan berat',desc:'Kalori sedikit di atas maintenance, reps rendah, istirahat panjang.',pct:.05,pro:1.8,rest:150,tip:'Fokus naikkan beban di squat, bench, deadlift & press. Istirahat 2–3 menit antar set berat.'},
+ {id:'tone',icon:'🍑',name:'Bentuk tubuh',sub:'Toning: glute, kaki, lengan',desc:'Defisit ringan, fokus membentuk bokong, kaki & lengan.',pct:-.10,pro:2.0,rest:60,tip:'"Toning" = bangun sedikit otot + turunkan sedikit lemak. Jangan takut angkat beban yang menantang.'},
+ {id:'health',icon:'❤️',name:'Sehat & bugar',sub:'Jaga kondisi',desc:'Kalori maintenance, latihan seimbang untuk kesehatan jangka panjang.',pct:0,pro:1.6,rest:75,tip:'Konsistensi paling penting: 3–4× seminggu, tidur cukup, dan banyak bergerak.'}];
+const LEVELS=[['pemula','Pemula','< 6 bulan'],['menengah','Menengah','6 bln–2 thn'],['lanjut','Lanjut','> 2 tahun']];
+const goalOf=p=>GOALS2.find(g=>g.id===(p&&p.goal))||GOALS2[5];
+function recommend(p){const d=p.days||4,g=p.goal,beg=p.level==='pemula',F=p.sex==='P';let main,why;
+  if(g==='cut'){main=d<=3?'fat3':(F&&d>=4?'glute4':'ul4');why=d<=3?'Sirkuit full body + kardio membakar kalori paling banyak per sesi.':'Tetap latihan beban 4× seminggu menjaga otot selama defisit. Tambahkan 20 menit incline walk di akhir sesi.';}
+  else if(g==='lean'){main=d<=3?'fb3':d>=6&&!beg?'ppl6':'ul4';why='Tiap otot dilatih 2× seminggu dengan beban menantang, ideal untuk recomp.';}
+  else if(g==='bulk'){main=d<=3?'fb3':beg||d===4?'ul4':d===5?'bro5':'ppl6';why=beg?'Untuk pemula, frekuensi 2×/minggu per otot memberi hasil paling cepat.':'Volume tinggi per otot untuk memaksimalkan pertumbuhan.';}
+  else if(g==='strength'){main=d<=3?'str3':'ul4';why=d<=3?'5×5 compound berat dengan progres beban tiap sesi.':'Upper/Lower dengan compound berat di awal sesi.';}
+  else if(g==='tone'){main=F?(d<=3?'fb3':'glute4'):(d<=3?'fb3':'ul4');why=F?'Fokus glute & kaki 2× seminggu, plus upper body untuk lengan & postur.':'Latihan seimbang dengan volume sedang untuk membentuk badan.';}
+  else{main=d<=3?'fb3':'ul4';why='Program seimbang yang mudah dijalani jangka panjang.';}
+  if(beg&&['ppl6','bro5'].includes(main)){main='ul4';why='Sebagai pemula, Upper/Lower lebih mudah dipulihkan dan progresnya cepat.';}
+  const alts=['fb3','ul4','glute4','ppl6','str3','fat3','bro5'].filter(x=>x!==main).filter(x=>!(beg&&['ppl6','bro5'].includes(x))).slice(0,3);
+  return {main,why,alts};}
+let _pf=null;
+function profileModal(){ensureD();const p=S.nut.profile||{};_pf={sex:p.sex||'',goal:p.goal==='keep'?'health':(p.goal||''),level:p.level||'menengah',days:p.days||4};
+  const w=curWeight()||p.w||'';
+  modal(`<h2>🎯 Profil & tujuan</h2>
+  <div class="subh" style="margin-top:4px">Jenis kelamin</div>
+  <div class="sexrow">${[['L','👨','Laki-laki'],['P','👩','Perempuan']].map(([v,i,l])=>`<button class="sexb ${_pf.sex===v?'on':''}" data-a="pfPick" data-k="sex" data-v="${v}"><span>${i}</span>${l}</button>`).join('')}</div>
+  <div class="subh">Tujuan utama</div>
+  <div class="goalg">${GOALS2.map(g=>`<button class="goalb ${_pf.goal===g.id?'on':''}" data-a="pfPick" data-k="goal" data-v="${g.id}"><span class="gi">${g.icon}</span><b>${g.name}</b><small>${g.sub}</small></button>`).join('')}</div>
+  <div id="goalDesc" class="mute" style="font-size:12.5px;line-height:1.45;margin:8px 2px 0;min-height:18px">${_pf.goal?goalOf(_pf).desc:''}</div>
+  <div class="subh">Pengalaman latihan</div>
+  <div class="chips">${LEVELS.map(([v,l,s])=>`<button class="chip ${_pf.level===v?'on':''}" data-a="pfPick" data-k="level" data-v="${v}">${l} <small style="opacity:.7">${s}</small></button>`).join('')}</div>
+  <div class="subh" style="margin-top:6px">Bisa latihan berapa hari/minggu?</div>
+  <div class="chips">${[3,4,5,6].map(v=>`<button class="chip ${_pf.days===v?'on':''}" data-a="pfPick" data-k="days" data-v="${v}">${v} hari</button>`).join('')}</div>
+  <div class="subh" style="margin-top:6px">Data tubuh</div>
+  <div class="grid3"><div class="field"><label>Umur</label><input id="pf_age" inputmode="numeric" value="${p.age||''}" placeholder="th"></div><div class="field"><label>Tinggi (cm)</label><input id="pf_h" inputmode="numeric" value="${p.h||''}"></div><div class="field"><label>Berat (kg)</label><input id="pf_w" inputmode="decimal" value="${w}"></div></div>
+  <div class="grid3" style="grid-template-columns:1fr 1fr"><div class="field"><label>Target berat (opsional)</label><input id="pf_tw" inputmode="decimal" value="${p.tw||''}" placeholder="kg"></div><div class="field"><label>Aktivitas harian</label><select id="pf_act">${[[1.375,'Banyak duduk'],[1.55,'Cukup aktif'],[1.725,'Sangat aktif']].map(([v,l])=>`<option value="${v}" ${(p.act||1.55)==v?'selected':''}>${l}</option>`).join('')}</select></div></div>
+  <details><summary class="mute" style="font-size:12.5px;margin-bottom:8px">Atur kalori/protein manual (opsional)</summary><div class="grid3" style="grid-template-columns:1fr 1fr"><div class="field"><label>Kalori/hari</label><input id="pf_kO" inputmode="numeric" value="${p.kcalO||''}" placeholder="otomatis"></div><div class="field"><label>Protein g/hari</label><input id="pf_pO" inputmode="numeric" value="${p.proO||''}" placeholder="otomatis"></div></div></details>
+  <button class="btn acc block" data-a="saveProfile">Simpan & lihat rekomendasi</button>
+  <div class="mute" style="font-size:11.5px;margin-top:10px;line-height:1.5">Kalori dihitung dengan rumus Mifflin-St Jeor (beda untuk laki-laki & perempuan) dan tidak pernah di bawah kebutuhan dasar tubuh. Ini panduan umum, bukan saran medis.</div>`);}
+function recModal(){const p=Object.assign({level:'menengah',days:4},S.nut.profile),g=goalOf(p),r=recommend(p),t=TPL.find(x=>x.tid===r.main),tg=targets(),cur=S.plan.tid===r.main;
+  modal(`<div style="text-align:center"><div style="font-size:42px">${g.icon}</div><h2 style="margin:4px 0 2px">${g.name}</h2><div class="mute" style="font-size:13px">${p.sex==='P'?'Perempuan':'Laki-laki'} · ${LEVELS.find(l=>l[0]===p.level)[1]} · ${p.days} hari/minggu</div></div>
+  <div class="subh">Target harian</div>
+  <div class="ftot"><div><b>${tg.kcal}</b><span>kcal</span></div><div style="color:#ff6b7d"><b>${tg.p}</b><span>Protein g</span></div><div style="color:#ffd166"><b>${tg.c}</b><span>Karbo g</span></div><div style="color:#7dd3fc"><b>${tg.f}</b><span>Lemak g</span></div></div>
+  <div class="mute" style="font-size:12px">Kebutuhan harian ±${tg.tdee} kcal → ${g.pct<0?'defisit':g.pct>0?'surplus':'seimbang'} ${Math.abs(Math.round(g.pct*100))}%. Timer istirahat diatur ke ${g.rest} dtk.</div>
+  <div class="subh">Program yang disarankan</div>
+  <div class="tpl on"><div class="tic">${t.icon}</div><div class="grow"><b>${t.name}</b><div>${t.freq} · ${t.sched}</div><div class="td">${r.why}</div></div></div>
+  <div class="mute" style="font-size:12px;margin:4px 0 6px">Alternatif:</div><div class="chips">${r.alts.map(a=>{const x=TPL.find(z=>z.tid===a);return `<button class="chip" data-a="previewTpl" data-t="${a}">${x.icon} ${x.name}</button>`;}).join('')}</div>
+  <div class="note" style="margin:6px 0 12px">💡 ${g.tip}</div>
+  ${cur?`<div class="tag" style="color:var(--acc);display:block;text-align:center;padding:8px;margin-bottom:8px">✓ Program ini sudah aktif</div><button class="btn acc block" data-a="closeModal">Oke</button>`:
+  `<div class="row"><button class="btn grow" data-a="closeModal">Nanti saja</button><button class="btn acc grow" data-a="addTpl" data-t="${r.main}">Pakai program ini</button></div>`}`);}
+function goalChip(){const p=S.nut&&S.nut.profile;if(!p||!p.goal)return '';const g=goalOf(p);return `<span class="gchip" data-a="openProfile">${g.icon} ${g.name}</span>`;}
+function weightGoalLine(){const p=S.nut&&S.nut.profile;if(!p||!p.tw)return '';const w=curWeight();if(!w)return '';const d=r1(w-p.tw);
+  return Math.abs(d)<.3?'🎉 Target berat tercapai!':`Target ${p.tw} kg · ${d>0?'turun':'naik'} ${Math.abs(d)} kg lagi (±${Math.ceil(Math.abs(d)/(d>0?.5:.3))} minggu)`;}
+
+/* ============ PETA OTOT & PEMULIHAN ============ */
+const MREG={'Dada':['chest'],'Punggung':['lats','traps','mid','lowerback'],'Bahu':['delts'],'Bisep':['biceps'],'Trisep':['triceps'],'Paha Depan':['quads'],'Paha Belakang':['hams'],'Glute':['glutes'],'Betis':['calves'],'Perut':['abs','obliq'],'Kardio':[]};
+const BODY_F=[ // [region, path] sisi kiri, tampak depan
+ ['traps','M54,40 L43,49 L55,50 Z'],['delts','M43,49 C34,49 29,57 30,70 L38,72 C40,62 43,56 47,52 Z'],['chest','M47,52 L59,54 L59,74 C52,78 44,77 39,72 C40,62 43,56 47,52 Z'],
+ ['biceps','M30,72 C28,82 28,92 31,100 L38,100 C40,92 40,82 38,72 Z'],['fore','M31,103 C28,114 28,124 30,134 L36,134 C38,124 39,112 38,103 Z'],
+ ['abs','M51,78 L59,78 L59,122 L52,122 C50,110 50,94 51,78 Z'],['obliq','M40,76 C38,90 40,108 44,122 L51,122 C49,108 49,92 50,78 Z'],['hip','M44,123 L59,123 L59,137 L46,135 Z'],
+ ['quads','M44,136 C40,152 40,174 44,195 L53,197 C56,180 58,160 59,139 Z'],['knee','M45,198 L54,198 L54,205 L45,205 Z'],['calves','M44,207 C42,223 43,238 46,251 L52,251 C54,238 54,221 53,207 Z']];
+const BODY_B=[ // tampak belakang
+ ['traps','M60,37 L48,46 L41,52 L60,68 Z'],['delts','M41,52 C34,51 29,58 30,70 L38,72 C40,63 42,58 45,55 Z'],['lats','M43,62 C40,80 44,96 52,107 L59,109 L59,70 Z'],
+ ['lowerback','M51,108 L59,110 L59,124 L50,123 Z'],['triceps','M30,72 C28,82 29,92 31,100 L38,100 C40,90 40,80 38,72 Z'],['fore','M31,103 C28,114 28,124 30,134 L36,134 C38,124 39,112 38,103 Z'],
+ ['glutes','M44,125 C40,134 42,147 50,151 L59,149 L59,125 Z'],['hams','M44,153 C41,168 42,183 45,197 L53,197 C56,183 57,167 58,151 Z'],['knee','M45,198 L54,198 L54,205 L45,205 Z'],
+ ['calves','M44,206 C39,218 41,232 46,244 L53,244 C56,232 56,218 53,206 Z']];
+function bodyHalf(paths,col){return paths.map(([r,d])=>`<path d="${d}" fill="${col[r]||'#34343f'}" class="mp"/>`).join('');}
+function bodyFig(paths,col,x,label){const head=`<ellipse cx="60" cy="22" rx="12.5" ry="15" class="mpb"/><rect x="54" y="35" width="12" height="9" rx="3" class="mpb"/>`,
+  ends=`<ellipse cx="33" cy="141" rx="4" ry="7" class="mpb"/><ellipse cx="49" cy="${paths===BODY_F?256:250}" rx="6" ry="4" class="mpb"/>`;
+  return `<g transform="translate(${x},0)">${head}${bodyHalf(paths,col)}${ends}<g transform="translate(120,0) scale(-1,1)">${bodyHalf(paths,col)}${ends}</g>${label?`<text x="60" y="275" class="mlbl">${label}</text>`:''}</g>`;}
+const ANAT={"w":665,"h":683,"split":330,"paths":{"chest":"M93,166 L93,168 L96,172 L99,174 L99,176 L102,179 L103,184 L105,186 L105,189 L108,192 L108,195 L112,199 L115,199 L118,202 L148,202 L151,199 L154,199 L157,196 L163,196 L165,194 L168,199 L171,199 L174,202 L177,202 L180,205 L201,205 L204,202 L213,202 L217,199 L219,196 L222,196 L223,195 L223,189 L226,186 L226,183 L229,175 L231,173 L238,171 L238,169 L235,166 L235,163 L232,160 L232,157 L229,153 L226,151 L226,148 L225,147 L219,147 L214,141 L210,138 L207,138 L205,136 L203,136 L201,138 L174,138 L170,142 L170,151 L167,154 L167,165 L165,166 L164,165 L164,160 L161,157 L161,148 L156,149 L152,145 L155,141 L155,139 L150,140 L148,138 L145,138 L142,135 L139,135 L136,138 L127,138 L124,135 L121,135 L117,138 L112,144 L109,144 L106,147 L103,147 L104,150 L103,152 L99,151 L99,157 L96,160 L96,163Z","delts":"M216,132 L215,133 L215,136 L213,138 L210,138 L210,140 L211,140 L216,146 L219,146 L223,149 L224,151 L233,159 L236,163 L236,166 L238,167 L245,175 L245,178 L248,181 L248,186 L249,187 L252,187 L254,189 L256,189 L259,186 L259,177 L262,174 L262,167 L261,166 L261,162 L259,160 L259,154 L256,151 L256,148 L253,145 L253,142 L243,132 L240,132 L238,130 L236,130 L234,132ZM446,139 L445,138 L442,138 L439,135 L436,135 L433,132 L430,132 L428,129 L425,127 L423,127 L421,129 L418,129 L415,132 L412,132 L405,139 L405,142 L402,145 L402,148 L399,151 L399,157 L396,160 L396,183 L399,183 L404,178 L407,178 L413,172 L415,172 L418,170 L432,155 L436,152 L439,152 L440,150 L445,146 L448,146 L448,144 L446,142ZM539,139 L539,143 L542,145 L542,148 L544,149 L549,155 L552,155 L556,158 L558,161 L561,161 L565,164 L573,173 L580,176 L582,179 L586,180 L589,177 L589,157 L586,154 L586,148 L583,145 L583,142 L570,129 L567,129 L564,126 L561,126 L558,129 L554,129 L552,132 L549,132 L543,138 L540,138ZM118,135 L115,135 L112,132 L109,132 L103,126 L100,126 L97,129 L91,129 L88,132 L85,132 L75,142 L75,145 L72,148 L72,154 L69,157 L69,186 L70,187 L73,187 L76,184 L79,184 L86,178 L86,175 L89,171 L92,169 L92,166 L95,162 L98,160 L98,157 L101,153 L118,137Z","biceps":"M236,176 L235,177 L235,186 L232,189 L232,207 L235,210 L235,219 L238,222 L238,228 L241,231 L241,234 L244,237 L244,240 L247,243 L247,249 L248,250 L251,250 L254,253 L257,253 L258,251 L261,249 L261,240 L264,237 L264,231 L267,228 L267,210 L264,207 L264,198 L261,195 L261,192 L259,191 L254,185 L251,185 L247,182 L245,179 L242,179 L239,176ZM90,176 L88,176 L84,181 L72,192 L72,195 L69,198 L69,201 L66,204 L66,231 L69,234 L69,246 L70,247 L73,247 L76,250 L79,250 L80,248 L86,243 L86,240 L89,236 L92,234 L92,228 L95,225 L95,216 L98,213 L98,184 L95,180Z","obliq":"M105,201 L103,203 L103,205 L105,207 L105,228 L108,231 L108,234 L111,237 L111,273 L108,276 L108,296 L111,300 L114,302 L114,305 L117,309 L121,312 L124,312 L129,318 L132,320 L134,320 L137,317 L137,308 L140,305 L140,300 L137,297 L137,273 L134,270 L134,255 L136,253 L136,251 L134,249 L134,233 L131,231 L134,229 L134,212 L131,210 L131,207 L130,206 L127,206 L124,209 L115,209 L107,201ZM225,200 L222,200 L216,206 L201,206 L201,208 L203,210 L201,212 L198,212 L197,213 L197,219 L200,222 L200,231 L197,234 L197,249 L200,252 L200,255 L197,258 L197,272 L200,276 L197,279 L197,302 L194,305 L194,314 L195,315 L201,315 L205,312 L220,296 L220,270 L217,267 L217,246 L220,243 L220,234 L223,231 L223,222 L226,219 L226,201Z","quads":"M217,335 L215,335 L215,338 L214,339 L212,339 L207,334 L204,334 L203,335 L203,341 L200,344 L200,350 L197,353 L197,359 L194,362 L194,368 L191,371 L191,374 L188,377 L188,386 L185,389 L185,398 L182,401 L182,416 L179,419 L179,463 L181,464 L188,472 L190,472 L192,470 L195,470 L202,463 L202,460 L205,457 L205,451 L207,449 L209,450 L209,454 L211,454 L211,450 L213,449 L215,451 L215,457 L216,458 L222,458 L223,457 L223,454 L225,452 L224,447 L229,442 L229,436 L231,434 L231,431 L232,430 L232,418 L234,416 L234,407 L235,406 L235,377 L232,374 L232,368 L223,359 L223,353 L220,350 L220,344 L217,341ZM117,329 L114,332 L114,335 L111,338 L111,344 L108,347 L108,359 L99,368 L99,377 L96,380 L96,424 L99,427 L99,436 L102,439 L102,442 L104,444 L103,449 L106,449 L112,455 L115,455 L116,454 L116,448 L118,446 L121,446 L123,448 L123,451 L128,450 L129,451 L129,463 L132,466 L132,469 L136,473 L139,473 L142,470 L145,470 L146,468 L149,466 L149,463 L151,460 L151,456 L152,455 L152,422 L149,419 L149,404 L143,398 L143,394 L140,392 L140,382 L137,380 L137,373 L134,371 L134,364 L131,362 L131,359 L133,357 L133,355 L131,353 L131,344 L128,341 L128,335 L125,332 L125,329 L122,330Z","calves":"M219,499 L216,500 L211,499 L208,502 L208,511 L205,514 L205,526 L202,529 L202,567 L199,570 L199,576 L202,579 L199,582 L199,587 L202,591 L202,593 L205,597 L205,599 L207,599 L207,597 L210,594 L210,588 L213,585 L213,576 L216,573 L216,561 L219,558 L219,546 L222,543 L222,510 L219,507ZM110,499 L108,501 L108,546 L111,550 L111,561 L114,565 L114,573 L116,576 L116,593 L119,597 L119,599 L122,602 L122,605 L124,605 L124,600 L126,598 L128,600 L130,600 L130,573 L127,570 L127,525 L124,522 L124,513 L121,510 L121,504 L118,501 L118,499 L116,499 L115,502 L113,501 L113,499ZM549,483 L544,483 L542,481 L540,481 L537,483 L523,498 L520,498 L516,502 L516,516 L513,520 L513,552 L516,555 L516,562 L518,568 L520,568 L523,565 L526,565 L532,559 L535,559 L538,562 L541,562 L544,565 L547,565 L548,563 L551,561 L554,554 L556,552 L556,510 L553,507 L553,498 L550,495 L550,484ZM436,481 L436,484 L433,487 L433,499 L430,502 L430,511 L427,515 L427,549 L430,552 L430,555 L433,558 L433,561 L437,565 L440,565 L446,559 L455,559 L460,565 L463,567 L465,567 L465,566 L468,564 L468,561 L470,558 L470,547 L473,543 L473,534 L470,531 L470,511 L468,508 L468,493 L463,494 L458,489 L452,489 L444,481 L441,482Z","triceps":"M572,174 L570,177 L564,177 L563,178 L563,184 L560,187 L560,217 L563,220 L563,226 L566,229 L566,235 L569,238 L569,241 L581,253 L581,256 L583,256 L583,250 L586,247 L586,238 L588,236 L591,236 L593,239 L596,241 L598,241 L597,217 L596,216 L596,210 L595,209 L595,203 L594,202 L593,195 L589,190 L589,187 L587,186 L576,174ZM422,172 L420,172 L420,175 L418,177 L416,175 L416,172 L414,172 L412,174 L409,174 L404,180 L400,183 L397,183 L396,184 L396,188 L393,192 L390,202 L388,222 L385,231 L385,239 L387,241 L387,246 L390,246 L392,244 L392,241 L394,239 L398,242 L403,248 L406,248 L416,238 L416,235 L419,232 L419,229 L422,226 L422,217 L425,214 L425,184 L422,181Z","glutes":"M441,299 L441,305 L443,307 L443,309 L441,311 L441,320 L438,323 L438,329 L435,332 L435,359 L444,368 L444,371 L445,372 L448,372 L451,375 L466,375 L469,372 L477,371 L487,365 L491,358 L491,355 L492,354 L495,356 L495,359 L505,369 L508,369 L511,372 L519,372 L522,375 L537,375 L546,366 L549,366 L550,365 L550,362 L553,359 L553,341 L550,338 L550,326 L541,317 L541,311 L535,305 L535,302 L533,302 L531,304 L517,304 L513,307 L496,325 L490,325 L488,323 L487,319 L486,319 L482,314 L482,311 L480,310 L472,301 L469,301 L466,298 L460,298 L457,301 L454,298 L442,298Z","hams":"M488,371 L485,371 L483,373 L480,373 L475,376 L454,376 L451,379 L448,379 L444,383 L444,386 L441,389 L441,406 L438,409 L438,436 L440,438 L440,440 L438,442 L438,451 L441,454 L441,457 L438,460 L438,472 L439,473 L442,473 L444,475 L446,475 L449,472 L449,469 L452,466 L452,463 L455,462 L459,466 L459,469 L462,472 L462,478 L465,481 L465,487 L468,490 L468,495 L471,495 L474,493 L476,480 L477,479 L477,474 L478,473 L480,437 L481,436 L482,424 L484,419 L485,409 L487,403 L487,397 L488,396ZM499,370 L498,371 L498,392 L500,394 L500,409 L503,412 L503,424 L506,427 L506,445 L509,448 L509,477 L512,481 L512,495 L514,495 L514,493 L516,491 L518,493 L518,495 L520,495 L520,493 L523,490 L523,484 L529,478 L529,472 L532,469 L532,466 L534,464 L537,464 L539,466 L539,469 L541,470 L543,473 L546,473 L548,476 L551,478 L553,478 L553,475 L550,472 L550,469 L553,466 L553,430 L550,427 L550,406 L547,403 L547,392 L544,389 L544,383 L540,379 L528,379 L525,376 L512,376 L507,373 L505,373 L501,370Z","abs":"M152,202 L150,204 L144,204 L142,206 L139,206 L132,213 L132,267 L134,269 L135,282 L137,284 L137,295 L134,298 L134,301 L137,305 L137,313 L139,314 L141,317 L141,320 L144,327 L146,329 L147,335 L149,339 L159,347 L162,346 L170,347 L171,346 L174,346 L184,336 L184,330 L187,327 L187,318 L193,312 L193,306 L194,305 L194,302 L193,301 L193,288 L198,283 L198,263 L196,261 L196,257 L195,256 L195,244 L199,240 L199,237 L197,235 L198,232 L197,229 L198,227 L198,220 L195,217 L196,210 L186,204 L177,203 L176,202 L173,202 L172,203 L156,203 L155,202Z","lats":"M228,192 L225,192 L215,202 L215,205 L218,208 L218,214 L221,217 L221,229 L223,229 L225,227 L226,220 L229,216 L229,193ZM103,192 L102,193 L102,220 L103,221 L106,221 L110,217 L110,211 L113,208 L113,202 L107,196 L107,193 L106,192ZM430,189 L429,190 L429,208 L432,211 L432,220 L435,223 L435,229 L438,232 L438,238 L441,241 L441,259 L444,262 L444,265 L450,271 L450,274 L456,280 L456,283 L459,286 L459,289 L461,289 L463,287 L466,287 L467,285 L470,283 L470,280 L473,277 L473,274 L476,271 L476,268 L479,265 L479,262 L482,259 L482,256 L479,253 L479,250 L481,248 L484,248 L484,246 L482,244 L484,242 L487,242 L488,241 L488,235 L485,232 L485,226 L483,225 L479,220 L479,217 L476,214 L476,211 L473,208 L473,205 L470,203 L467,199 L467,196 L465,195 L463,192 L436,192 L433,189ZM556,187 L554,187 L552,189 L549,189 L546,192 L519,192 L518,193 L518,196 L515,199 L515,202 L512,205 L512,208 L509,211 L509,214 L506,217 L506,220 L503,224 L500,226 L500,235 L498,238 L498,244 L503,247 L503,255 L509,259 L509,265 L512,268 L512,276 L513,278 L514,278 L519,284 L522,284 L524,286 L526,286 L526,283 L529,280 L529,277 L532,274 L532,271 L538,265 L538,259 L541,256 L541,253 L544,250 L544,244 L547,241 L547,235 L550,232 L550,226 L553,223 L553,214 L556,211 L556,205 L559,202 L559,190Z","mid":"M461,161 L461,163 L459,165 L459,175 L465,183 L465,189 L468,192 L468,195 L471,198 L471,201 L474,204 L474,207 L477,210 L477,213 L480,217 L483,219 L483,222 L486,226 L489,228 L491,228 L491,227 L496,223 L499,224 L499,222 L502,219 L502,216 L505,213 L505,210 L508,207 L508,204 L511,201 L511,199 L517,189 L517,184 L520,181 L520,178 L523,175 L523,166 L525,164 L525,161Z","traps":"M143,106 L140,105 L133,111 L131,111 L127,114 L124,114 L122,119 L117,118 L115,120 L112,120 L113,125 L109,129 L109,131 L115,131 L118,134 L136,134 L138,136 L140,136 L140,135 L145,131 L145,129 L143,127ZM185,103 L185,124 L183,126 L183,128 L184,128 L186,131 L189,131 L192,134 L210,134 L213,131 L222,131 L222,129 L219,129 L217,127 L217,121 L216,120 L213,120 L210,117 L207,117 L204,114 L201,114 L198,111 L195,111 L187,103ZM484,66 L483,67 L483,70 L480,73 L480,82 L477,85 L477,91 L474,94 L474,97 L463,108 L460,108 L457,111 L454,111 L451,114 L448,114 L445,117 L442,117 L439,120 L436,120 L433,123 L430,123 L429,124 L429,130 L430,131 L439,131 L442,134 L445,134 L448,137 L451,137 L455,141 L454,146 L457,146 L459,148 L459,151 L462,154 L462,156 L460,158 L456,157 L457,160 L525,160 L526,159 L526,156 L523,153 L523,148 L525,146 L527,148 L529,148 L529,139 L531,137 L540,137 L546,131 L549,131 L555,125 L555,123 L552,123 L550,121 L546,120 L544,118 L540,117 L530,111 L528,111 L525,108 L522,108 L520,105 L508,94 L508,88 L505,85 L505,76 L502,73 L502,70 L495,68 L495,70 L493,72 L489,66Z","lowerback":"M487,227 L486,228 L486,232 L489,235 L489,241 L487,243 L484,243 L485,248 L480,250 L480,253 L483,256 L483,259 L480,262 L480,265 L477,268 L477,271 L474,274 L474,277 L471,280 L471,283 L468,285 L466,288 L463,288 L462,289 L462,296 L463,297 L466,297 L469,300 L472,300 L473,301 L527,301 L528,300 L528,287 L524,287 L522,285 L519,285 L517,282 L512,278 L511,276 L511,268 L508,265 L508,259 L505,258 L502,255 L502,247 L497,244 L497,238 L499,235 L499,228 L498,227Z"}};
+function amap(col,vb){const ps=Object.entries(col).filter(([k])=>ANAT.paths[k]).map(([k,c])=>`<path d="${ANAT.paths[k]}" fill="${c}"/>`).join('');
+  return `<svg class="amap" viewBox="${vb||'0 0 '+ANAT.w+' '+ANAT.h}"><image href="img/anatomy.jpg" width="${ANAT.w}" height="${ANAT.h}"/><g filter="url(#amBl)" style="mix-blend-mode:color">${ps}</g><g filter="url(#amBl)" style="mix-blend-mode:overlay;opacity:.8">${ps}</g></svg>`;}
+function bodyMap(col,labels=true){return `<div class="amapw">${amap(col)}${labels?'<div class="amlbl"><span>DEPAN</span><span>BELAKANG</span></div>':''}</div>`;}
+const HOTC='#ff5a36',COOLC='#3aa0ff',hotA=a=>`rgba(255,90,54,${Math.max(0,Math.min(1,a)).toFixed(2)})`;
+
+const mixC=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+const SECOND={bench:['Trisep','Bahu'],incline:['Trisep','Bahu'],smithIncline:['Trisep','Bahu'],seatedPress:['Trisep','Bahu'],pushup:['Trisep','Bahu'],floorPress:['Trisep'],bandPress:['Trisep'],dip:['Dada','Bahu'],benchDip:['Dada'],
+ shoulderPress:['Trisep'],pike:['Trisep'],pulldown:['Bisep'],chinUp:['Bisep'],row:['Bisep','Bahu'],bentRow:['Bisep'],straightArm:[],facePull:['Punggung'],rearDelt:['Punggung'],pullApart:['Punggung'],
+ squat:['Glute','Punggung'],airSquat:['Glute'],legPress:['Glute'],lunge:['Glute'],lungeBW:['Glute'],bulgarian:['Glute'],stepUp:['Glute'],hinge:['Glute','Punggung'],hipThrust:['Paha Belakang'],bridge:['Paha Belakang'],
+ backExt:['Glute','Paha Belakang'],superman:['Glute'],kickback:['Paha Belakang'],climber:['Bahu','Paha Depan'],plank:['Bahu'],crunch:[],kneeRaise:[],walk:['Betis','Glute'],walkOut:['Betis'],bag:['Bahu','Perut']};
+function exMuscles(name,m){const k=figKey(name,m),prim=m==='Kardio'?['Paha Depan','Glute']:[m];return {prim,sec:(SECOND[k]||[]).filter(x=>!prim.includes(x))};}
+function exMapColors(name,m){const {prim,sec}=exMuscles(name,m),c={};sec.forEach(x=>MREG[x].forEach(r=>c[r]=COOLC));prim.forEach(x=>MREG[x].forEach(r=>c[r]=HOTC));return c;}
+const REC_H={'Dada':60,'Punggung':60,'Bahu':48,'Bisep':48,'Trisep':48,'Paha Depan':72,'Paha Belakang':72,'Glute':60,'Betis':36,'Perut':36};
+function recovery(){const now=Date.now(),fat={};Object.keys(REC_H).forEach(m=>fat[m]=0);
+  S.sessions.forEach(s=>{const h=(now-s.end)/36e5;if(h>120||h<0)return;const load={};
+    s.exercises.forEach(x=>{const {prim,sec}=exMuscles(x.name,x.muscle),n=x.sets.length;prim.forEach(m=>load[m]=(load[m]||0)+n);sec.forEach(m=>load[m]=(load[m]||0)+n*.5);});
+    Object.entries(load).forEach(([m,n])=>{if(fat[m]==null)return;fat[m]+=Math.min(100,n*11)*Math.max(0,1-h/REC_H[m]);});});
+  const r={};Object.keys(fat).forEach(m=>r[m]=Math.max(0,Math.round(100-Math.min(100,fat[m]))));return r;}
+function recColors(rec){const c={};Object.entries(rec).forEach(([m,v])=>{if(v>=97)return;MREG[m].forEach(r=>c[r]=hotA(.25+(100-v)/80));});return c;}
+function lastTrainedDays(){if(!S.sessions.length)return null;return Math.floor((Date.now()-S.sessions[S.sessions.length-1].end)/864e5);}
+function recoveryCard(){const rec=recovery(),fresh=Object.values(rec).filter(v=>v>=90).length,ld=lastTrainedDays(),tired=Object.entries(rec).filter(([,v])=>v<90).sort((a,b)=>a[1]-b[1]);
+  return `<div class="card reccard"><div class="sec-title" style="margin:0 0 6px"><h2>Pemulihan otot</h2><span class="sub">diperbarui otomatis</span></div>
+   <div class="recstats"><div><b>${ld==null?'–':ld}</b><span>HARI SEJAK<br>LATIHAN TERAKHIR</span></div><div><b>${fresh}</b><span>GRUP OTOT<br>SEGAR</span></div></div>
+   ${bodyMap(recColors(rec))}
+   <div class="recchips">${tired.length?tired.map(([m,v])=>`<span class="rchip" style="--c:${mixC('#3b3f4c','#ff4d6d',Math.min(1,(100-v)/70))}">${m} <b>${v}%</b></span>`).join(''):'<span class="mute" style="font-size:12.5px">Semua otot segar & siap dilatih 💪</span>'}</div></div>`;}
+function dayRecovery(day){const rec=recovery(),ms=[...new Set(day.exercises.map(x=>x.muscle).filter(m=>rec[m]!=null))];
+  return ms.map(m=>{const v=rec[m],c={};MREG[m].forEach(r=>c[r]=v>=90?HOTC:v>=60?'#ffa53a':'#ff3b4f');const back=['Punggung','Trisep','Glute','Paha Belakang','Betis'].includes(m);
+   return `<div class="mtile">${amap(c,back?'330 0 335 683':'0 0 330 683')}<b style="color:${v>=90?'var(--acc)':v>=60?'var(--acc2)':'var(--red)'}">${v}%</b><span>${m}</span></div>`;}).join('');}
+
+function thumbArt(n,m,anim){const em=exMuscles(n,m),k=figKey(n,m);return anim?`<svg class="fig" data-fig="${k}" data-m="${esc(em.prim.join('|'))}" data-s="${esc(em.sec.join('|'))}" ${figVB(k)}></svg>`:`<svg class="fig" ${figVB(k)}>${figSVG(k,.75,em.prim,em.sec)}</svg>`;}
+/* ============ FIGUR REALISTIS (vektor, beranimasi) ============ */
+const V={sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],add:(a,b)=>[a[0]+b[0],a[1]+b[1]],mul:(a,k)=>[a[0]*k,a[1]*k],norm:a=>{const l=Math.hypot(a[0],a[1])||1;return [a[0]/l,a[1]/l];},lerp:(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],len:a=>Math.hypot(a[0],a[1])};
+function smooth(pts){const n=pts.length;let s=`M${f1(pts[0][0])},${f1(pts[0][1])}`;
+  for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+    s+=`C${f1(p1[0]+(p2[0]-p0[0])/6)},${f1(p1[1]+(p2[1]-p0[1])/6)} ${f1(p2[0]-(p3[0]-p1[0])/6)},${f1(p2[1]-(p3[1]-p1[1])/6)} ${f1(p2[0])},${f1(p2[1])}`;}return s+'Z';}
+function limb(a,b,prof,u0=0,u1=1){const d=V.norm(V.sub(b,a)),n=[-d[1],d[0]],L=[],R=[];const P=prof.filter(q=>q[0]>=u0-1e-6&&q[0]<=u1+1e-6);
+  const at=u=>{for(let i=0;i<prof.length-1;i++){const[ua,la,ra]=prof[i],[ub,lb,rb]=prof[i+1];if(u>=ua&&u<=ub){const k=(u-ua)/(ub-ua||1);return [la+(lb-la)*k,ra+(rb-ra)*k];}}const q=prof[prof.length-1];return [q[1],q[2]];};
+  const us=[u0,...P.map(q=>q[0]).filter(u=>u>u0+1e-6&&u<u1-1e-6),u1];
+  us.forEach(u=>{const[wl,wr]=at(u),c=V.lerp(a,b,u);L.push(V.add(c,V.mul(n,wl)));R.push(V.sub(c,V.mul(n,wr)));});
+  const [w0]=at(u0),[w1]=at(u1),s0=V.sub(V.lerp(a,b,u0),V.mul(d,u0===0?w0*.75:0)),s1=V.add(V.lerp(a,b,u1),V.mul(d,u1===1?w1*.75:0));
+  return smooth([s0,...L,s1,...R.reverse()]);}
+const PROF={thigh:[[0,8.2,8.2],[.28,9,8.6],[.62,7,6.9],[1,5.2,5.2]],calf:[[0,5.2,5],[.3,6.9,5],[.7,4.2,3.6],[1,3,3]],uarm:[[0,6.3,6.3],[.42,6,5.9],[1,4.3,4.3]],farm:[[0,4.5,4.5],[.25,5,4.7],[1,2.9,2.9]],
+  foot:[[0,3.8,3.8],[1,2.7,2.7]],neck:[[0,4.6,4.6],[1,4,4]]};
+const MPART={'Dada':['chest'],'Punggung':['back','lowback'],'Bahu':['delt'],'Bisep':['uarm'],'Trisep':['uarm'],'Paha Depan':['thigh'],'Paha Belakang':['thigh'],'Glute':['glute'],'Betis':['calf'],'Perut':['abs'],'Kardio':['thigh','calf']};
+const FIGPRIM={};Object.entries(FIGMAP).forEach(([n,k])=>{const l=LIB.find(x=>x.n===n);if(l&&!FIGPRIM[k])FIGPRIM[k]=l.m;});
+const FLIPF={superman:1,proneCurl:1,plank:1};
+const _vb={};
+function figVB(k){if(_vb[k])return _vb[k];const f=FIG[k]||FIG.curl,pts=[...Object.values(f.a),...Object.keys(f.b).map(x=>f.b[x])];
+  let x0=Math.min(...pts.map(q=>q[0]))-22,x1=Math.max(...pts.map(q=>q[0]))+22,y0=Math.min(...pts.map(q=>q[1]))-20,y1=Math.max(155,Math.max(...pts.map(q=>q[1]))+8);
+  let w=Math.max(120,x1-x0),h=Math.max(100,y1-y0);const R=200/166;if(w/h>R){const nh=w/R;y0-=(nh-h)*.7;h=nh;}else{const nw=h*R;x0-=(nw-w)/2;w=nw;}
+  return _vb[k]=`viewBox="${f1(x0)} ${f1(y0)} ${f1(w)} ${f1(h)}"`;}
+function figSVG(key,t,prim,sec,dir){
+  const f=FIG[key]||FIG.curl,e=(1-Math.cos(Math.PI*t))/2,p={};
+  for(const k in f.a){const A=f.a[k],B=f.b[k]||A;p[k]=[A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e];}
+  prim=prim||[FIGPRIM[key]||'Dada'];sec=sec||(SECOND[key]||[]).filter(x=>!prim.includes(x));
+  const HOT=new Set(prim.flatMap(m=>MPART[m]||[])),COOL=new Set(sec.flatMap(m=>MPART[m]||[]));
+  const fill=(part,base='url(#gSkin)')=>HOT.has(part)?'url(#gHot)':COOL.has(part)?'url(#gCool)':base;
+  const PA=(d,fl,cls='bd')=>`<path d="${d}" fill="${fl}" class="${cls}"/>`;
+  const fem=S.nut&&S.nut.profile&&S.nut.profile.sex==='P';
+  const xs=Object.values(p).map(v=>v[0]),mn=Math.min(...xs),mx=Math.max(...xs);
+  let s=`<ellipse cx="${f1((mn+mx)/2)}" cy="152" rx="${f1((mx-mn)/2+14)}" ry="4.5" class="shd"/>`+(f.bg||'')+(f.under&&f.prop?f.prop(p):'');
+  // panah arah gerakan
+  let best=null,bd=0;for(const k in f.a){if(!f.b[k])continue;const dd=V.len(V.sub(f.b[k],f.a[k]));if(dd>bd){bd=dd;best=k;}}
+  let arrow='';if(best&&bd>14){const A=f.a[best],B=f.b[best],dv=V.norm(V.sub(B,A)),nv=[-dv[1],dv[0]],side=(A[0]+B[0])/2<100?-1:1,off=V.mul(nv,16*side*(nv[0]*side>=0?1:-1));
+    const a1=V.add(V.lerp(A,B,.12),off),b1=V.add(V.lerp(A,B,.88),off),c1=V.add(V.lerp(A,B,.5),V.mul(off,1.6));
+    arrow=`<path d="M${f1(a1[0])},${f1(a1[1])} Q${f1(c1[0])},${f1(c1[1])} ${f1(b1[0])},${f1(b1[1])}" class="arw" marker-end="url(#arrH)" style="opacity:${dir==null?.85:(.25+.6*Math.sin(Math.PI*t))}"/>`;}
+  if(f.v==='front'){
+    const short='url(#gShort)';
+    ['L','R'].forEach(sd=>{const H=p['H'+sd],K=p['K'+sd],A=p['A'+sd];
+      s+=PA(limb(H,K,PROF.thigh),fill(HOT.has('glute')||COOL.has('glute')?'glute':'thigh')==='url(#gSkin)'?fill('thigh'):fill('glute'))+PA(limb(K,A,PROF.calf),fill('calf'));
+      s+=`<ellipse cx="${f1(A[0])}" cy="${f1(A[1]+3)}" rx="6.5" ry="3.6" class="shoe"/>`;});
+    const SL=p.SL,SR=p.SR,HL=p.HL,HR=p.HR,N=p.N,C=p.C;
+    const tor=[[SL[0]-4,SL[1]-1],[N[0],N[1]-2],[SR[0]+4,SR[1]-1],[SR[0]+3,SR[1]+14],V.add(V.lerp(SR,HR,.62),[-2,0]),[HR[0]+4,HR[1]+1],[HL[0]-4,HL[1]+1],V.add(V.lerp(SL,HL,.62),[2,0]),[SL[0]-3,SL[1]+14]];
+    s+=PA(smooth(tor),'url(#gSkin)');
+    {const kl=V.lerp(HL,p.KL,.42),kr=V.lerp(HR,p.KR,.42);s+=PA(smooth([[HL[0]-6,HL[1]-7],[C[0],C[1]-6],[HR[0]+6,HR[1]-7],[HR[0]+8,HR[1]+4],[kr[0]+8,kr[1]],[kr[0]-7,kr[1]+1],[C[0],C[1]+12],[kl[0]+7,kl[1]+1],[kl[0]-8,kl[1]],[HL[0]-8,HL[1]+4]]),short,'bd sh');}
+    [[SL,1],[SR,-1]].forEach(([S_,k])=>{const c=V.add(V.lerp(N,S_,.55),[0,10]);s+=`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="8" ry="6.5" fill="${fill('chest','url(#gSkin)')}" class="bd mus"/>`;});
+    const ax=C[0],top=N[1]+22,bot=C[1]-6;s+=`<rect x="${f1(ax-6.5)}" y="${f1(top)}" width="13" height="${f1(Math.max(6,bot-top))}" rx="5" fill="${fill('abs','url(#gSkin)')}" class="bd mus"/>`;
+    for(let i=1;i<3;i++)s+=`<line x1="${f1(ax-5.5)}" y1="${f1(top+(bot-top)*i/3)}" x2="${f1(ax+5.5)}" y2="${f1(top+(bot-top)*i/3)}" class="abl"/>`;
+    s+=PA(limb(N,p.H,PROF.neck,0,.55),'url(#gSkin)');
+    ['L','R'].forEach(sd=>{const Sh=p['S'+sd],E=p['E'+sd],W=p['W'+sd];s+=PA(limb(Sh,E,PROF.uarm),fill('uarm'))+PA(limb(E,W,PROF.farm),'url(#gSkin)')+`<circle cx="${f1(W[0])}" cy="${f1(W[1])}" r="4" fill="url(#gSkin)" class="bd"/>`+`<circle cx="${f1(Sh[0])}" cy="${f1(Sh[1]+1)}" r="7" fill="${fill('delt')}" class="bd mus"/>`;});
+    s+=`<ellipse cx="${f1(p.H[0])}" cy="${f1(p.H[1])}" rx="9" ry="11" fill="url(#gSkin)" class="bd"/>`;
+    if(fem)s+=`<ellipse cx="${f1(p.H[0])}" cy="${f1(p.H[1]-9)}" rx="9.5" ry="5" class="hair"/>`;
+  }else{
+    const N=p.N,P=p.P,ax=V.norm(V.sub(P,N)),fr=V.mul([ax[1],-ax[0]],FLIPF[key]?-1:1),bk=V.mul(fr,-1),Lt=V.len(V.sub(P,N));
+    const at=u=>V.add(N,V.mul(ax,u*Lt));
+    const Fp=[[-.06,6.5],[.1,10.5],[.28,12.5],[.46,10],[.7,9],[.95,10],[1.08,7]],Bp=[[-.06,6.5],[.1,9.5],[.36,11],[.6,9.6],[.8,9],[.98,11.5],[1.1,7.5]];
+    const edge=(prof,dirv,u)=>{for(let i=0;i<prof.length-1;i++){const[ua,wa]=prof[i],[ub,wb]=prof[i+1];if(u>=ua&&u<=ub)return V.add(at(u),V.mul(dirv,wa+(wb-wa)*(u-ua)/(ub-ua)));}return V.add(at(u),V.mul(dirv,prof[prof.length-1][1]));};
+    const region=(prof,dirv,u0,u1,inner=1.2)=>{const us=[];for(let u=u0;u<=u1+1e-6;u+=(u1-u0)/5)us.push(u);return smooth([...us.map(u=>edge(prof,dirv,u)),...us.slice().reverse().map(u=>V.add(at(u),V.mul(dirv,inner)))]);};
+    // kaki belakang
+    if(p.K2){s+=PA(limb(P,p.K2,PROF.thigh),fill('thigh','url(#gSkinD)'))+PA(limb(p.K2,p.A2,PROF.calf),fill('calf','url(#gSkinD)'))+PA(limb(p.A2,p.T2,PROF.foot),'#23262e','bd shoe');
+      s+=PA(limb(P,p.K2,PROF.thigh,0,.42),'url(#gShort)','bd sh');}
+    // badan
+    const tor=[...Fp.map(q=>edge(Fp,fr,q[0])),...Bp.slice().reverse().map(q=>edge(Bp,bk,q[0]))];s+=PA(smooth(tor),'url(#gSkin)');
+    if(HOT.has('chest')||COOL.has('chest'))s+=PA(region(Fp,fr,.06,.42),fill('chest'),'bd mus');
+    if(HOT.has('abs')||COOL.has('abs'))s+=PA(region(Fp,fr,.47,.9),fill('abs'),'bd mus');
+    if(HOT.has('back')||COOL.has('back'))s+=PA(region(Bp,bk,.03,.64),fill('back'),'bd mus');
+    if(HOT.has('lowback')||COOL.has('lowback'))s+=PA(region(Bp,bk,.66,.86),fill('lowback'),'bd mus');
+    s+=`<path d="M${f1(edge(Fp,fr,.44)[0])},${f1(edge(Fp,fr,.44)[1])} Q${f1(at(.4)[0])},${f1(at(.4)[1])} ${f1(edge(Fp,fr,.3)[0]-fr[0]*6)},${f1(edge(Fp,fr,.3)[1]-fr[1]*6)}" class="abl"/>`;
+    // celana
+    const su=[.8,.86,.92,.98,1.04,1.08],sb=[...su.map(u=>edge(Fp,fr,u)),...su.slice().reverse().map(u=>edge(Bp,bk,Math.min(u+.02,1.1)))];s+=PA(smooth(sb),'url(#gShort)','bd sh');
+    if(HOT.has('glute')||COOL.has('glute'))s+=PA(region(Bp,bk,.86,1.1,3),fill('glute'),'bd mus glu');
+    // kaki depan
+    s+=PA(limb(P,p.K,PROF.thigh),fill('thigh'))+PA(limb(p.K,p.A,PROF.calf),fill('calf'))+PA(limb(p.A,p.T,PROF.foot),'#23262e','bd shoe');
+    s+=PA(limb(P,p.K,PROF.thigh,0,.42),'url(#gShort)','bd sh');
+    if(HOT.has('glute')||COOL.has('glute'))s+=PA(limb(P,p.K,PROF.thigh,0,.3),fill('glute'),'bd mus glu');
+    // kepala
+    s+=PA(limb(N,p.H,PROF.neck,0,.6),'url(#gSkin)');
+    const up=V.norm(V.sub(p.H,N)),ang=Math.atan2(up[1],up[0])*180/Math.PI+90,jaw=V.add(V.add(p.H,V.mul(fr,3.2)),V.mul(up,-4));
+    s+=`<ellipse cx="${f1(p.H[0])}" cy="${f1(p.H[1])}" rx="9.2" ry="11" transform="rotate(${f1(ang)} ${f1(p.H[0])} ${f1(p.H[1])})" fill="url(#gSkin)" class="bd"/>`;
+    s+=`<ellipse cx="${f1(jaw[0])}" cy="${f1(jaw[1])}" rx="6" ry="4.6" transform="rotate(${f1(ang)} ${f1(jaw[0])} ${f1(jaw[1])})" fill="url(#gSkin)" class="bd" style="stroke:none"/>`;
+    const ear=V.add(p.H,V.mul(bk,1.5));s+=`<ellipse cx="${f1(ear[0])}" cy="${f1(ear[1])}" rx="2" ry="3" class="ear"/>`;
+    if(fem){const bun=V.add(V.add(p.H,V.mul(bk,9)),V.mul(up,4));s+=`<circle cx="${f1(bun[0])}" cy="${f1(bun[1])}" r="4.6" class="hair"/>`;}
+    // lengan
+    s+=PA(limb(N,p.E,PROF.uarm),fill('uarm'))+PA(limb(p.E,p.W,PROF.farm),'url(#gSkin)')+`<circle cx="${f1(p.W[0])}" cy="${f1(p.W[1])}" r="4.2" fill="url(#gSkin)" class="bd"/>`;
+    s+=PA(limb(V.add(N,V.mul(ax,-2)),V.lerp(N,p.E,.38),[[0,7,7],[1,5.5,5.5]]),fill('delt'),'bd mus');
+  }
+  if(f.prop&&!f.under)s+=f.prop(p);
+  return s+arrow;
+}
 
 /* ============ VIEWS ============ */
 let tab='workout',openHist=null,progEx=null,libFilter='Semua',libCtx=null;
@@ -1081,12 +1358,13 @@ function vWorkout(){
   let streak=0;{let w=ws;while(S.sessions.some(s=>s.start>=w&&s.start<w+6048e5)){streak++;w-=6048e5;}}
   let h=`<div class="hero"><svg class="hexbg" viewBox="0 0 100 100"><path d="M50 4 92 28v44L50 96 8 72V28z" fill="none" stroke="#3ddc84" stroke-width="6"/></svg>
     ${recoveryNote()}<div class="k">${nd?'LATIHAN BERIKUTNYA':'MULAI'}</div>
-    <h2>${nd?esc(nd.name):'Latihan bebas'}</h2>
+    <h2>${nd?esc(nd.name):'Latihan bebas'}</h2>${goalChip()}
     <p>${nd?esc(nd.focus)+' · '+nd.exercises.length+' gerakan':'Buat program dulu di tab Program'}</p>
-    ${nd?`<button class="btn acc block" data-a="startDay" data-d="${ni}">▶ Mulai ${esc(nd.name)}</button>`:''}
+    ${nd?`<div class="mtiles">${dayRecovery(nd)}</div><button class="btn acc block" data-a="startDay" data-d="${ni}">▶ Mulai ${esc(nd.name)}</button>`:''}
   </div>
+  ${S.nut&&S.nut.profile&&S.nut.profile.goal?'':`<div class="card setupcta" data-a="openProfile"><div class="row"><span style="font-size:28px">🎯</span><div class="grow"><b>Atur tujuanmu dulu</b><div class="mute" style="font-size:12.5px">Kurus, lean, naik massa, kuat, atau bentuk tubuh. Kalori, program & misi akan menyesuaikan.</div></div><span class="mute">›</span></div></div>`}
   <div class="stats"><div class="stat"><b>${thisWeek.length}</b><span>Sesi minggu ini</span></div><div class="stat"><b>${fmtVol(wvol)}</b><span>Volume (kg)</span></div><div class="stat"><b>${stats().streak}</b><span>Minggu beruntun</span></div></div>
-  <div style="height:12px"></div>${todayStrip()}${lvlCard(true)}<div class="card" data-a="tab" data-t="ach"><div class="row" style="margin-bottom:4px"><h3 class="grow" style="font-size:15px">Misi minggu ini</h3><span class="mute" style="font-size:12px">reset ${daysToReset()} ›</span></div>${missionRows(true)}</div>
+  <div style="height:12px"></div>${todayStrip()}${recoveryCard()}${lvlCard(true)}<div class="card" data-a="tab" data-t="ach"><div class="row" style="margin-bottom:4px"><h3 class="grow" style="font-size:15px">Misi minggu ini</h3><span class="mute" style="font-size:12px">reset ${daysToReset()} ›</span></div>${missionRows(true)}</div>
   <div class="sec-title"><h2>Semua hari</h2><span class="sub">${esc(planSched())}</span></div>`;
   days.forEach((d,i)=>{const last=[...S.sessions].reverse().find(s=>s.dayId===d.id);
     h+=`<div class="card day ${i===ni?'next':''}"><div class="num">${i+1}</div><div class="grow"><h3>${esc(d.name)}</h3><div class="meta">${esc(d.focus)} · ${d.exercises.length} gerakan${last?' · terakhir '+fmtDate(last.start):''}</div></div><button class="btn sm ${i===ni?'acc':''}" data-a="startDay" data-d="${i}">Mulai</button></div>`;});
@@ -1112,7 +1390,7 @@ function exCard(x,i){
       <input inputmode="decimal" data-f="w" data-i="${i}" data-j="${j}" value="${esc(s.w)}" placeholder="${p?esc(p.w):(c?'km/j':isBW(x.name)?'—':'kg')}">
       <input inputmode="numeric" data-f="r" data-i="${i}" data-j="${j}" value="${esc(s.r)}" placeholder="${p?esc(p.r):repLow(x.reps)}">
       <button class="chk" data-a="toggleSet" data-i="${i}" data-j="${j}" aria-label="Selesai set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></button></div>`;}).join('');
-  return `<div class="card ex"><div class="row"><button class="thumb" data-a="exInfo" data-n="${esc(x.name)}" data-m="${esc(x.muscle)}" aria-label="Lihat ilustrasi"><svg class="fig" data-fig="${figKey(x.name,x.muscle)}" ${FIGVB}></svg><span>ⓘ</span></button><div class="grow" data-a="exInfo" data-n="${esc(x.name)}" data-m="${esc(x.muscle)}"><h3>${esc(x.name)}</h3>
+  return `<div class="card ex"><div class="row"><button class="thumb" data-a="exInfo" data-n="${esc(x.name)}" data-m="${esc(x.muscle)}" aria-label="Lihat ilustrasi">${thumbArt(x.name,x.muscle,1)}<span>ⓘ</span></button><div class="grow" data-a="exInfo" data-n="${esc(x.name)}" data-m="${esc(x.muscle)}"><h3>${esc(x.name)}</h3>
       <div class="target"><span class="tag" style="color:${MCOLOR[x.muscle]||'#aaa'}">${esc(x.muscle)}</span> &nbsp;Target ${x.tsets||x.sets.length}×${esc(x.reps)}${S.settings.restAuto?' · rest '+restFor(x)+'s':''}</div></div>
       <button class="icon-btn" data-a="exMenu" data-i="${i}" aria-label="Opsi">⋯</button></div>
     ${x.note?`<div class="note">💡 ${esc(x.note)}</div>`:''}
@@ -1123,14 +1401,14 @@ function exCard(x,i){
 function vPlan(){
   let h=`<div class="card planhero" style="margin-top:14px"><div class="row"><div class="tic big">${(planMeta()||{icon:'📝'}).icon}</div><div class="grow"><div class="k">PROGRAM AKTIF</div><input class="dayname" data-pn="1" value="${esc(S.plan.name)}"></div></div>
   <div class="mute" style="font-size:12.5px;margin:8px 0 12px">${planMeta()?esc(planMeta().freq+' · '+planMeta().lvl+' · '+planMeta().goal+' · '+planMeta().sched):S.plan.days.length+' hari · program custom'}</div>
-  <button class="btn acc block" data-a="openPlans">📚 Ganti / pilih program lain</button></div>
+    <div class="row" style="gap:8px"><button class="btn acc grow" data-a="openPlans">📚 Ganti program</button><button class="btn grow" data-a="${S.nut&&S.nut.profile&&S.nut.profile.goal?'showRec':'openProfile'}">🎯 ${S.nut&&S.nut.profile&&S.nut.profile.goal?'Rekomendasi':'Atur tujuan'}</button></div></div>
   <div class="sec-title"><h2>Hari latihan</h2><span class="sub">ketuk gerakan untuk edit</span></div>`;
   S.plan.days.forEach((d,di)=>{
     h+=`<div class="card"><div class="row" style="align-items:flex-start"><div class="grow">
       <input class="dayname" data-pd="name" data-d="${di}" value="${esc(d.name)}">
       <input class="dayfocus" data-pd="focus" data-d="${di}" value="${esc(d.focus)}" placeholder="Fokus hari ini"></div>
       <button class="icon-btn" data-a="delDay" data-d="${di}" aria-label="Hapus hari" style="color:var(--red)">✕</button></div><div style="margin-top:8px">`;
-    d.exercises.forEach((x,xi)=>{h+=`<div class="pex"><button class="thumb sm" data-a="exInfo" data-n="${esc(x.name)}" data-m="${esc(x.muscle)}"><svg class="fig" ${FIGVB}>${figSVG(figKey(x.name,x.muscle),1)}</svg></button><div class="grow" data-a="editPlanEx" data-d="${di}" data-x="${xi}"><div class="nm">${esc(x.name)}</div><div class="sm"><span style="color:${MCOLOR[x.muscle]}">●</span> ${esc(x.muscle)} · ${x.sets}×${esc(x.reps)}${x.rest?' · '+x.rest+'s':''}</div></div>
+    d.exercises.forEach((x,xi)=>{h+=`<div class="pex"><button class="thumb sm" data-a="exInfo" data-n="${esc(x.name)}" data-m="${esc(x.muscle)}">${thumbArt(x.name,x.muscle)}</button><div class="grow" data-a="editPlanEx" data-d="${di}" data-x="${xi}"><div class="nm">${esc(x.name)}</div><div class="sm"><span style="color:${MCOLOR[x.muscle]}">●</span> ${esc(x.muscle)} · ${x.sets}×${esc(x.reps)}${x.rest?' · '+x.rest+'s':''}</div></div>
       <div class="ctl"><button data-a="movePlanEx" data-d="${di}" data-x="${xi}" data-v="-1">↑</button><button data-a="movePlanEx" data-d="${di}" data-x="${xi}" data-v="1">↓</button><button data-a="editPlanEx" data-d="${di}" data-x="${xi}">✎</button></div></div>`;});
     h+=`</div><button class="btn sm block" data-a="openLib" data-ctx="plan" data-d="${di}" style="margin-top:8px">+ Tambah gerakan</button></div>`;});
   h+=`<button class="btn block" data-a="addDay">+ Tambah hari</button>
@@ -1156,7 +1434,7 @@ function vProgress(){
   } else h+=`<div class="empty" style="padding:20px">Log latihan dulu untuk melihat grafik.</div>`;
   h+=`</div><div class="sec-title"><h2>Volume mingguan</h2><span class="sub">8 minggu</span></div><div class="card"><canvas id="c2"></canvas></div>
   <div class="sec-title"><h2>Berat badan</h2></div><div class="card"><div class="row"><input id="bwIn" inputmode="decimal" placeholder="kg hari ini" value=""><button class="btn acc" data-a="addBw">Simpan</button></div>
-  <canvas id="c3" style="margin-top:12px"></canvas>${S.bw.length?`<div class="mute" style="font-size:12px;margin-top:6px">Terakhir: ${S.bw[S.bw.length-1].w} kg (${fmtDate(S.bw[S.bw.length-1].t)}) · <a href="#" data-a="undoBw" style="color:var(--red)">hapus entri terakhir</a></div>`:''}</div>`;
+  ${weightGoalLine()?`<div class="wgoal">${weightGoalLine()}</div>`:''}<canvas id="c3" style="margin-top:12px"></canvas>${S.bw.length?`<div class="mute" style="font-size:12px;margin-top:6px">Terakhir: ${S.bw[S.bw.length-1].w} kg (${fmtDate(S.bw[S.bw.length-1].t)}) · <a href="#" data-a="undoBw" style="color:var(--red)">hapus entri terakhir</a></div>`:''}</div>`;
   return h;
 }
 
@@ -1210,7 +1488,7 @@ $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();})
 function libList(){
   const q=($('libq')?.value||'').trim().toLowerCase();
   let items=LIB.filter(x=>(libFilter==='Semua'||x.m===libFilter)&&(!q||x.n.toLowerCase().includes(q)||x.e.toLowerCase().includes(q)));
-  let h=items.map(x=>`<div class="libitem" data-a="pickLib" data-n="${esc(x.n)}" data-m="${esc(x.m)}"><span class="thumb sm"><svg class="fig" ${FIGVB}>${figSVG(figKey(x.n,x.m),1)}</svg></span><div class="grow"><b>${esc(x.n)}</b><div><span style="color:${MCOLOR[x.m]}">●</span> ${esc(x.m)} · ${esc(x.e)}</div></div><span class="btn sm">Tambah</span></div>`).join('');
+  let h=items.map(x=>`<div class="libitem" data-a="pickLib" data-n="${esc(x.n)}" data-m="${esc(x.m)}"><span class="thumb sm">${thumbArt(x.n,x.m)}</span><div class="grow"><b>${esc(x.n)}</b><div><span style="color:${MCOLOR[x.m]}">●</span> ${esc(x.m)} · ${esc(x.e)}</div></div><span class="btn sm">Tambah</span></div>`).join('');
   if(q)h=`<div class="libitem" data-a="pickLib" data-n="${esc($('libq').value.trim())}" data-m="${libFilter==='Semua'?'Dada':esc(libFilter)}"><div class="grow"><b>+ Buat "${esc($('libq').value.trim())}"</b><div>Gerakan custom${libFilter==='Semua'?' (otot bisa diedit nanti)':''}</div></div></div>`+h;
   $('libList').innerHTML=h||'<div class="empty">Tidak ditemukan</div>';
 }
@@ -1307,16 +1585,21 @@ const A={
   achInfo:d=>achInfo(d.id),
   openPlans:()=>plansModal(),
   openGemini:()=>geminiModal(),
+  ownKey:()=>geminiModal('own'),
+  showRec:()=>recModal(),
+
   dayNav:d=>{const n=dayT+(+d.v)*864e5;if(n>todayT())return;dayT=n;render();},
   openSleep:()=>sleepModal(),
   slQ:d=>{window._slq=+d.v;document.querySelectorAll('.qbtn').forEach(b=>b.classList.toggle('on',b.dataset.v===d.v));},
   saveSleep:()=>{ensureD();const c=sleepCalc(),m=(c.wake-c.bed)/6e4;if(m<30||m>16*60)return toast('Durasi tidur tidak masuk akal, cek jamnya');const k=dKey(dayT);S.sleep=S.sleep.filter(x=>x.date!==k);S.sleep.push({id:uid(),date:k,bed:c.bed,wake:c.wake,q:window._slq||3});save();const unl=checkProgress();closeModal();render();if(unl.na.length)modal(unlockHTML(unl)+'<button class="btn acc block" data-a="closeModal">Mantap</button>');else toast('😴 Tidur '+fmtH(m)+' tersimpan');},
   delSleep:()=>{S.sleep=S.sleep.filter(x=>x.date!==dKey(dayT));save();closeModal();render();},
   openProfile:()=>profileModal(),
-  pfSex:d=>{$('pf_sex').value=d.v;document.querySelectorAll('[data-a=pfSex]').forEach(c=>c.classList.toggle('on',c.dataset.v===d.v));},
-  saveProfile:()=>{ensureD();const w=num($('pf_w').value),pr={sex:$('pf_sex').value,age:parseInt($('pf_age').value)||30,h:num($('pf_h').value)||170,w,act:+$('pf_act').value,goal:$('pf_goal').value,kcalO:parseInt($('pf_kO').value)||0,proO:parseInt($('pf_pO').value)||0};
-    if(pr.age<14||pr.h<120||w<30)return toast('Cek lagi umur/tinggi/berat');const lastBw=S.bw.length?S.bw[S.bw.length-1].w:0;S.nut.profile=pr;if(w&&Math.abs(w-lastBw)>.05)S.bw.push({t:Date.now(),w});checkProgress();save();closeModal();render();const t=targets();toast(`🎯 Target: ${t.kcal} kcal · ${t.p} g protein`);},
-  snapFood:()=>{if(!GK.key)return geminiModal('snap');$('photoIn').click();},
+  pfPick:d=>{_pf[d.k]=d.k==='days'?+d.v:d.v;document.querySelectorAll(`[data-a=pfPick][data-k=${d.k}]`).forEach(c=>c.classList.toggle('on',c.dataset.v===d.v));if(d.k==='goal')$('goalDesc').textContent=goalOf(_pf).desc;},
+  saveProfile:()=>{ensureD();if(!_pf.sex)return toast('Pilih jenis kelamin dulu');if(!_pf.goal)return toast('Pilih tujuan utama dulu');
+    const w=num($('pf_w').value),pr={sex:_pf.sex,goal:_pf.goal,level:_pf.level,days:_pf.days,age:parseInt($('pf_age').value)||0,h:num($('pf_h').value),w,tw:num($('pf_tw').value)||0,act:+$('pf_act').value,kcalO:parseInt($('pf_kO').value)||0,proO:parseInt($('pf_pO').value)||0};
+    if(pr.age<14||pr.age>90||pr.h<120||pr.h>230||w<30||w>250)return toast('Cek lagi umur, tinggi & berat');
+    const lastBw=S.bw.length?S.bw[S.bw.length-1].w:0;S.nut.profile=pr;if(Math.abs(w-lastBw)>.05)S.bw.push({t:Date.now(),w});S.settings.rest=goalOf(pr).rest;save();checkProgress();render();recModal();},
+  snapFood:()=>{if(!hasGemini())return geminiModal('snap');$('photoIn').click();},
   reAnalyze:()=>{food.note=($('fd_note')?.value||'').trim();analyzeFood();},
   manualFood:()=>{food={items:[{n:'',g:100,kcal:0,p:0,c:0,f:0,fib:0,base:{g:100,kcal:0,p:0,c:0,f:0,fib:0}}],name:'',slot:slotOf(mealTime()),t:mealTime(),src:'manual',editId:null};foodModal();},
   recentFood:()=>{const r=recentFoods();if(!r.length)return toast('Belum ada riwayat makanan');modal(`<h2>⭐ Ulangi makanan</h2>${r.map(m=>`<div class="card meal" data-a="pickRecent" data-id="${m.id}">${m.img?`<img src="${m.img}">`:`<div class="mimg">🍽️</div>`}<div class="grow"><b>${esc(m.name)}</b><div class="mute" style="font-size:12px">P ${Math.round(m.p)} · K ${Math.round(m.c)} · L ${Math.round(m.f)}</div></div><b class="kc">${m.kcal}</b></div>`).join('')}`);},
@@ -1350,7 +1633,7 @@ const A={
   restSkip:()=>stopRest(),
   openSettings:()=>modal(`<h2>Pengaturan</h2>
     <button class="btn block" data-a="openRestModal" style="margin-bottom:6px">⏱ Timer istirahat: ${S.settings.restAuto?S.settings.rest+' detik (otomatis)':'manual'}</button>
-    <button class="btn block" data-a="openGemini" style="margin-bottom:6px">✨ Gemini (foto makanan): ${GK.key?'terhubung ✓':'belum diatur'}</button>
+        <button class="btn block" data-a="openGemini" style="margin-bottom:6px">✨ Foto makanan (AI): ${gBuiltin()&&!gUser()?'siap dipakai ✓':gUser()?'kunci pribadi ✓':'belum diatur'}</button>
     <label class="switch"><span>Bunyi saat istirahat habis</span><input type="checkbox" id="st_sound" ${S.settings.sound?'checked':''}></label>
     <label class="switch"><span>Getar</span><input type="checkbox" id="st_vib" ${S.settings.vibrate?'checked':''}></label>
     <button class="btn acc block" data-a="saveSettings" style="margin:14px 0 18px">Simpan</button>
