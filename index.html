@@ -1060,13 +1060,17 @@ tips: satu kalimat singkat dan praktis terkait tujuan latihan gym (mis. kecukupa
 async function geminiModel(force){if(GK.model&&!force)return GK.model;
   try{const r=await gfetch('/models?pageSize=200');const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
     const c=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>/^gemini-\d+(\.\d+)?-flash$/.test(n))
-      .sort((a,b)=>parseFloat(b.split('-')[1])-parseFloat(a.split('-')[1]));GK.model=c[0]||'gemini-3.8-flash';
+      .sort((a,b)=>parseFloat(b.split('-')[1])-parseFloat(a.split('-')[1]));GK.model=c[0]||'gemini-3.8-flash';GK.models=c.slice(0,4).concat(['gemini-flash-latest']);
   }catch(e){if(force)throw e;GK.model=GK.model||'gemini-3.8-flash';}saveGK();return GK.model;}
-async function geminiAnalyze(b64,note,retry){const model=await geminiModel();
+const BUSY=/high demand|overload|unavailable|resource.?exhausted|try again later|HTTP 50[0-9]|HTTP 429/i;
+async function geminiAnalyze(b64,note,retry){await geminiModel();const list=[...new Set([GK.model,...(GK.models||[]),'gemini-flash-latest'])].filter(Boolean).slice(0,4);let last;
+  for(let i=0;i<list.length;i++){try{return await geminiAnalyzeWith(list[i],b64,note,retry);}catch(e){last=e;if(!BUSY.test(e.message))throw e;await new Promise(r=>setTimeout(r,600));}}
+  throw new Error('Server AI sedang sibuk, coba lagi sebentar lagi');}
+async function geminiAnalyzeWith(model,b64,note,retry){
   const r=await gfetch(`/models/${model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({contents:[{parts:[{inline_data:{mime_type:'image/jpeg',data:b64}},{text:FOOD_PROMPT+(note?`\nKeterangan dari pengguna (prioritaskan): ${note}`:'')}]}],generationConfig:{responseMimeType:'application/json',responseSchema:FOOD_SCHEMA,temperature:.2}})});
   const j=await r.json().catch(()=>({}));
-  if(!r.ok){if(r.status===404&&!retry){GK.model='';saveGK();await geminiModel(true);return geminiAnalyze(b64,note,true);}throw new Error(j.error?.message||('HTTP '+r.status));}
+  if(!r.ok){if(r.status===404&&!retry){GK.model='';saveGK();await geminiModel(true);return geminiAnalyze(b64,note,true);}throw new Error((j.error?.message||'')+' HTTP '+r.status);}
   const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');return JSON.parse(txt.replace(/^```json|```$/g,'').trim());}
 function geminiModal(after){if(gBuiltin()&&!gUser()&&after!=='own'){modal(`<div class="row"><div class="tic big">✨</div><div class="grow"><h2 style="margin:0">Foto makanan (AI)</h2><div style="color:var(--acc);font-size:13px;font-weight:600">✓ Sudah siap dipakai</div></div></div><p class="mute" style="font-size:13px;line-height:1.5;margin:12px 0">Fitur ini sudah diaktifkan oleh pengelola aplikasi. Cukup ketuk <b style="color:var(--text)">📷 Foto (AI)</b> di menu Harian. Foto makanan dikirim ke Google Gemini untuk dihitung gizinya, dan hasilnya berupa perkiraan.</p><details><summary class="mute" style="font-size:12.5px">Punya API key Gemini sendiri? (opsional)</summary><button class="btn block" data-a="ownKey" style="margin-top:8px">Pakai kunci pribadi</button></details><button class="btn acc block" data-a="closeModal" style="margin-top:12px">Oke</button>`);return;}
   modal(`<div class="row"><div class="tic big">✨</div><div class="grow"><h2 style="margin:0">Hubungkan Gemini</h2><div class="mute" style="font-size:12.5px">Untuk hitung kalori dari foto</div></div></div>
@@ -1093,7 +1097,7 @@ async function analyzeFood(){food.loading=true;foodModal();
 function foodTot(){return food.items.reduce((a,i)=>{a.kcal+=+i.kcal||0;a.p+=+i.p||0;a.c+=+i.c||0;a.f+=+i.f||0;a.fib+=+i.fib||0;return a;},{kcal:0,p:0,c:0,f:0,fib:0});}
 function totHTML(t){return `<div class="ftot"><div><b>${Math.round(t.kcal)}</b><span>kcal</span></div><div style="color:#ff6b7d"><b>${r1(t.p)}</b><span>Protein</span></div><div style="color:#ffd166"><b>${r1(t.c)}</b><span>Karbo</span></div><div style="color:#7dd3fc"><b>${r1(t.f)}</b><span>Lemak</span></div></div>`;}
 function foodModal(){const f=food;
-  if(f.loading){modal(`<h2>✨ Menganalisis…</h2>${f.thumb?`<img class="fimg" src="${f.img}">`:''}<div class="empty" style="padding:18px"><div class="spin"></div>Gemini sedang mengenali makanan & menghitung gizi</div>`);return;}
+  if(f.loading){modal(`<h2>✨ Menganalisis…</h2>${f.thumb?`<img class="fimg" src="${f.img}">`:''}<div class="empty" style="padding:18px"><div class="spin"></div>Gemini sedang mengenali makanan & menghitung gizi<br><span style="font-size:12px">biasanya 10–30 detik</span></div>`);return;}
   modal(`<h2>${f.editId?'Edit makanan':f.src==='ai'?'Hasil analisis':'Tambah makanan'}</h2>
   ${f.img?`<img class="fimg" src="${f.img}">`:f.thumb?`<img class="fimg" src="${f.thumb}">`:''}
   ${f.err?`<div class="recov bad">${esc(f.err)}</div>`:''}
